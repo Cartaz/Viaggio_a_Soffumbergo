@@ -2,7 +2,7 @@
 
 ## Risultati effettivamente verificati
 
-La modalita a piedi per Bernie e Bianca e stata sviluppata in Unreal Engine 5.8.4, compilata e testata sul computer Windows, mantenendo intatta la build stabile della Yaris. La prima prova di regressione della guida con il nuovo modulo C++ ha completato **18.857,9915 m**, 31/31 fasi, 3 manovre, zero ripristini, zero intervalli senza contatto e zero uscite dalla superficie stradale. La prova riguarda la fisica Chaos con **NullRHI**, non il rendering 4K.
+La modalita a piedi per Uaua e Bombi e stata sviluppata in Unreal Engine 5.8.4, compilata e testata sul computer Windows, mantenendo intatta la build stabile della Yaris. La prima prova di regressione della guida con il nuovo modulo C++ ha completato **18.857,9915 m**, 31/31 fasi, 3 manovre, zero ripristini, zero intervalli senza contatto e zero uscite dalla superficie stradale. La prova riguarda la fisica Chaos con **NullRHI**, non il rendering 4K.
 
 La copia candidata onfoot_20261111_v1 e stata compilata dal sorgente e archiviata in build/OnFootCandidateWindows/onfoot_20261111_v1/Windows. Unreal AutomationTool BuildCookRun ha compilato il gioco, cucinato **789/789 pacchetti** e completato lo staging con ExitCode 0. I **114 livelli** richiesti sono la mappa CircuitoGuidabile piu 113 tile del terreno. La copia QA si trova in build/Qonfoot_20261111_v1; ha un GameDefaultMap specifico soltanto nella propria Config, senza alterare il progetto originale.
 
@@ -45,9 +45,9 @@ Entrambi gli strumenti rifiutano la sovrascrittura degli output esistenti. I fil
 
 ## Lavoro residuo
 
-Animazioni scheletriche realistiche e validazione estetica dei due topolini, navigazione di Bianca attorno agli ostacoli, esplorazione estesa del borgo, geometria fedele di facciate e muri osservati, benchmark grafico del giro completo 4K/60 su RX 6800. I raster DSM/DBM attestano superfici elevate, non la posizione delle pareti alla quota strada: non generare collisioni arbitrarie dagli edifici OSM/DBTsped.
+Animazioni scheletriche realistiche e validazione estetica dei due topolini, navigazione di Bombi attorno agli ostacoli, esplorazione estesa del borgo, geometria fedele di facciate e muri osservati, benchmark grafico del giro completo 4K/60 su RX 6800. I raster DSM/DBM attestano superfici elevate, non la posizione delle pareti alla quota strada: non generare collisioni arbitrarie dagli edifici OSM/DBTsped.
 
-Riferimenti: docs/BIANCA_ACCOMPAGNATRICE_UNREAL_20261111.md e docs/EAGLE_LIDAR_VERIFICATO_20261111.md.
+Riferimenti: docs/BOMBI_ACCOMPAGNATRICE_UNREAL_20261111.md e docs/EAGLE_LIDAR_VERIFICATO_20261111.md.
 
 ## Qualifica funzionale finale — candidata Windows, 11 novembre 2026
 
@@ -66,7 +66,7 @@ Dopo la compilazione e i quattro test brevi, è stata completata **anche la prov
 | Eseguibile sottoposto al test | **SHA-256 `98bf3bc7c5567871fc63091b10d02df8801c564bb792144a503b0cb284dfe633`** |
 | `rendering` | **false** — giro completo NullRHI, NON grafico 4K |
 
-È stata quindi ripetuta la batteria sul pacchetto **in una nuova cartella**, `results/on_foot_packaged_20261111_v2_integrity/`, usando la versione aggiornata di `tools/verify_on_foot_candidate.py`: tre test fisici con input automatico in Valle, Campeglio, Canal e uno D3D12 a **1280×720 reali** in Valle. **Quattro su quattro superati**, verificando discesa di Bernie e Bianca su suolo libero, movimento di entrambi, prossimità al rientro, assenza di teletrasporti della Yaris, identificazione dell'API grafica e presenza effettiva dei due screenshot di prova. Restano locali.
+È stata quindi ripetuta la batteria sul pacchetto **in una nuova cartella**, `results/on_foot_packaged_20261111_v2_integrity/`, usando la versione aggiornata di `tools/verify_on_foot_candidate.py`: tre test fisici con input automatico in Valle, Campeglio, Canal e uno D3D12 a **1280×720 reali** in Valle. **Quattro su quattro superati**, verificando discesa di Uaua e Bombi su suolo libero, movimento di entrambi, prossimità al rientro, assenza di teletrasporti della Yaris, identificazione dell'API grafica e presenza effettiva dei due screenshot di prova. Restano locali.
 
 Il nuovo [gate finale di qualificazione](../tools/attest_on_foot_candidate.py) incrocia **tre fonti indipendenti**: manifesto e SHA-256 dell'esportazione, prove native del vero gioco pacchettizzato e giro completo fisico del medesimo eseguibile. Non eredita il successo del giro Editor e rifiuta versioni di build, hash o mappe incoerenti. Rilegge gli hash attuali del `.exe`, del `.pak` candidato, del `.pak` stabile e dei dati sorgente originali. Rapporto locale: `results/on_foot_packaged_20261111_v2_integrity/final_attestation.json`.
 
@@ -80,4 +80,4 @@ Per riprodurre il gate senza rilanciare Unreal:
 
 Il metodo di confezionamento eseguito è coerente con la documentazione ufficiale [Epic Games, Unreal Engine 5.8 — Packaging Your Project](https://dev.epicgames.com/documentation/en-us/unreal-engine/packaging-your-project): fasi Build → Cook → Stage → Package, tramite `AutomationTool BuildCookRun`. Il successo del packaging, da solo, non dimostra il successo del gameplay: per questo la prova del vero eseguibile è una fonte distinta.
 
-**Nota del 17 dicembre 2026.** La riorganizzazione del codice C++ ha cambiato gli hash dei sorgenti registrati: il gate eseguito sui sorgenti attuali dà 18/19 (`all_source_versions_unchanged=false`). Gli esiti qui sopra valgono per i sorgenti del commit `739e83e`; per i sorgenti attuali serve una nuova candidata. Dettagli in [Sviluppo Unreal](SVILUPPO_UNREAL.md#stato-corrente--17-dicembre-2026).
+**Nota del 17 dicembre 2026.** La riorganizzazione del codice C++ ha cambiato gli hash dei sorgenti registrati: il gate eseguito sui sorgenti attuali dà 18/19 (`all_source_versions_unchanged=false`). Gli esiti qui sopra valgono per i sorgenti del commit `e5f589c`; per i sorgenti attuali serve una nuova candidata. Dettagli in [Sviluppo Unreal](SVILUPPO_UNREAL.md#stato-corrente--17-dicembre-2026).

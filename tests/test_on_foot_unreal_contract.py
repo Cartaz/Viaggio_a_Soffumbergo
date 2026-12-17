@@ -69,7 +69,7 @@ class FootMouseContractTests(SourceContract):
         self.assertHas("walking_on_ground",car)
         self.assertHas("parked_vehicle_displacement_cm",car)
 
-    def test_bianca_is_real_companion_without_teleporting(self):
+    def test_companion_is_real_follower_without_teleporting(self):
         follower=source("SoffumbergoCompanionMouse.cpp")
         header=source("SoffumbergoCompanionMouse.h")
         car=source(*VEHICLE)
@@ -83,12 +83,12 @@ class FootMouseContractTests(SourceContract):
         self.assertHasNot("SetActorLocation(",follower)
         self.assertHasNot("TeleportTo(",follower)
         self.assertHas("HasLeader",header)
-        self.assertHas("WalkingCompanion=Bianca;",car)
-        self.assertHas("Bianca->Follow(Explorer);",car)
+        self.assertHas("WalkingCompanion=Companion;",car)
+        self.assertHas("Companion->Follow(Explorer);",car)
         self.assertHas("bFootSmokeCompanionGrounded",car)
-        self.assertHas("bianca_near_parked_car",car)
+        self.assertHas("companion_near_parked_car",car)
         self.assertHas("Friend->Destroy()",car)
-        self.assertHas("no safe ground for companion Bianca",car)
+        self.assertHas("no safe ground for companion Bombi",car)
 
     def test_no_second_orphan_mouse_if_possession_fails(self):
         car=source(*VEHICLE)
@@ -114,8 +114,8 @@ class FootMouseContractTests(SourceContract):
 
     def test_no_mouse_or_companion_teleport_anywhere_in_module(self):
         everything=source()
-        for forbidden in ("Explorer->SetActorLocation(","Bianca->SetActorLocation(",
-                          "Friend->SetActorLocation(","Explorer->TeleportTo(","Bianca->TeleportTo("):
+        for forbidden in ("Explorer->SetActorLocation(","Companion->SetActorLocation(",
+                          "Friend->SetActorLocation(","Explorer->TeleportTo(","Companion->TeleportTo("):
             self.assertHasNot(forbidden,everything)
 
 

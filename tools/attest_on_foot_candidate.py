@@ -1,4 +1,4 @@
-"""Read-only qualification gate for an isolated Bernie+Bianca Windows candidate.
+"""Read-only qualification gate for an isolated Uaua+Bombi Windows candidate.
 
 Requires *separate*, mutually consistent native evidence from:
   1. Windows UAT BuildCookRun exporting one isolated candidate,

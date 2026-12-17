@@ -1,4 +1,6 @@
-# Bianca e Bernie — riferimenti per la modellazione 3D
+# Uaua e Bombi — riferimenti per la modellazione 3D
+
+> Dal 18 dicembre 2026 i protagonisti si chiamano **Uaua** (pilota) e **Bombi** (compagna). I nomi Disney citati sotto indicano solo i personaggi raffigurati nelle fonti esterne.
 
 Ultima ricerca: **19 ottobre 2026**. Personaggi Disney: *The Rescuers* (1977), *The Rescuers Down Under* (1990).
 

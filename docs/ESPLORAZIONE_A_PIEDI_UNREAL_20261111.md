@@ -10,7 +10,7 @@
 
 - Nuova classe C++ **ASoffumbergoFootMouse**, in Unreal/Source/SoffumbergoLab/SoffumbergoFootMouse.h e .cpp.
 - Integrazione con **ALabVehicle** (LabVehicle.h e LabVehicle.cpp) e relative mappature di input in Unreal/Config/DefaultInput.ini.
-- Modello scheletrico Bernie già importato nel progetto, ridimensionato **uniformemente** senza alterarne gli arti. Capsula di collisione raggio **5 cm**, semialtezza **11 cm**. Velocità massima di camminata progettuale **85 cm/s**. La scala è un prototipo, non una misurazione anatomica del personaggio finito.
+- Modello scheletrico Uaua già importato nel progetto, ridimensionato **uniformemente** senza alterarne gli arti. Capsula di collisione raggio **5 cm**, semialtezza **11 cm**. Velocità massima di camminata progettuale **85 cm/s**. La scala è un prototipo, non una misurazione anatomica del personaggio finito.
 - Uscita solo se velocità lineare auto inferiore a 25 cm/s e velocità angolare inferiore a 0,25 rad/s; il motore controlla entrambi i lati del veicolo, normale del terreno, dislivello verticale e spazio libero per la capsula. Se non trova un punto valido, **non consente la discesa**.
 - Mentre il mouse cammina, la Yaris rimane un oggetto fisico Chaos con freni applicati e trazione azzerata; non viene congelata o teletrasportata. Il conducente all'interno viene temporaneamente nascosto e riappare al rientro.
 - Il rientro richiede distanza entro 300 cm e auto praticamente ferma. L'associazione corretta è memorizzata in un riferimento **ParkedVehicle**, non nel campo Actor.Owner, che Unreal può modificare quando il controller possiede il mouse.
@@ -40,7 +40,7 @@ Una prova **D3D12** con richiesta **1280×720** e preset grafico C a Valle termi
 ## Mancanze reali
 
 - Il topo è controllabile ma manca una locomozione scheletrica animata e una revisione estetica completa.
-- Un prototipo di Bianca a piedi segue Bernie usando il movimento con collisione, senza teletrasporto: ha superato prove native a Valle, Campeglio e Canal, ma non possiede ancora pathfinding, animazioni definitive o approvazione visiva.
+- Un prototipo di Bombi a piedi segue Uaua usando il movimento con collisione, senza teletrasporto: ha superato prove native a Valle, Campeglio e Canal, ma non possiede ancora pathfinding, animazioni definitive o approvazione visiva.
 - Il borgo non è ricostruito integralmente, e gli ingombri delle facciate non sono stati validati in 3D. Le superfici DBM indicano coperture elevate, non la posizione dei muri al suolo.
 - Mancano verifica visuale della camera e dei materiali in un'esplorazione prolungata, pacchetto Windows candidato aggiornato e test completo a 4K/60 FPS.
 
@@ -55,5 +55,5 @@ I controlli sorgente offline sono in tests/test_on_foot_unreal_contract.py. Ques
 ## Fonti
 Sorgenti C++ e configurazioni del progetto; log del compilatore UBT locale, replay nativi di Unreal, report JSON e file immutati. Il codice di gioco rimane nella repository; binari, asset e output di collaudo restano locali.
 
-## Ulteriore prova con Bianca (aggiornamento nella stessa giornata)
-La modalità è stata estesa con `ASoffumbergoCompanionMouse`; sono state superate tre ulteriori prove native nel motore con movimento e rientro **di entrambi** i personaggi, più una prova D3D12 1280×720 e acquisizione visiva da due angoli. Le mesh e le capsule vengono allineate usando i rispettivi limiti geometrici originali senza deformazioni anatomiche. Dettagli e limiti: [Bianca accompagnatrice](BIANCA_ACCOMPAGNATRICE_UNREAL_20261111.md).
+## Ulteriore prova con Bombi (aggiornamento nella stessa giornata)
+La modalità è stata estesa con `ASoffumbergoCompanionMouse`; sono state superate tre ulteriori prove native nel motore con movimento e rientro **di entrambi** i personaggi, più una prova D3D12 1280×720 e acquisizione visiva da due angoli. Le mesh e le capsule vengono allineate usando i rispettivi limiti geometrici originali senza deformazioni anatomiche. Dettagli e limiti: [Bombi accompagnatrice](BOMBI_ACCOMPAGNATRICE_UNREAL_20261111.md).
