@@ -1,4 +1,5 @@
 .godot/
+.venv/
 .DS_Store
 *.tmp
 *.log
@@ -13,9 +14,25 @@ __pycache__/
 *.blend2
 /data/geography/*.raw.json
 /data/geography/*.osm
+/reports/*.import
+/reports/*.translation
 /art/source/generated/
 /art/export/
+
+# Godot must not interpret survey inventory columns as locale names.
+/reports/*.translation
+/reports/*.import
 
 # Riferimenti privati della conversazione
 references/topolino_anatomia.webp
 references/topolino_occhi.png
+/references/private/
+
+# Valle: dati originali e derivati locali
+/build/
+*.asc
+*.tif
+*.tiff
+*.las
+*.laz
+download-*.zip

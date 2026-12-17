@@ -1,0 +1,583 @@
+{
+  "target": "C:\\Giochi\\Sviluppo\\Viaggio a Soffumbergo",
+  "source_commit": "7d47d253d334f8ad13738c73a6104ef343ad5b22",
+  "backup": "%USERPROFILE%\\.codex\\.chatgpt-projects\\progetto\\work\\local-yaris-backup-20261019-212509",
+  "files": [
+    {
+      "path": "art/source/yaris_2022/.gdignore",
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6",
+      "existed": false
+    },
+    {
+      "path": "art/source/yaris_2022/yaris_trend_2022.blend",
+      "sha256": "9d7c6ec31e7a5a9ad0c23177122e2893c93d41a1b5dee0ae0ec3573c6a6d4ce1",
+      "existed": false
+    },
+    {
+      "path": "art/source/yaris_2022/yaris_trend_2022.blend1",
+      "sha256": "6070efc3ac835261c7bf015aec8bb9f6ae3dad3ff10f4b3f7fe1a57430d57fa4",
+      "existed": false
+    },
+    {
+      "path": "art/vehicles/yaris_2022/CHANGELOG.md",
+      "sha256": "eec90c3af7dda66c41e346098afcc3627215cf29f1679dfb6c0e3204a37400c1",
+      "existed": false
+    },
+    {
+      "path": "art/vehicles/yaris_2022/MODEL_VERSION.json",
+      "sha256": "da6825550b918a456d64732c652e93c3aa935d79f87466f150b46689d5bb7305",
+      "existed": false
+    },
+    {
+      "path": "art/vehicles/yaris_2022/yaris_trend_2022.blend1",
+      "sha256": "d6310b36b08d92fae054db813cd4e52692210e5c7883e19a28bad4bf89c1977c",
+      "existed": false
+    },
+    {
+      "path": "art/vehicles/yaris_2022/yaris_trend_2022.glb",
+      "sha256": "c6c0c2db7a9800d304a1bcec5893bca87f558674f3691b05c0cbd051ceb5381e",
+      "existed": false
+    },
+    {
+      "path": "art/vehicles/yaris_2022/yaris_trend_2022.glb.import",
+      "sha256": "e9fac3deda06894c89b2a05b4e660e052c420f7c57777d4a6d48672639f7a9c4",
+      "existed": false
+    },
+    {
+      "path": "art/vehicles/yaris_2022/yaris_trend_2022_climate.png",
+      "sha256": "eb70102d17b015298877108e968e62bae77e758acf80b44cddb285976195d304",
+      "existed": false
+    },
+    {
+      "path": "art/vehicles/yaris_2022/yaris_trend_2022_climate.png.import",
+      "sha256": "2159878501ae8e73ed03c207de4f4d7ab785913d68b70b7f30de37eeb6186de8",
+      "existed": false
+    },
+    {
+      "path": "art/vehicles/yaris_2022/yaris_trend_2022_cloth.png",
+      "sha256": "ddf564dfa02b73e99ff1843fd360be37be0c4fac5b0190d91cf897518843e8f0",
+      "existed": false
+    },
+    {
+      "path": "art/vehicles/yaris_2022/yaris_trend_2022_cloth.png.import",
+      "sha256": "a336b867ae225378676aca553d78626bd17b5037a4b970e7b152fcb4787f91d8",
+      "existed": false
+    },
+    {
+      "path": "art/vehicles/yaris_2022/yaris_trend_2022_cluster.png",
+      "sha256": "6530e050bca1a9c9e00deb642e6b310097b0babc6e082fb9730c44e325e8fe79",
+      "existed": false
+    },
+    {
+      "path": "art/vehicles/yaris_2022/yaris_trend_2022_cluster.png.import",
+      "sha256": "f5d77a848d73a54b42798272bffcac55359c1a3cef3758eb9b2ccb5296adaba4",
+      "existed": false
+    },
+    {
+      "path": "art/vehicles/yaris_2022/yaris_trend_2022_game.glb",
+      "sha256": "594005a2f3d92cdfbda709d9a8d6b7999635d745bcea586551c0015dac5664e0",
+      "existed": false
+    },
+    {
+      "path": "art/vehicles/yaris_2022/yaris_trend_2022_game.glb.import",
+      "sha256": "592ac60b1eaa34eca2a2d7a062a4635fd8295abc3a9094aeb336c8fd24c036c1",
+      "existed": false
+    },
+    {
+      "path": "art/vehicles/yaris_2022/yaris_trend_2022_game_climate.png",
+      "sha256": "eb70102d17b015298877108e968e62bae77e758acf80b44cddb285976195d304",
+      "existed": false
+    },
+    {
+      "path": "art/vehicles/yaris_2022/yaris_trend_2022_game_climate.png.import",
+      "sha256": "1032c794165e6e03c142ce658b0d561201fea757d5dcaa8b5592adc52c690a46",
+      "existed": false
+    },
+    {
+      "path": "art/vehicles/yaris_2022/yaris_trend_2022_game_cloth.png",
+      "sha256": "ddf564dfa02b73e99ff1843fd360be37be0c4fac5b0190d91cf897518843e8f0",
+      "existed": false
+    },
+    {
+      "path": "art/vehicles/yaris_2022/yaris_trend_2022_game_cloth.png.import",
+      "sha256": "f4b6d21a84e647485b3b04f8cc31385e485b91d1eeaafce9ce81cce6a66e22b5",
+      "existed": false
+    },
+    {
+      "path": "art/vehicles/yaris_2022/yaris_trend_2022_game_cluster.png",
+      "sha256": "6530e050bca1a9c9e00deb642e6b310097b0babc6e082fb9730c44e325e8fe79",
+      "existed": false
+    },
+    {
+      "path": "art/vehicles/yaris_2022/yaris_trend_2022_game_cluster.png.import",
+      "sha256": "4b0f86e823e93510cbe11f3d3253486780a900898970bb25f3d98592eb6c99f9",
+      "existed": false
+    },
+    {
+      "path": "art/vehicles/yaris_2022/yaris_trend_2022_game_plate.png",
+      "sha256": "445432ac6e4a13364736845159ea1896ef437b4f49930514b36982ffc9d65c72",
+      "existed": false
+    },
+    {
+      "path": "art/vehicles/yaris_2022/yaris_trend_2022_game_plate.png.import",
+      "sha256": "228990cd835838e324e43f6a50622f35056f7caca1f0af69a1143fe7a0408fa0",
+      "existed": false
+    },
+    {
+      "path": "art/vehicles/yaris_2022/yaris_trend_2022_game_touch_7.png",
+      "sha256": "a36f25ce6acdb5aa3b1c7a82d3b620f1761738581ae9ff7a5b4d989d9ccded9a",
+      "existed": false
+    },
+    {
+      "path": "art/vehicles/yaris_2022/yaris_trend_2022_game_touch_7.png.import",
+      "sha256": "ef4a466f72a72142e3cbb04932011e9cba7315f4c319df51427e4c240064eca7",
+      "existed": false
+    },
+    {
+      "path": "art/vehicles/yaris_2022/yaris_trend_2022_lod1.glb",
+      "sha256": "c6d550d2f618814ba0361047a84ea1f4540b9ab8682863176e310f221cd41d03",
+      "existed": false
+    },
+    {
+      "path": "art/vehicles/yaris_2022/yaris_trend_2022_lod1.glb.import",
+      "sha256": "811a8b26dee752d4891001200ec55d269d2279101e6536d9c7c48a75ec77ca09",
+      "existed": false
+    },
+    {
+      "path": "art/vehicles/yaris_2022/yaris_trend_2022_lod1_climate.png",
+      "sha256": "eb70102d17b015298877108e968e62bae77e758acf80b44cddb285976195d304",
+      "existed": false
+    },
+    {
+      "path": "art/vehicles/yaris_2022/yaris_trend_2022_lod1_climate.png.import",
+      "sha256": "003de778c1462b27c0a840cf37c868db835bdb265198577c23e67f523ed7301d",
+      "existed": false
+    },
+    {
+      "path": "art/vehicles/yaris_2022/yaris_trend_2022_lod1_cloth.png",
+      "sha256": "ddf564dfa02b73e99ff1843fd360be37be0c4fac5b0190d91cf897518843e8f0",
+      "existed": false
+    },
+    {
+      "path": "art/vehicles/yaris_2022/yaris_trend_2022_lod1_cloth.png.import",
+      "sha256": "d0e2395606271e7cfeb6901edc4a8eba2e726852d2072d647d86d8f986b15480",
+      "existed": false
+    },
+    {
+      "path": "art/vehicles/yaris_2022/yaris_trend_2022_lod1_cluster.png",
+      "sha256": "6530e050bca1a9c9e00deb642e6b310097b0babc6e082fb9730c44e325e8fe79",
+      "existed": false
+    },
+    {
+      "path": "art/vehicles/yaris_2022/yaris_trend_2022_lod1_cluster.png.import",
+      "sha256": "01a796c32aaaec68f8a969bf079e886b940f456a261fa32caec249b8da1c6a56",
+      "existed": false
+    },
+    {
+      "path": "art/vehicles/yaris_2022/yaris_trend_2022_lod1_plate.png",
+      "sha256": "445432ac6e4a13364736845159ea1896ef437b4f49930514b36982ffc9d65c72",
+      "existed": false
+    },
+    {
+      "path": "art/vehicles/yaris_2022/yaris_trend_2022_lod1_plate.png.import",
+      "sha256": "0b563d85363fb3f55d78d631b9dcff509a7579a70f8d622cdee06b56f4448b55",
+      "existed": false
+    },
+    {
+      "path": "art/vehicles/yaris_2022/yaris_trend_2022_lod1_touch_7.png",
+      "sha256": "a36f25ce6acdb5aa3b1c7a82d3b620f1761738581ae9ff7a5b4d989d9ccded9a",
+      "existed": false
+    },
+    {
+      "path": "art/vehicles/yaris_2022/yaris_trend_2022_lod1_touch_7.png.import",
+      "sha256": "52bb387acc51812201aa6bfb27be7e282df342e47609df5807bcedf1a462f9db",
+      "existed": false
+    },
+    {
+      "path": "art/vehicles/yaris_2022/yaris_trend_2022_lod2.glb",
+      "sha256": "66c220af23427ca487681a317ac497237af458febd9fe0b36be8608029f90d44",
+      "existed": false
+    },
+    {
+      "path": "art/vehicles/yaris_2022/yaris_trend_2022_lod2.glb.import",
+      "sha256": "f09fffc28957d1f59b7ad9c6212518b5b95997030b122b0f5a1cd82fff24d6e6",
+      "existed": false
+    },
+    {
+      "path": "art/vehicles/yaris_2022/yaris_trend_2022_lod2_climate.png",
+      "sha256": "eb70102d17b015298877108e968e62bae77e758acf80b44cddb285976195d304",
+      "existed": false
+    },
+    {
+      "path": "art/vehicles/yaris_2022/yaris_trend_2022_lod2_climate.png.import",
+      "sha256": "20a7ae2337149beb23ec73e6e7a79e07bfeba7c79a165a29bfc47f120e5be177",
+      "existed": false
+    },
+    {
+      "path": "art/vehicles/yaris_2022/yaris_trend_2022_lod2_cloth.png",
+      "sha256": "ddf564dfa02b73e99ff1843fd360be37be0c4fac5b0190d91cf897518843e8f0",
+      "existed": false
+    },
+    {
+      "path": "art/vehicles/yaris_2022/yaris_trend_2022_lod2_cloth.png.import",
+      "sha256": "ea04941c7c216bd3bd30da0777c679a75cb654305cfa960d6d4e2f2c3d82648d",
+      "existed": false
+    },
+    {
+      "path": "art/vehicles/yaris_2022/yaris_trend_2022_lod2_cluster.png",
+      "sha256": "6530e050bca1a9c9e00deb642e6b310097b0babc6e082fb9730c44e325e8fe79",
+      "existed": false
+    },
+    {
+      "path": "art/vehicles/yaris_2022/yaris_trend_2022_lod2_cluster.png.import",
+      "sha256": "7df12578a4f9ab25cb51afc0bb1b2a60338c4c7e08a320f7c4d98505c62d8e9e",
+      "existed": false
+    },
+    {
+      "path": "art/vehicles/yaris_2022/yaris_trend_2022_lod2_plate.png",
+      "sha256": "445432ac6e4a13364736845159ea1896ef437b4f49930514b36982ffc9d65c72",
+      "existed": false
+    },
+    {
+      "path": "art/vehicles/yaris_2022/yaris_trend_2022_lod2_plate.png.import",
+      "sha256": "e3ca7438ca07d354efce51df68157d7334194c7e4dc8f0b2190a5559f18911d4",
+      "existed": false
+    },
+    {
+      "path": "art/vehicles/yaris_2022/yaris_trend_2022_lod2_touch_7.png",
+      "sha256": "a36f25ce6acdb5aa3b1c7a82d3b620f1761738581ae9ff7a5b4d989d9ccded9a",
+      "existed": false
+    },
+    {
+      "path": "art/vehicles/yaris_2022/yaris_trend_2022_lod2_touch_7.png.import",
+      "sha256": "d7613215e497b1348479d44faba8f3bfd4ad7d6c08e28e6126925a822f4f6a86",
+      "existed": false
+    },
+    {
+      "path": "art/vehicles/yaris_2022/yaris_trend_2022_plate.png",
+      "sha256": "445432ac6e4a13364736845159ea1896ef437b4f49930514b36982ffc9d65c72",
+      "existed": false
+    },
+    {
+      "path": "art/vehicles/yaris_2022/yaris_trend_2022_plate.png.import",
+      "sha256": "fd89177622a8ea42bdc8dcdceb8cabeaf53f01a47dbbef3f93508c77666de774",
+      "existed": false
+    },
+    {
+      "path": "art/vehicles/yaris_2022/yaris_trend_2022_touch_7.png",
+      "sha256": "a36f25ce6acdb5aa3b1c7a82d3b620f1761738581ae9ff7a5b4d989d9ccded9a",
+      "existed": false
+    },
+    {
+      "path": "art/vehicles/yaris_2022/yaris_trend_2022_touch_7.png.import",
+      "sha256": "85ab2b48c3573ca172c740bc0c0ac3c32ffed8f5106f3570fe58bdfbd3ddead8",
+      "existed": false
+    },
+    {
+      "path": "art/vehicles/yaris_2022/textures/climate.png",
+      "sha256": "eb70102d17b015298877108e968e62bae77e758acf80b44cddb285976195d304",
+      "existed": false
+    },
+    {
+      "path": "art/vehicles/yaris_2022/textures/climate.png.import",
+      "sha256": "79f82afbce5232b434fac932c9e36c35a624f22e39e716cf4eaa6e56c727b4a3",
+      "existed": false
+    },
+    {
+      "path": "art/vehicles/yaris_2022/textures/cloth.png",
+      "sha256": "ddf564dfa02b73e99ff1843fd360be37be0c4fac5b0190d91cf897518843e8f0",
+      "existed": false
+    },
+    {
+      "path": "art/vehicles/yaris_2022/textures/cloth.png.import",
+      "sha256": "00883ef2a91aa3e454bd68a704df02bb1563d63bc5ce40d63227fd19ed759fae",
+      "existed": false
+    },
+    {
+      "path": "art/vehicles/yaris_2022/textures/cluster.png",
+      "sha256": "6530e050bca1a9c9e00deb642e6b310097b0babc6e082fb9730c44e325e8fe79",
+      "existed": false
+    },
+    {
+      "path": "art/vehicles/yaris_2022/textures/cluster.png.import",
+      "sha256": "d7460ca034fc61842091fa532b7492e2131894335542069a4929b6bc0599087e",
+      "existed": false
+    },
+    {
+      "path": "art/vehicles/yaris_2022/textures/plate.png",
+      "sha256": "445432ac6e4a13364736845159ea1896ef437b4f49930514b36982ffc9d65c72",
+      "existed": false
+    },
+    {
+      "path": "art/vehicles/yaris_2022/textures/plate.png.import",
+      "sha256": "71d0831f3bf231964c7ba1a6538e263125555cd1a26b2e99df70ed3e95bddd75",
+      "existed": false
+    },
+    {
+      "path": "art/vehicles/yaris_2022/textures/touch_7.png",
+      "sha256": "a36f25ce6acdb5aa3b1c7a82d3b620f1761738581ae9ff7a5b4d989d9ccded9a",
+      "existed": false
+    },
+    {
+      "path": "art/vehicles/yaris_2022/textures/touch_7.png.import",
+      "sha256": "edf6a0991f90ccb187f5ff095e1aa328f9810e6e1e6d2cf0e079c69d4df52f09",
+      "existed": false
+    },
+    {
+      "path": "references/yaris_2022/photo_inventory.json",
+      "sha256": "3fd419c5de2d4adc9e7d07df771919ebd8971de7d15eb269477f5b17717eee04",
+      "existed": false
+    },
+    {
+      "path": "references/yaris_2022/README.md",
+      "sha256": "77973add2b31bd23cbd6ca2db1dc3dad0ab091a83c0d6839f08784b6e3e1e700",
+      "existed": false
+    },
+    {
+      "path": "reports/yaris_2022/.gdignore",
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6",
+      "existed": false
+    },
+    {
+      "path": "reports/yaris_2022/cockpit.png",
+      "sha256": "a6807ef5892748e65eea2f4f2642e6798c441065bc7436bb453fda46449ac7f8",
+      "existed": false
+    },
+    {
+      "path": "reports/yaris_2022/cockpit.png.import",
+      "sha256": "ac5df138d1fd88210e906a37b36e7d6ba2154685f68b6f32a8f4eb58d457a6dd",
+      "existed": false
+    },
+    {
+      "path": "reports/yaris_2022/engine_checks.json",
+      "sha256": "bfab5ad0dc2228db72b79d49c2c7db3c9f72f3ba11acc2483af9ba67207ed288",
+      "existed": false
+    },
+    {
+      "path": "reports/yaris_2022/export_checks.json",
+      "sha256": "50db369e2c5eef9b501eed39a7925a32d960274a3898d6e2b55d04d9ec244878",
+      "existed": false
+    },
+    {
+      "path": "reports/yaris_2022/front_three_quarter.png",
+      "sha256": "5dc7918f1a19c005e43d344421265f86667478c3d218d02da0a6557d09e051ea",
+      "existed": false
+    },
+    {
+      "path": "reports/yaris_2022/front_three_quarter.png.import",
+      "sha256": "1fb1411bbcca81b14dee94b2e3446545ff0248f13db25f864ca9bac8c76135e0",
+      "existed": false
+    },
+    {
+      "path": "reports/yaris_2022/LABORATORIO.md",
+      "sha256": "39dc0860563312eafbf36b8b9d61a0189495799d280cc31eebfec0b0658f4e6c",
+      "existed": false
+    },
+    {
+      "path": "reports/yaris_2022/lab_abitacolo.png",
+      "sha256": "eda126a695acbd8ca782a66917f561f4b71772f27aab49cf413a6030c51a7dfb",
+      "existed": false
+    },
+    {
+      "path": "reports/yaris_2022/lab_albero_coffa.png",
+      "sha256": "690794e2a081f19f5063fa713316d24f4010393cf34518e29139c73898faf285",
+      "existed": false
+    },
+    {
+      "path": "reports/yaris_2022/lab_auto.png",
+      "sha256": "20028b9ce230f491c8c5c16218d766ec41ab5c2dd6dceba48c1783433f995eef",
+      "existed": false
+    },
+    {
+      "path": "reports/yaris_2022/lab_integration.json",
+      "sha256": "3ec0b787f06aca6d0952ebc3a264ffa89dbbbd09b36e87bbfdd180da7671da21",
+      "existed": false
+    },
+    {
+      "path": "reports/yaris_2022/lab_portiere.png",
+      "sha256": "2253e469fbcc0c45d2dcae2c92892801ceaee61790eecc6ae1c46ee8a69babec",
+      "existed": false
+    },
+    {
+      "path": "reports/yaris_2022/mesh_stats.json",
+      "sha256": "24ab0691427fdf4486698765e3fbf283bc7d0dce8244ebb439499f4cff9f6e28",
+      "existed": false
+    },
+    {
+      "path": "reports/yaris_2022/open_doors.png",
+      "sha256": "6da3cd026c16e24b64bb663292f02736df92d624efe97f74ab6dd6861ba12336",
+      "existed": false
+    },
+    {
+      "path": "reports/yaris_2022/open_doors.png.import",
+      "sha256": "e894be56511c659fa41e38d118af6bc75aa28550e48d8c5e080a318bd6838a89",
+      "existed": false
+    },
+    {
+      "path": "reports/yaris_2022/rear_three_quarter.png",
+      "sha256": "bb3d92afcc8367ef8b203e7423002bffa5ef33eb84811d4b3a34ac91ce8270c1",
+      "existed": false
+    },
+    {
+      "path": "reports/yaris_2022/rear_three_quarter.png.import",
+      "sha256": "2cf4f65650fe200542412377d09d451e393c6e5672a1a085f0f988462fd9d529",
+      "existed": false
+    },
+    {
+      "path": "reports/yaris_2022/roof_passage_check.json",
+      "sha256": "726099b112c34dcd2da1f8e22e1348c94ef6852e563b1e40797be9b55fdf2b18",
+      "existed": false
+    },
+    {
+      "path": "reports/yaris_2022/side.png",
+      "sha256": "b79da515256dacdcaeb1be32e8c1e80601b74dcb30be1360b39ec969e8240155",
+      "existed": false
+    },
+    {
+      "path": "reports/yaris_2022/side.png.import",
+      "sha256": "36e3aa80c1ef837c3d36324405eec90e18b42ef2b66301570f5ebb61ee8bcded",
+      "existed": false
+    },
+    {
+      "path": "reports/yaris_2022/VERIFICA.md",
+      "sha256": "0c028b4e0a60fe04f02b8d231f109e718411f8964edd0fd8ce12cc6dcd5d0725",
+      "existed": false
+    },
+    {
+      "path": "godot/scenes/yaris_game_visual.tscn",
+      "sha256": "9dbedbfa8df3b1416f93df889355063624ca4123f052a8e2e77717ff11a796c8",
+      "existed": false
+    },
+    {
+      "path": "godot/scenes/yaris_visual.tscn",
+      "sha256": "aba6d16e5ed0139c95044046509a1c5dcdb455f56db345e3ba7c125158f073ad",
+      "existed": false
+    },
+    {
+      "path": "godot/scenes/yaris_showroom.tscn",
+      "sha256": "6e039607a34c5f93f98f4d1eb2dfacc09a5436af064a4cb6a3e0a368a1850c6a",
+      "existed": false
+    },
+    {
+      "path": "godot/scripts/yaris_visual.gd",
+      "sha256": "82cc6a198ea9480144df01db34a8eeeae5f7868e440fa5f02e2def2cda791ede",
+      "existed": false
+    },
+    {
+      "path": "godot/scripts/yaris_visual.gd.uid",
+      "sha256": "c2d9035ff2cab64cd0e499ddb443d0cb18ba14ab28b87860858eed401094d72c",
+      "existed": false
+    },
+    {
+      "path": "godot/scripts/yaris_showroom.gd",
+      "sha256": "5bec4b9d035c997608152a6ce7b84abe46858bace4bd2e608c61573adc1394af",
+      "existed": false
+    },
+    {
+      "path": "godot/scripts/yaris_showroom.gd.uid",
+      "sha256": "bce0314062dabf3978029b42d082b4142b23d1ffbf460fb81b0367113a255f10",
+      "existed": false
+    },
+    {
+      "path": "godot/tests/yaris_import_check.gd",
+      "sha256": "a4a3670e352045fec01700bb77f021d173a49519b640c4ca97614c5fbaf0f764",
+      "existed": false
+    },
+    {
+      "path": "godot/tests/yaris_import_check.gd.uid",
+      "sha256": "5f6484f97871f0f2e974c977e81007d3d7118f054539fa7dd89bcf299331792e",
+      "existed": false
+    },
+    {
+      "path": "docs/YARIS_MODELLO.md",
+      "sha256": "5de95062563550edfdf88c43ffd1c1fc2745e02a0b898eefbeb5e275aceda716",
+      "existed": false
+    },
+    {
+      "path": "tools/build_yaris_textures.py",
+      "sha256": "6c3ea125f21ee5342c217031e45e87e1f5780e69cd99af8e4b31f072ddf085d9",
+      "existed": false
+    },
+    {
+      "path": "tools/check_yaris_asset.py",
+      "sha256": "af78ce210d39c4e0333c5392683f8c8e491f1ce5ab6c4f8c78365974abbc7ac8",
+      "existed": false
+    },
+    {
+      "path": "tools/blender/build_yaris.py",
+      "sha256": "6275ec84d1415b5a7b5795d1149492f64e5d97dd39187cdc77b0ec5db45a279d",
+      "existed": false
+    },
+    {
+      "path": "tools/blender/build_yaris_game_variant.py",
+      "sha256": "f3c2aae7d5f1fb17af9dcbdd310f1db0b3258d2ace150f1b6fd2657301cf0593",
+      "existed": false
+    },
+    {
+      "path": "godot/scripts/lab.gd",
+      "sha256": "ca5e8ec6aa3934eadb138b2aa9ac174b46feea98140b3d408461236a545c04c8",
+      "existed": true,
+      "previous_sha256": "2bf4d59c2e629b8b000ba160852d5225cd247964e522ae78ba18917643067039"
+    },
+    {
+      "path": "godot/scripts/vehicle_lab.gd",
+      "sha256": "a55fdff1515707cbc7ac6583deb7adc58066b64a0a16a5a78e7661f16e4ee1c0",
+      "existed": true,
+      "previous_sha256": "70b160e275392dfc1de94fa96eede12369d036179214f5026322e292efe21a06"
+    },
+    {
+      "path": "godot/tests/local_yaris_check.gd",
+      "sha256": "e9f6dff207574d883046653d99569870e660f5692aa0ad99f33b6ea0c7690a5b",
+      "existed": false
+    },
+    {
+      "path": "README.md",
+      "sha256": "5ed74a1bf2040e783e9da88d5cf891013072265a97383616c53e0144c054c18d",
+      "existed": true,
+      "previous_sha256": "00eb5d99b98dbde7b9663f507689b3f98873e4482ad5b7ef62bf848bdee737b1"
+    },
+    {
+      "path": "docs/ROADMAP.md",
+      "sha256": "e9cc4d67d63c66c4f32096195d40e9c78ed73e53e074d53cfe19b111b47ff40f",
+      "existed": true,
+      "previous_sha256": "18a5d59fe6a08f919ad46c8b013ad210211268b86ef735c1fd8dcf632184cbd2"
+    },
+    {
+      "path": "docs/COLLAUDO_PC.md",
+      "sha256": "f5fafd49b2688d21ca3e119795db23c95cd8e5fe7294d6f3ccc4c1369e26c33c",
+      "existed": true,
+      "previous_sha256": "3232cf66087f6644d7aa65b7fc59b78640bd64639a33bdd9d64261da0bc4227a"
+    },
+    {
+      "path": "data/config/asset_register.json",
+      "sha256": "200518ce1d9170f187659fd0ecab610af7dd6e9ebcccf4453325ffec81d8bad4",
+      "existed": true,
+      "previous_sha256": "c55482b985f091853c5766217783abe2a020a59aa22a99b7f9fbdf3998b9e3ec"
+    }
+  ],
+  "preserved": {
+    "Avvia laboratorio.cmd": "43b18532e63a0f754b0382abd712ff5b0c2e3560e5accfd4db6fbebb62cfa7b6",
+    "Avvia personaggi.cmd": "555b2bdca97efb8628e89e0f19424f7090ab2d167ead4cc20e3fce810a7dda20",
+    "Avvia banco precedente.cmd": "6f4285529ea2659711d9016ec07bf3d23d3c2f08540e24a02b280aca4c3d8cdc",
+    "Apri editor.cmd": "5635627873134e8cc3b46502993ab4bad5030705a2361daf54106f45a1172375",
+    "project.godot": "ec964d58421065aefc712e4ad0c2721f66ca56a9ffd6f6a55567425a5b5801f5",
+    "AGENTS.md": "ba0b29675226f3b3196856255b410a8fe1b441da4db5d342cd0148af261f9571",
+    "data/config/vehicle_lab.json": "b50bd7bcbf8100e185ca3bcf24416212c6236e21885f9e719cdddf5ff1a43058",
+    "data/config/characters.json": "d913ea4757854b257575501071d191c4b5b3f35c3d6b18adb87e4bf9673a231a",
+    "godot/scripts/occupant_animation.gd": "1448ef5d624add9f6082831638d44b633802972e25fd00c3384e550bb3dce58e",
+    "godot/scripts/cape_motion.gd": "4fd3bad6932af7e91ef960be0dab2a7b9327eaf931cd94069161bf5a389f26d0",
+    "godot/scripts/lab_exercise.gd": "3576170308714b2d4ca7260b512afed23549678007e8ec34876c8a07054a7698",
+    "godot/assets/characters/bernie.glb": "9d34c351df9d1eeedcf5f79ad836f9fe36c489ea361c2a0a740f000894457326",
+    "godot/assets/characters/bianca.glb": "2dbbc7f686e94a02505ce21d61de83997aad671f9eef475d150274ec2e65f353"
+  },
+  "excluded_generated_files": [
+    "art/source/yaris_2022/yaris_trend_2022.blend1",
+    "art/vehicles/yaris_2022/yaris_trend_2022.blend1",
+    "reports/yaris_2022/cockpit.png.import",
+    "reports/yaris_2022/front_three_quarter.png.import",
+    "reports/yaris_2022/open_doors.png.import",
+    "reports/yaris_2022/rear_three_quarter.png.import",
+    "reports/yaris_2022/side.png.import"
+  ],
+  "import_scope": "art/.gdignore moved to source/previews scopes; original saved in backup"
+}

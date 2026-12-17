@@ -1,0 +1,14 @@
+{
+  "driver_grip": 7.45058059692383e-09,
+  "failures": [],
+  "lookout_grip": 7.45058059692383e-09,
+  "minimum_cape_arm_clearance_m": 1.08510255815431e-07,
+  "physics_steps_hz": [
+    60,
+    120,
+    240
+  ],
+  "samples": 1260,
+  "worst_grip_error_m": 7.45058059692383e-09,
+  "worst_limb_length_error_m": 2.98023223876953e-08
+}

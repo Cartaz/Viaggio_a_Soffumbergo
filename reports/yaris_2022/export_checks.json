@@ -1,0 +1,42 @@
+{
+  "export_checks": "passed",
+  "artistic_fidelity": "requires_human_review",
+  "files": [
+    {
+      "file": "yaris_trend_2022.glb",
+      "bytes": 8715256,
+      "triangles": 307990,
+      "vertices": 215496,
+      "meshes": 110,
+      "materials": 35,
+      "animations": 5
+    },
+    {
+      "file": "yaris_trend_2022_lod1.glb",
+      "bytes": 4984288,
+      "triangles": 139680,
+      "vertices": 122820,
+      "meshes": 110,
+      "materials": 35,
+      "animations": 5
+    },
+    {
+      "file": "yaris_trend_2022_lod2.glb",
+      "bytes": 2339176,
+      "triangles": 57222,
+      "vertices": 55651,
+      "meshes": 110,
+      "materials": 35,
+      "animations": 5
+    },
+    {
+      "file": "yaris_trend_2022_game.glb",
+      "bytes": 8803760,
+      "triangles": 310730,
+      "vertices": 217718,
+      "meshes": 111,
+      "materials": 35,
+      "animations": 5
+    }
+  ]
+}

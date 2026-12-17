@@ -1,7 +1,7 @@
 """Flat, source-linked survey guides. NOT terrain or reconstructed buildings.
 
 blender --background --factory-startup --python tools/blender/build_site_guides.py -- --output art/source/generated/valle_guides.blend
-Requires Blender; prepared but not run here. Existing output is preserved.
+Requires Blender 4.5 LTS. Existing output is preserved unless --overwrite is explicit.
 """
 import argparse
 import json

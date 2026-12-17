@@ -1,0 +1,13 @@
+{
+  "cut_meshes": [
+    "GR_box",
+    "GR_chassis",
+    "GR_u",
+    "GR_wtf"
+  ],
+  "aperture_m": [
+    0.32,
+    0.32
+  ],
+  "center_ray_clear": true
+}

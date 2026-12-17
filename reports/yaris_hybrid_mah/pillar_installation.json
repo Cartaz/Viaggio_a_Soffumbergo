@@ -1,0 +1,39 @@
+{
+  "backup": "%USERPROFILE%\\Documents\\Codex\\2026-10-19\\mi\\work\\hybrid-conversion\\surface-backup-20261019-232446",
+  "files": {
+    "art/source/yaris_hybrid_mah/yaris_hybrid_red.blend": "dd75a31c038044002c0d0abae62ad51273549868d16b9c07024e4a70f22bec0b",
+    "art/vehicles/yaris_hybrid_mah/yaris_hybrid_red.glb": "7812e07575976178e9c157f0005dad5fa91234a3fb30c2950443cfc1ef9a1941",
+    "art/vehicles/yaris_hybrid_mah/yaris_hybrid_red_game.glb": "8fb8068f7b59552308d2bf1ca728e65916c049798b595290c8f8d6059cb8cbf0",
+    "reports/yaris_hybrid_mah/surface_revision.json": "5d19c77f647436b0f4996be5e1f7eabcad38f8368b8d3a77e99d9adf5c82dabd",
+    "reports/yaris_hybrid_mah/game_variant.json": "0ea7198cd766d3ed552b16976e798ce91b7b3278d6c40053ff0e8455495ef2e2"
+  },
+  "asset_checks": [
+    {
+      "file": "yaris_hybrid_red.glb",
+      "meshes": 56,
+      "new_badges": 2,
+      "new_plates": 2,
+      "duplicate_glass": 0,
+      "badge_vertex_colors": true
+    },
+    {
+      "file": "yaris_hybrid_red_game.glb",
+      "meshes": 56,
+      "new_badges": 2,
+      "new_plates": 2,
+      "duplicate_glass": 0,
+      "badge_vertex_colors": true
+    }
+  ],
+  "preserved": {
+    "project.godot": "ec964d58421065aefc712e4ad0c2721f66ca56a9ffd6f6a55567425a5b5801f5",
+    "Avvia laboratorio.cmd": "43b18532e63a0f754b0382abd712ff5b0c2e3560e5accfd4db6fbebb62cfa7b6",
+    "art/vehicles/gr_yaris/gr_yaris_red.glb": "de144348877df26310c455b98b30b2d8325106b6c061959de8b12f1c922e16ff",
+    "art/vehicles/gr_yaris/gr_yaris_red_game.glb": "ee231ec3b380cc3f9b989cd8f6b3eb5515ab037f807eb2594f3a76471d767287",
+    "2021Toyota Yaris Hybird (No Driver) MAH Channel/2021Toyota Yaris Hybird MAH Channel.bussidmod": "3565e58ce1180dc5a3ae62dd7688c82c02cdaa145d1382db9e4e1a3a752df357",
+    "godot/scripts/vehicle_lab.gd": "a55fdff1515707cbc7ac6583deb7adc58066b64a0a16a5a78e7661f16e4ee1c0",
+    "godot/scripts/occupant_animation.gd": "1448ef5d624add9f6082831638d44b633802972e25fd00c3384e550bb3dce58e",
+    "godot/assets/characters/bernie.glb": "9d34c351df9d1eeedcf5f79ad836f9fe36c489ea361c2a0a740f000894457326",
+    "godot/assets/characters/bianca.glb": "2dbbc7f686e94a02505ce21d61de83997aad671f9eef475d150274ec2e65f353"
+  }
+}

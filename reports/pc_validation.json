@@ -1,0 +1,224 @@
+{
+  "schema_version": 1,
+  "utc": "2026-10-19T06:37:10.689162+00:00",
+  "source_commit": "0f87a46d022cee42d933fd0d98a9b49881a85022",
+  "working_tree_modified": true,
+  "platform": "Windows-11-10.0.26200-SP0",
+  "godot": "4.5.1.stable.official.f62fdbde1",
+  "target": {
+    "width": 3840,
+    "height": 2160,
+    "fps": 60,
+    "physics_hz": 120
+  },
+  "scope": "Real headless Jolt simulation; NOT a graphics performance measurement.",
+  "simulation_clock": "fixed-fps 240; simulated seconds, not wall time",
+  "checks": [
+    {
+      "name": "import",
+      "exit_code": 0,
+      "log": "captures/pc_validation/import.log",
+      "command": [
+        "C:\\Giochi\\Sviluppo\\Strumenti\\Godot-4.5.1\\Godot_v4.5.1-stable_win64_console.exe",
+        "--headless",
+        "--path",
+        "C:\\Giochi\\Sviluppo\\Viaggio a Soffumbergo",
+        "--editor",
+        "--quit"
+      ],
+      "passed": true
+    },
+    {
+      "name": "references",
+      "exit_code": 0,
+      "log": "captures/pc_validation/references.log",
+      "command": [
+        "C:\\Giochi\\Sviluppo\\Strumenti\\Godot-4.5.1\\Godot_v4.5.1-stable_win64_console.exe",
+        "--headless",
+        "--path",
+        "C:\\Giochi\\Sviluppo\\Viaggio a Soffumbergo",
+        "--script",
+        "res://godot/tests/reference_checks.gd"
+      ],
+      "passed": true
+    },
+    {
+      "name": "static_60",
+      "exit_code": 0,
+      "log": "captures/pc_validation/static_60.log",
+      "command": [
+        "C:\\Giochi\\Sviluppo\\Strumenti\\Godot-4.5.1\\Godot_v4.5.1-stable_win64_console.exe",
+        "--headless",
+        "--path",
+        "C:\\Giochi\\Sviluppo\\Viaggio a Soffumbergo",
+        "--fixed-fps",
+        "240",
+        "--script",
+        "res://godot/tests/static_bench.gd",
+        "--",
+        "--hz=60",
+        "--settle=60.0"
+      ],
+      "passed": true,
+      "metrics": {
+        "hz": 60,
+        "max_angular_velocity_rad_s": 2.55777031270554e-05,
+        "max_velocity_m_s": 3.77459036826622e-05,
+        "mean_support_N": 15745.0511413574,
+        "passed": true,
+        "relative_error": 7.24899203970393e-08,
+        "settling_seconds": 60.0,
+        "up_dot": 0.999992191791534,
+        "velocity_m_s": 3.77422693418339e-05,
+        "weight_N": 15745.05
+      }
+    },
+    {
+      "name": "driving_60",
+      "exit_code": 0,
+      "log": "captures/pc_validation/driving_60.log",
+      "command": [
+        "C:\\Giochi\\Sviluppo\\Strumenti\\Godot-4.5.1\\Godot_v4.5.1-stable_win64_console.exe",
+        "--headless",
+        "--path",
+        "C:\\Giochi\\Sviluppo\\Viaggio a Soffumbergo",
+        "--fixed-fps",
+        "240",
+        "--script",
+        "res://godot/tests/driving_bench.gd",
+        "--",
+        "--hz=60"
+      ],
+      "passed": true,
+      "metrics": {
+        "acceleration_speed_m_s": 4.69162893295288,
+        "braked_speed_m_s": 0.0272472817450762,
+        "distance_m": 7.44342109002173,
+        "failures": [],
+        "hz": 60,
+        "lateral_drift_m": 0.00894796289503574,
+        "passed": true,
+        "right_turn_angle_rad": 0.349878758260071
+      }
+    },
+    {
+      "name": "static_120",
+      "exit_code": 0,
+      "log": "captures/pc_validation/static_120.log",
+      "command": [
+        "C:\\Giochi\\Sviluppo\\Strumenti\\Godot-4.5.1\\Godot_v4.5.1-stable_win64_console.exe",
+        "--headless",
+        "--path",
+        "C:\\Giochi\\Sviluppo\\Viaggio a Soffumbergo",
+        "--fixed-fps",
+        "240",
+        "--script",
+        "res://godot/tests/static_bench.gd",
+        "--",
+        "--hz=120",
+        "--settle=60.0"
+      ],
+      "passed": true,
+      "metrics": {
+        "hz": 120,
+        "max_angular_velocity_rad_s": 2.81786033156095e-05,
+        "max_velocity_m_s": 4.16262373619247e-05,
+        "mean_support_N": 15745.0514831543,
+        "passed": true,
+        "relative_error": 9.41981318435703e-08,
+        "settling_seconds": 60.0,
+        "up_dot": 0.999992251396179,
+        "velocity_m_s": 4.16252260038164e-05,
+        "weight_N": 15745.05
+      }
+    },
+    {
+      "name": "driving_120",
+      "exit_code": 0,
+      "log": "captures/pc_validation/driving_120.log",
+      "command": [
+        "C:\\Giochi\\Sviluppo\\Strumenti\\Godot-4.5.1\\Godot_v4.5.1-stable_win64_console.exe",
+        "--headless",
+        "--path",
+        "C:\\Giochi\\Sviluppo\\Viaggio a Soffumbergo",
+        "--fixed-fps",
+        "240",
+        "--script",
+        "res://godot/tests/driving_bench.gd",
+        "--",
+        "--hz=120"
+      ],
+      "passed": true,
+      "metrics": {
+        "acceleration_speed_m_s": 4.70073366165161,
+        "braked_speed_m_s": 0.0272422302514315,
+        "distance_m": 7.4589983522892,
+        "failures": [],
+        "hz": 120,
+        "lateral_drift_m": 0.00720924139022827,
+        "passed": true,
+        "right_turn_angle_rad": 0.348165199789891
+      }
+    },
+    {
+      "name": "static_240",
+      "exit_code": 0,
+      "log": "captures/pc_validation/static_240.log",
+      "command": [
+        "C:\\Giochi\\Sviluppo\\Strumenti\\Godot-4.5.1\\Godot_v4.5.1-stable_win64_console.exe",
+        "--headless",
+        "--path",
+        "C:\\Giochi\\Sviluppo\\Viaggio a Soffumbergo",
+        "--fixed-fps",
+        "240",
+        "--script",
+        "res://godot/tests/static_bench.gd",
+        "--",
+        "--hz=240",
+        "--settle=60.0"
+      ],
+      "passed": true,
+      "metrics": {
+        "hz": 240,
+        "max_angular_velocity_rad_s": 1.89612710528309e-05,
+        "max_velocity_m_s": 2.80002532235812e-05,
+        "mean_support_N": 15745.0510609945,
+        "passed": true,
+        "relative_error": 6.73859064061892e-08,
+        "settling_seconds": 60.0,
+        "up_dot": 0.999992191791534,
+        "velocity_m_s": 2.79991763818543e-05,
+        "weight_N": 15745.05
+      }
+    },
+    {
+      "name": "driving_240",
+      "exit_code": 0,
+      "log": "captures/pc_validation/driving_240.log",
+      "command": [
+        "C:\\Giochi\\Sviluppo\\Strumenti\\Godot-4.5.1\\Godot_v4.5.1-stable_win64_console.exe",
+        "--headless",
+        "--path",
+        "C:\\Giochi\\Sviluppo\\Viaggio a Soffumbergo",
+        "--fixed-fps",
+        "240",
+        "--script",
+        "res://godot/tests/driving_bench.gd",
+        "--",
+        "--hz=240"
+      ],
+      "passed": true,
+      "metrics": {
+        "acceleration_speed_m_s": 4.7052435874939,
+        "braked_speed_m_s": 0.0272245388478041,
+        "distance_m": 7.46674020588398,
+        "failures": [],
+        "hz": 240,
+        "lateral_drift_m": 0.00632067397236824,
+        "passed": true,
+        "right_turn_angle_rad": 0.347142897854149
+      }
+    }
+  ],
+  "passed": true
+}

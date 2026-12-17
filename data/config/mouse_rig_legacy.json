@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "status": "sculpted_skinned_biped_candidate_emile_proportions",
+  "uniform_scale": 1.1,
+  "eye_scale": 1.35,
+  "warning": "Emile is the user-selected proportion reference: broad belly, narrow shoulders, cute pointed snout, no visible teeth. Original sculpted geometry with weighted skin. Proportions are under review. Fixed-length limbs and uniform scale remain mandatory.",
+  "segments_m": {
+    "upper_forelimb": 0.1,
+    "lower_forelimb": 0.09,
+    "upper_hindlimb": 0.14,
+    "lower_hindlimb": 0.12
+  },
+  "mechanics": {
+    "pedal_extension_travel_m": 0.04,
+    "pedal_lever_ratio": 2.0,
+    "seat_raise_range_m": [
+      0.0,
+      0.2
+    ]
+  },
+  "rules": {
+    "stretch_ik": false,
+    "locomotion": "biped",
+    "driver_posture": "seated_upright",
+    "hands": "paws",
+    "pose_fit_required_before_final_scale": true
+  }
+}

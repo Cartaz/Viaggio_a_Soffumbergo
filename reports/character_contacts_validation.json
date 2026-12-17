@@ -1,0 +1,10 @@
+{
+	"checks": 6834,
+	"driver_poses": 12,
+	"failures": [],
+	"minimum_coat_wheel_clearance_m": 0.0109824170023203,
+	"minimum_hand_wheel_clearance_m": 0.000543558470904827,
+	"minimum_tail_deck_clearance_m": 0.0502489471435545,
+	"passed": true,
+	"scope": "Sampled skinned surfaces at 12 extreme control poses, finger lengths and complete tail vertices; not general collision physics"
+}

@@ -1,0 +1,103 @@
+{
+  "scope": "Three targeted runs at 120 Hz after circular collision proxies",
+  "runs": [
+    {
+      "case": 5,
+      "metrics": {
+        "brake_start_speed_m_s": 0.0,
+        "exercise": 5,
+        "final_speed_m_s": 0.00197333982214332,
+        "final_up_dot": 0.999988794326782,
+        "finished": true,
+        "finite": true,
+        "first_lift_speed_m_s": -1.0,
+        "first_tip_speed_m_s": -1.0,
+        "hz": 120,
+        "max_grip_usage": 1.00000011920929,
+        "max_rise_m": 0.0,
+        "max_speed_m_s": 1.01509475708008,
+        "max_two_wheel_seconds": 0.891666666666666,
+        "mean_radius_error_m": 0.0,
+        "min_up_dot": 0.939692616462708,
+        "name": "Recupero da due ruote",
+        "stopping_distance_m": -1.0,
+        "ticks": 1440
+      },
+      "checks": {
+        "finite": true,
+        "complete": true,
+        "friction_budget": true,
+        "recovered": true,
+        "stopped": true,
+        "two_wheels": true
+      },
+      "passed": true
+    },
+    {
+      "case": 6,
+      "metrics": {
+        "brake_start_speed_m_s": 0.0,
+        "exercise": 6,
+        "final_speed_m_s": 7.05273987477995e-06,
+        "final_up_dot": -0.0427412986755371,
+        "finished": true,
+        "finite": true,
+        "first_lift_speed_m_s": -1.0,
+        "first_tip_speed_m_s": -1.0,
+        "hz": 120,
+        "max_grip_usage": 0.36906298995018,
+        "max_rise_m": 0.275384306907654,
+        "max_speed_m_s": 2.08863925933838,
+        "max_two_wheel_seconds": 1.15833333333333,
+        "mean_radius_error_m": 0.0,
+        "min_up_dot": -0.0510643720626831,
+        "name": "Ribaltamento per gravit\u00e0",
+        "stopping_distance_m": -1.0,
+        "ticks": 1440
+      },
+      "checks": {
+        "finite": true,
+        "complete": true,
+        "friction_budget": true,
+        "overturn": true,
+        "tipped": true
+      },
+      "passed": true
+    },
+    {
+      "case": 2,
+      "metrics": {
+        "brake_start_speed_m_s": 0.0,
+        "exercise": 2,
+        "final_speed_m_s": 2.13485007449776e-09,
+        "final_up_dot": -0.0427416563034058,
+        "finished": true,
+        "finite": true,
+        "first_lift_speed_m_s": 8.31923675537109,
+        "first_tip_speed_m_s": 9.01901912689209,
+        "hz": 120,
+        "max_grip_usage": 1.00000023841858,
+        "max_rise_m": 0.870596930384636,
+        "max_speed_m_s": 9.11000347137451,
+        "max_two_wheel_seconds": 2.34999999999999,
+        "mean_radius_error_m": 0.140565327928607,
+        "min_up_dot": -0.0786525011062622,
+        "name": "Cerchio progressivo",
+        "stopping_distance_m": -1.0,
+        "ticks": 4560
+      },
+      "checks": {
+        "finite": true,
+        "complete": true,
+        "friction_budget": true,
+        "lift": true,
+        "circle": true,
+        "two_wheels": true,
+        "overturn": true,
+        "tipped": true
+      },
+      "passed": true
+    }
+  ],
+  "passed": true
+}

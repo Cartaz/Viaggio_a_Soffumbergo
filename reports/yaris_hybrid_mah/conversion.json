@@ -1,0 +1,362 @@
+{
+  "source_header": {
+    "type": 0,
+    "title": "2021Toyota Yaris Hybird ",
+    "description": "3d model by fisherman.",
+    "author": "cvt MAH Channel",
+    "version": 0,
+    "thumbnail": null,
+    "__class__": "ModFile+Header"
+  },
+  "meshes": 56,
+  "parts": [
+    {
+      "name": "chassis",
+      "vertices": 11888,
+      "triangles": 10786,
+      "parent": "Body"
+    },
+    {
+      "name": "plasticInt_dash_bottom_Mesh_046",
+      "vertices": 64055,
+      "triangles": 54746,
+      "parent": "Body"
+    },
+    {
+      "name": "interiorA_top",
+      "vertices": 2774,
+      "triangles": 1644,
+      "parent": "Body"
+    },
+    {
+      "name": "Object002_Mesh_021",
+      "vertices": 28,
+      "triangles": 24,
+      "parent": "Body"
+    },
+    {
+      "name": "indicator_rr",
+      "vertices": 628,
+      "triangles": 470,
+      "parent": "Body"
+    },
+    {
+      "name": "reversinglight_r",
+      "vertices": 533,
+      "triangles": 384,
+      "parent": "Body"
+    },
+    {
+      "name": "reversinglight_l",
+      "vertices": 524,
+      "triangles": 384,
+      "parent": "Body"
+    },
+    {
+      "name": "taillight_r",
+      "vertices": 1603,
+      "triangles": 800,
+      "parent": "Body"
+    },
+    {
+      "name": "taillight_l",
+      "vertices": 1603,
+      "triangles": 800,
+      "parent": "Body"
+    },
+    {
+      "name": "extralight_2",
+      "vertices": 1065,
+      "triangles": 890,
+      "parent": "Body"
+    },
+    {
+      "name": "extralight_1",
+      "vertices": 1095,
+      "triangles": 890,
+      "parent": "Body"
+    },
+    {
+      "name": "headlight_r",
+      "vertices": 3778,
+      "triangles": 1791,
+      "parent": "Body"
+    },
+    {
+      "name": "headlight_l",
+      "vertices": 3784,
+      "triangles": 1791,
+      "parent": "Body"
+    },
+    {
+      "name": "door_pside_r",
+      "vertices": 14574,
+      "triangles": 14733,
+      "parent": "Door_RR"
+    },
+    {
+      "name": "door_pside_f",
+      "vertices": 14538,
+      "triangles": 15464,
+      "parent": "Door_FR"
+    },
+    {
+      "name": "door_pside_f.003",
+      "vertices": 1671,
+      "triangles": 962,
+      "parent": "Door_FR"
+    },
+    {
+      "name": "dm",
+      "vertices": 80,
+      "triangles": 71,
+      "parent": "Door_FR"
+    },
+    {
+      "name": "ds.001",
+      "vertices": 316,
+      "triangles": 160,
+      "parent": "Door_FR"
+    },
+    {
+      "name": "dm.002",
+      "vertices": 86,
+      "triangles": 60,
+      "parent": "Door_FR"
+    },
+    {
+      "name": "door_dside_f",
+      "vertices": 14909,
+      "triangles": 15696,
+      "parent": "Door_FL"
+    },
+    {
+      "name": "door_dside_f.001",
+      "vertices": 1728,
+      "triangles": 982,
+      "parent": "Door_FL"
+    },
+    {
+      "name": "ds",
+      "vertices": 395,
+      "triangles": 220,
+      "parent": "Door_FL"
+    },
+    {
+      "name": "dm.001",
+      "vertices": 78,
+      "triangles": 71,
+      "parent": "Door_FL"
+    },
+    {
+      "name": "door_dside_r",
+      "vertices": 14556,
+      "triangles": 14725,
+      "parent": "Door_RL"
+    },
+    {
+      "name": "indicator_lr",
+      "vertices": 653,
+      "triangles": 470,
+      "parent": "Body"
+    },
+    {
+      "name": "glassDarkB_window_r",
+      "vertices": 662,
+      "triangles": 992,
+      "parent": "Body"
+    },
+    {
+      "name": "windscreen",
+      "vertices": 7146,
+      "triangles": 5392,
+      "parent": "Body"
+    },
+    {
+      "name": "_wheel_lf_",
+      "vertices": 35874,
+      "triangles": 34865,
+      "parent": "Wheel_FL"
+    },
+    {
+      "name": "chassis.001",
+      "vertices": 1950,
+      "triangles": 1588,
+      "parent": "Body"
+    },
+    {
+      "name": "chassis.002",
+      "vertices": 32882,
+      "triangles": 23224,
+      "parent": "Body"
+    },
+    {
+      "name": "chassis.003",
+      "vertices": 9939,
+      "triangles": 6280,
+      "parent": "Body"
+    },
+    {
+      "name": "chassis.004",
+      "vertices": 9317,
+      "triangles": 7206,
+      "parent": "Body"
+    },
+    {
+      "name": "chassis.005",
+      "vertices": 10054,
+      "triangles": 7540,
+      "parent": "Body"
+    },
+    {
+      "name": "gps",
+      "vertices": 302,
+      "triangles": 380,
+      "parent": "Body"
+    },
+    {
+      "name": "plasticInt_dash_bottom_Mesh_046.004",
+      "vertices": 4688,
+      "triangles": 4232,
+      "parent": "Body"
+    },
+    {
+      "name": "interiorA_top.001",
+      "vertices": 132,
+      "triangles": 92,
+      "parent": "Body"
+    },
+    {
+      "name": "interiorA_top.002",
+      "vertices": 696,
+      "triangles": 328,
+      "parent": "Body"
+    },
+    {
+      "name": "interiorA_top.003",
+      "vertices": 18699,
+      "triangles": 13144,
+      "parent": "Body"
+    },
+    {
+      "name": "interiorA_top.004",
+      "vertices": 648,
+      "triangles": 986,
+      "parent": "Body"
+    },
+    {
+      "name": "interiorA_top.005",
+      "vertices": 3301,
+      "triangles": 1786,
+      "parent": "Body"
+    },
+    {
+      "name": "interiorA_top.006",
+      "vertices": 153,
+      "triangles": 162,
+      "parent": "Body"
+    },
+    {
+      "name": "Object002_Mesh_021.001",
+      "vertices": 1341,
+      "triangles": 592,
+      "parent": "Body"
+    },
+    {
+      "name": "Object002_Mesh_021.002",
+      "vertices": 10770,
+      "triangles": 8704,
+      "parent": "Body"
+    },
+    {
+      "name": "interiorA_top.007",
+      "vertices": 4831,
+      "triangles": 4138,
+      "parent": "Body"
+    },
+    {
+      "name": "interiorA_top.008",
+      "vertices": 4876,
+      "triangles": 4166,
+      "parent": "Body"
+    },
+    {
+      "name": "mid",
+      "vertices": 21,
+      "triangles": 24,
+      "parent": "Body"
+    },
+    {
+      "name": "plasticInt_dash_bottom_Mesh_046.001",
+      "vertices": 3605,
+      "triangles": 3267,
+      "parent": "Body"
+    },
+    {
+      "name": "chassis.006",
+      "vertices": 948,
+      "triangles": 1276,
+      "parent": "Body"
+    },
+    {
+      "name": "_wheel_lf_.001",
+      "vertices": 35874,
+      "triangles": 34865,
+      "parent": "Wheel_RL"
+    },
+    {
+      "name": "_wheel_lf_.002",
+      "vertices": 35836,
+      "triangles": 34865,
+      "parent": "Wheel_FR"
+    },
+    {
+      "name": "_wheel_lf_.003",
+      "vertices": 35823,
+      "triangles": 34865,
+      "parent": "Wheel_RR"
+    },
+    {
+      "name": "steeringwheel",
+      "vertices": 9024,
+      "triangles": 9584,
+      "parent": "SteeringWheel"
+    },
+    {
+      "name": "windscreen.001",
+      "vertices": 328,
+      "triangles": 532,
+      "parent": "Body"
+    },
+    {
+      "name": "windscreen.002",
+      "vertices": 328,
+      "triangles": 532,
+      "parent": "Body"
+    },
+    {
+      "name": "windscreen.003",
+      "vertices": 328,
+      "triangles": 532,
+      "parent": "Body"
+    },
+    {
+      "name": "glassDarkB_window_r.001",
+      "vertices": 662,
+      "triangles": 992,
+      "parent": "Body"
+    }
+  ],
+  "longitudinal_scale": 1.0625572402335774,
+  "width_scale": 1.028531281028759,
+  "wheelbase_m": 2.56,
+  "doors": 4,
+  "hatch_articulated": false,
+  "steering_restored_left": true,
+  "all_11_source_textures_decoded": true,
+  "excluded_editor_helpers": [
+    "Cube",
+    "Steer_Wheel (generic mesh only)"
+  ],
+  "source_archive_modified": false
+}

@@ -1,0 +1,20 @@
+{
+	"engine": "4.5.1-stable (official)",
+	"exercise": 2,
+	"frames": 600,
+	"fullscreen_input_verified": true,
+	"gpu": "AMD Radeon RX 6800",
+	"height": 2160,
+	"max_ms": 16.961,
+	"mean_fps": 59.9957942948199,
+	"p95_ms": 16.817,
+	"p99_ms": 16.883,
+	"physics_hz": 120,
+	"render_scale": 1.0,
+	"renderer": "gl_compatibility",
+	"scope": "Synthetic lab only; no final assets or real route",
+	"screen_size": "(3840, 2160)",
+	"vsync": 1,
+	"width": 3840,
+	"window_size": "(3840, 2160)"
+}

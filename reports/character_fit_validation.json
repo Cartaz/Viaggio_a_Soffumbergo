@@ -1,0 +1,11 @@
+{
+	"bones_per_character": 46,
+	"checks": 9992,
+	"failures": [],
+	"max_bone_length_error_m": 0.0000000420212745710913,
+	"max_mechanism_length_error_m": 0.0000000596046447753906,
+	"max_paw_contact_error_m": 0.000000066640019724673,
+	"passed": true,
+	"scope": "Sculpted character rig fit only; not likeness, collisions or physical occupant validation",
+	"uniform_scale": 1.1
+}

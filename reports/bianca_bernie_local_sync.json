@@ -1,0 +1,26 @@
+{
+  "local_directory": "C:\\Giochi\\Sviluppo\\Viaggio a Soffumbergo",
+  "updated_at": "2026-10-19T15:53:02.492045",
+  "source_commit": "079e852c0dd39c328d65fd1345789ca315b5c7b0",
+  "integration": "Latest approved character assets and animation merged with pre-existing local driving exercises; existing uncommitted work preserved. Git history not reset.",
+  "backup": "C:\\Giochi\\Sviluppo\\Backup Viaggio a Soffumbergo\\prima-bianca-bernie-20261019-154618.zip",
+  "checks": {
+    "asset_hashes": "match source",
+    "editor_import": "passed",
+    "python": "28 tests passed",
+    "contact_poses": "540 cases passed",
+    "exercise_controls": "passed across 8 exercises, restart and manual takeover",
+    "driving_120_hz": "passed",
+    "legacy_scene_smoke": "passed",
+    "in_game_renderer": "driver acceleration, lookout cornering and braking screenshots inspected",
+    "gdscript": "30 scripts format/lint passed"
+  },
+  "sha256": {
+    "godot/assets/characters/bernie.glb": "9d34c351df9d1eeedcf5f79ad836f9fe36c489ea361c2a0a740f000894457326",
+    "godot/assets/characters/bianca.glb": "2dbbc7f686e94a02505ce21d61de83997aad671f9eef475d150274ec2e65f353",
+    "art/source/characters.blend": "180c0d29a1407ff07296ab417fc99c6af412cc4d69130301bbe2bdb0e8f4cf0d",
+    "art/source/occupant_animation.blend": "078b5a64af7e7f1b7c6593cee38d0ec5c64a7bc0dceab04527d56263b8675d6f",
+    "godot/scripts/occupant_animation.gd": "9a5b75f8981fbd843392265cc0f2f2effedde0581238977664fc554d0791cae7",
+    "godot/scripts/cape_motion.gd": "e1db52ea570f6802480ef8afed6dacdf0c2fddfd655cd80bbc1ff51f0e6af9a4"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "source": "gcmyarisgr/dlc.rpf",
+  "variant": "GR Yaris, red",
+  "source_uniform_scale": 1.074716269241321,
+  "meshes": 26,
+  "vertices": 419507,
+  "paint_materials": [
+    "GR_vehicle_generic_smallspecmap [PRIMARY]"
+  ],
+  "stock_texture_fallbacks": [
+    "black",
+    "vehicle_generic_smallspecmap",
+    "vehicle_generic_tyrewallblack"
+  ],
+  "doors": 2,
+  "hatch_articulated": false,
+  "original_archive_modified": false
+}

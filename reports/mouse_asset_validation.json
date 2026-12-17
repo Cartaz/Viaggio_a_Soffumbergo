@@ -1,0 +1,10 @@
+{
+	"bones": 46,
+	"checks": 224,
+	"failures": [],
+	"max_weight_sum_error": 0.0000305555295199156,
+	"meshes": 31,
+	"passed": true,
+	"scope": "Imported mesh binding and rest axes; visual likeness remains a review of rendered views",
+	"vertices": 340299
+}

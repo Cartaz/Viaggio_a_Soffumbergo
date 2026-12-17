@@ -1,0 +1,100 @@
+{
+  "duplicate_glass_removed": [
+    {
+      "name": "Hybrid_windscreen.002",
+      "triangles": 532
+    },
+    {
+      "name": "Hybrid_windscreen.003",
+      "triangles": 532
+    },
+    {
+      "name": "Hybrid_glassDarkB_window_r.001",
+      "triangles": 992
+    }
+  ],
+  "lens_separation_m": {
+    "Hybrid_glassDarkB_window_r": [
+      0,
+      -0.0015,
+      0.001
+    ],
+    "Hybrid_windscreen.001": [
+      0,
+      0.001,
+      0.0015
+    ],
+    "Hybrid_windscreen": [
+      0,
+      0.0015,
+      0
+    ],
+    "Hybrid_plasticInt_dash_bottom_Mesh_046.004": [
+      0,
+      -0.0015,
+      0
+    ],
+    "Hybrid_interiorA_top": [
+      0,
+      -0.002,
+      0
+    ],
+    "Hybrid_interiorA_top.006": [
+      0,
+      -0.002,
+      0
+    ]
+  },
+  "old_badge_backing_faces_removed": 560,
+  "exterior_preserved_during_dashboard_mirror": true,
+  "badges": [
+    {
+      "position": "front",
+      "chrome_vertices": 590,
+      "normal": [
+        -0.0009555324795655906,
+        0.8983224630355835,
+        0.4393356144428253
+      ],
+      "center": [
+        -0.0005444472772069275,
+        2.047927141189575,
+        0.7338176965713501
+      ]
+    },
+    {
+      "position": "rear",
+      "chrome_vertices": 591,
+      "normal": [
+        0.000886848836671561,
+        -0.9987865090370178,
+        -0.0492413155734539
+      ],
+      "center": [
+        0.0012259043287485838,
+        -1.7882812023162842,
+        0.9589179754257202
+      ]
+    }
+  ],
+  "plates": [
+    {
+      "position": "front",
+      "text": "GK 299 DV",
+      "size_m": [
+        0.52,
+        0.11
+      ],
+      "style": "Italy / EU bands / twelve stars / I"
+    },
+    {
+      "position": "rear",
+      "text": "GK 299 DV",
+      "size_m": [
+        0.52,
+        0.11
+      ],
+      "style": "Italy / EU bands / twelve stars / I"
+    }
+  ]
+}

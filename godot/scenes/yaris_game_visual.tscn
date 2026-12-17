@@ -1,0 +1,12 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://godot/scripts/yaris_visual.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://art/vehicles/yaris_hybrid_mah/yaris_hybrid_red_game.glb" id="2_model"]
+
+[node name="YarisGameVisual" type="Node3D"]
+script = ExtResource("1_script")
+
+[node name="Model" parent="." instance=ExtResource("2_model")]
+
+[node name="CabinView" type="Node3D" parent="."]
+position = Vector3(0, 1.21, 0.58)

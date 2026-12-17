@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "status": "candidate_fit_not_final_anatomy_or_measured_yaris_interior",
+  "axes": "Godot X right, Y up, -Z forward; metres",
+  "driver_root_m": [-0.34, 0.892, 0.12],
+  "driver_pitch_degrees": -5.0,
+  "wheel_center_m": [-0.34, 0.975, -0.160],
+  "wheel_radius_m": 0.100,
+  "wheel_max_rotation_rad": 0.35,
+  "seat_factory_top_m": 0.50,
+  "seat_raise_m": 0.15,
+  "pedal_rest_y_m": 0.66,
+  "pedal_rest_z_m": -0.015,
+  "pedal_original_y_m": 0.30,
+  "pedal_original_z_m": -0.85,
+  "passenger_root_m": [0.30, 5.9185, 0.18],
+  "deck_top_y_m": 5.66,
+  "roof_y_m": 1.465,
+  "warning": "Original skinned characters with articulated hands. Control locations are custom adaptations, not measured factory cabin coordinates. Physical occupants and climbing/door transition are not implemented."
+}

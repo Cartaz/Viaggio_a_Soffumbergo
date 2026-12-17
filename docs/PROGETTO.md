@@ -1,8 +1,10 @@
 # Coffa e tornanti
 
+> Aggiornamento personaggi del 19/10/2026: l’utente ha autorizzato corporature adattate agli studi e locomozione bipede, con Bianca più affusolata e Bernie compatto. Questa scelta supera i precedenti riferimenti all’esclusività quadrupede e ai soli occhi deformati. Due modelli vestiti hanno ora rig, guida/tenuta animate e reazioni verificate nel laboratorio. Cammino, scalata e fitting finale restano aperti; vedere anche ANIMAZIONI.md. Vedere [PERSONAGGI.md](PERSONAGGI.md).
+
 ## Progetto di un’esperienza di guida ed esplorazione 3D fra Faedis e Soffumbergo
 
-Versione 2.0 — 19 ottobre 2026. Documento di progettazione, non prototipo già implementato. Integra la Trend senza optional, anatomia naturale dei topolini con soli occhi ingranditi, prolunghe meccaniche, fedeltà concentrata su Valle, parcheggio nel prato ed esplorazione a piedi.
+Versione 2.1 — 19 ottobre 2026. Documento di progettazione, non gioco già implementato. Integra la Trend senza optional, topolini cartooneschi bipedi con guidatore seduto, prolunghe meccaniche, fedeltà concentrata su Valle, parcheggio nel prato ed esplorazione a piedi. La nuova direzione dei personaggi sostituisce quella naturale quadrupede su richiesta esplicita dell’utente.
 
 Un’auto piccola, due topolini grandi e un albero maestro decisamente fuori scala: una gita verso Soffumbergo diventa una prova di guida delicata, fra boschi, borghi e panorami friulani.
 
@@ -15,7 +17,7 @@ Un’auto piccola, due topolini grandi e un albero maestro decisamente fuori sca
 | Grafica | 3D dettagliato e cartoonesco, forme morbide, materiali curati, atmosfera accogliente |
 | Veicolo | Toyota Yaris Hybrid MY 2022 Trend per il mercato italiano, rossa, senza optional aggiuntivi, proporzioni fedeli |
 | Modifica | Foro nel tetto, albero maestro e coffa occupata dalla passeggera |
-| Personaggi | Proporzioni da topo naturale come IMG_8548.webp; unica deformazione anatomica: occhi grandi ed espressivi come IMG_8549.png; lui guida, lei è sulla coffa in tenuta da picnic |
+| Personaggi | Topolini cartooneschi tondi e bipedi come nei due nuovi riferimenti di posa; occhi e orecchie grandi, muso corto; lui seduto alla guida, lei sulla coffa in tenuta da picnic |
 | Movimento | Dinamica fisica coerente per veicolo, struttura e movimento corporeo dei personaggi |
 | Meta della gita | Valle di Soffumbergo: parcheggio in una zona verde lungo la strada sotto il paese, discesa dall’auto e visita a piedi |
 | Sfida completa | Raggiungere la meta, effettuare la sosta e tornare a Faedis completando l’anello senza ribaltarsi |
@@ -219,7 +221,7 @@ Foro del tetto realmente modellato, con bordo rifinito e collare visibile. L’a
 
 La coffa ha pavimento, parapetto in legno, fissaggi, una bandierina e un piccolo cesto. Nessuna vela nella prima versione: introdurrebbe un’altra meccanica aerodinamica prima di aver stabilizzato quella centrale.
 
-Quota iniziale di progetto del pavimento: circa 5,5 m dal suolo a vettura ferma. L’altezza complessiva si ricalcola con il topo ad anatomia naturale e la sua postura; la precedente ipotesi intorno a 7 m non è una dimensione da imporre. Sono valori da sperimentare. La coffa deve essere leggibile senza oscurare la strada e avere una via di discesa visibile.
+Quota iniziale di progetto del pavimento: circa 5,5 m dal suolo a vettura ferma. L’altezza complessiva si ricalcola con il topo bipede e la sua postura; la precedente ipotesi intorno a 7 m non è una dimensione da imporre. Sono valori da sperimentare. La coffa deve essere leggibile senza oscurare la strada e avere una via di discesa visibile.
 
 Il carico non si stacca durante il normale gioco. La deformazione strutturale completa non è inclusa: elasticità limitata e ribaltamento sono sufficienti. Gli oggetti da picnic sono vincolati; un cappello può muoversi senza diventare causa casuale di fallimento.
 
@@ -227,11 +229,13 @@ Il carico non si stacca durante il normale gioco. La deformazione strutturale co
 
 ### 8.1 Design
 
-**Riferimento anatomico vincolante: IMG_8548.webp, osservato direttamente.** Corpo raccolto e arrotondato, muso da roditore, zampe corte, orecchie proporzionate, vibrisse e coda sottile. Non si costruisce un corpo umano con testa da topo. L’impressione cicciottina e goffa deriva dalla sagoma e dalle reazioni.
+**Direzione aggiornata su richiesta dell’utente il 19 ottobre 2026:** i due nuovi riferimenti illustrati sostituiscono il precedente vincolo di anatomia naturale. Corpo tondo e verticale, muso corto, zampe corte e coda sottile. I protagonisti stanno e camminano sulle due zampe posteriori; il guidatore deve essere seduto.
 
-**Unica eccezione anatomica: occhi grandi ed espressivi**, secondo IMG_8549.png. Ingrandire gli occhi preservando il volume generale di cranio e muso; espressioni tramite sguardo, palpebre, inclinazione della testa e riflessi. Le mani disegnate e gli accessori del meme non sono riferimenti anatomici. Non ingrandire anche orecchie e zampe.
+**Occhi scuri grandi e orecchie tonde grandi**, come nei nuovi riferimenti. Espressioni tramite sguardo, palpebre, inclinazione della testa e riflessi. Le estremità rimangono piccole zampe stilizzate. I riferimenti guidano la posa e la sagoma; non diventano texture del gioco.
 
-La taglia complessiva resta quella di personaggi grandi rispetto a topi reali, come concordato inizialmente; la scala precisa si fissa con una prova sul sedile e si applica uniformemente al corpo. Le proporzioni naturali prevalgono sulla vecchia ipotesi di postura umana. La taglia umana non impone gambe, busto o altezza eretta da persona. Masse e baricentri si ricalcolano dopo la scelta: gli 85 kg dell’esempio restano ipotesi, non vincoli artistici.
+Revisione successiva dello stesso giorno: l’utente indica Emile di Ratatouille come riferimento principale delle proporzioni. Ventre ampio, spalle strette, arti corti; il modello deve superare la semplicità degli ingombri iniziali. Ultima correzione confermata: musetto a punta carino, senza denti visibili. Non sono necessari i singoli peli. Il banco ora carica una mesh originale scolpita in Blender e deformata con pesi sul rig.
+
+La taglia complessiva resta grande rispetto a topi reali; la scala precisa si fissa con una prova sul sedile e si applica uniformemente al corpo. Il banco di posa usa una scala candidata 1,10, da valutare insieme alla sagoma. Masse e baricentri si ricalcolano dopo la scelta: gli 85 kg dell’esempio restano ipotesi, non vincoli artistici.
 
 Il rig conserva lunghezze ossee fisse; IK con limiti articolari e senza stiramento. Per raggiungere un bersaglio si adattano meccanismo, seduta e posa entro i limiti. È vietato allungare una zampa per far funzionare la scena.
 
@@ -253,7 +257,7 @@ Il volante segue l’effettivo angolo delle ruote, non il solo tasto premuto. Ev
 
 ### 8.3 Passeggera
 
-A bassa sollecitazione guarda il panorama e si gira. La postura prevalente è raccolta o sui quattro appoggi; può sollevarsi brevemente sulle zampe posteriori senza locomozione umana. Quando aumenta l’accelerazione laterale, abbassa il corpo, allarga gli appoggi e cerca il parapetto con le zampe anteriori. In frenata tende a spostarsi in avanti rispetto all’auto; nelle curve il movimento relativo iniziale tende all’esterno, seguito dalla correzione attiva.
+A bassa sollecitazione sta sulle due zampe posteriori, guarda il panorama e si gira. Quando aumenta l’accelerazione laterale, abbassa il corpo, allarga gli appoggi e cerca il parapetto con le zampe anteriori. In frenata tende a spostarsi in avanti rispetto all’auto; nelle curve il movimento relativo iniziale tende all’esterno, seguito dalla correzione attiva.
 
 Le zampe rimangono sulla piattaforma o sugli appoggi raggiungibili con IK senza stiramento; il corpo segue un equilibrio attivo con limiti anatomici e ritardi. Parapetto e impugnature si adattano alla sua portata. Vestito, orecchie, coda e cappello hanno movimento secondario smorzato, principalmente visivo.
 
@@ -392,7 +396,7 @@ Risultati: completamento valido, tempo, reset, settori, massimo rollio e momenti
 
 **Masse durante la sosta:** ogni personaggio ha un solo responsabile della propria massa. Passare dal corpo equivalente al corpo indipendente mantenendo posa e velocità e verificando la conservazione della quantità di moto; durante la transizione i vincoli e i contatti con auto, scaletta e pedane continuano a trasmettere il peso alla struttura. La quota del carico cambia progressivamente perché il corpo si sposta realmente. Non interpolare percentuali di massa fra due corpi scollegati e non cancellare istantaneamente il peso mentre il personaggio è ancora in alto. Il controller CharacterBody a terra richiede un adattatore di interazione, perché non sostituisce automaticamente il corpo dinamico usato nella scalata. Non consentire di guidare durante questi passaggi. L'adattatore fisico e le animazioni vanno ancora implementati e collaudati.
 
-**Esplorazione:** controllare il topolino in terza persona lungo esterni, stradine, slarghi e percorsi effettivamente documentati di Valle. Camminata e piccolo trotto sui quattro appoggi, brevi posture sulle zampe posteriori per osservare, salita di gradini compatibili con anatomia e scala. Niente gambe allungabili o camminata umana standard. La camera si adatta alla sua altezza e permette di guardare edifici e panorama senza perdere il personaggio.
+**Esplorazione:** controllare il topolino in terza persona lungo esterni, stradine, slarghi e percorsi effettivamente documentati di Valle. Camminata e piccolo trotto bipedi, salita di gradini compatibili con sagoma e scala. Niente gambe allungabili. La camera si adatta alla sua altezza e permette di guardare edifici e panorama senza perdere il personaggio.
 
 La compagna segue usando un percorso navigabile controllato, attende nei passaggi stretti e si avvicina ai punti di osservazione. Deve poter raggiungere tutti i punti richiesti senza attraversare muri o comparire continuamente accanto al giocatore. Se resta bloccata, prima ripianifica; un recupero eccezionale usa un punto sicuro fuori dall’inquadratura e non influisce sulla validità del giro. Non trasformare l’IA della compagna in una causa di fallimento della guida.
 
@@ -408,7 +412,7 @@ Attività minime: raggiungere lo spazio della chiesa e un punto panoramico acces
 
 - Si può camminare dal prato al borgo e tornare senza ricaricare una scena scollegata; se il mondo è suddiviso in settori, il passaggio rimane continuo per il giocatore.
 - Chiesa, campanile, accessi e spazi circostanti conservano relazioni e forme documentate. La stilizzazione riguarda materiali e dettagli, senza sostituire la geografia con una scenografia generica.
-- Zampe e portata degli arti restano identiche in guida, sulla scaletta e a terra; occhi grandi come sola modifica anatomica.
+- Zampe e portata degli arti restano identiche in guida, sulla scaletta e a terra; corpo, occhi e orecchie seguono la nuova direzione cartoonesca bipede.
 - Non si può partire senza la compagna sulla coffa, creare più copie degli occupanti, duplicare il loro peso o lasciare l’auto in moto durante la visita.
 - Almeno venti cicli di parcheggio, uscita, visita, rientro e ripartenza senza blocchi, perdita di progressione o deriva della massa totale.
 - Gradini, vicoli e porte delle transizioni si provano alla scala definitiva dei protagonisti; piedi/zampe non pattinano e la coda non si incastra sistematicamente.
@@ -462,7 +466,7 @@ GDScript tipizzato per logica, UI, strumenti e prima implementazione fisica. Pas
 | Dinamica veicolo | Telaio, sospensioni, ruote, trazione e frenata | Stato fisico e telemetria per ruota |
 | Struttura alta | Masse, flessione, coffa e vincoli | Stato relativo e reazioni sul telaio |
 | Personaggi | Anatomia vincolata, postura, IK senza stiramento, sguardo e occhi espressivi | Accelerazioni fisiche e bersagli d’animazione |
-| Esplorazione | Locomozione a quattro zampe, interazioni e compagna | Input a piedi, collisioni e percorso |
+| Esplorazione | Locomozione bipede, interazioni e compagna | Input a piedi, collisioni e percorso |
 | Transizioni | Porte, pedane, scaletta, occupanti e trasferimento delle masse | Stati di sosta, discesa e risalita |
 | Percorso | Geometria, materiali, checkpoint e settori | Progressione, contatto stradale e punti sicuri |
 | Mondo | Terreno, edifici, vegetazione e caricamento settori | Visibilità e disponibilità delle collisioni |
@@ -579,7 +583,7 @@ Provare: traguardo anticipato, passaggio inverso, salto di checkpoint, scorciato
 
 ### 20.4 Prestazioni e piattaforme
 
-Misurare nella build esportata, dopo riscaldamento, su un giro intero e su scene peggiori ripetute. Registrare hardware, OS, driver, risoluzione, preset, versione motore e parametri fisici. Obiettivo iniziale sulla macchina di riferimento: frame time al 95° percentile entro 20 ms, al 99° entro 33,3 ms e media almeno 60 fps a 1080p nel preset concordato; documentare stalli isolati e caricamenti.
+Misurare nella build esportata, dopo riscaldamento, su un giro intero e su scene peggiori ripetute. Registrare hardware, OS, driver, risoluzione, preset, versione motore e parametri fisici. Target confermato dall’utente il 19 ottobre 2026: **monitor 3840 × 2160 a 60 Hz, obiettivo 60 FPS**, budget nominale 16,67 ms per fotogramma. Criteri iniziali: frame time al 95° percentile entro 20 ms, al 99° entro 33,3 ms e media almeno 60 fps a 4K nel preset concordato; documentare stalli isolati e caricamenti. L’esecuzione del piazzale sintetico non convalida questi criteri per l’ambiente completo.
 
 Eseguire almeno tre giri consecutivi senza crescita anomala della memoria. Verificare avvio a rete disconnessa, assenza di dipendenze di sviluppo sul PC destinatario, input, audio, cambio risoluzione e salvataggio impostazioni. I test Linux e Windows devono avvenire su sistemi reali o ambienti effettivamente capaci di eseguire e visualizzare la build: esportare un file non equivale a collaudarlo.
 
@@ -623,7 +627,7 @@ Il primo prodotto intermedio da costruire è il laboratorio fisico. La prima ver
 ## 24. Informazioni ancora utili
 
 1. Punto preciso del prato: PV-01 è un candidato osservato, da confermare rispetto alla zona intesa dall’utente. Si può proseguire con un’area provvisoria senza dichiararla definitiva.
-2. Colori del pelo, abiti e nomi restano personalizzabili; anatomia naturale e occhi grandi sono già vincolanti.
+2. Colori del pelo, abiti e nomi restano personalizzabili; postura bipede, guidatore seduto e direzione cartoonesca sono già vincolanti.
 3. Il verso di lavoro proposto è Faedis → Campeglio → Valle → ritorno a Faedis. La preferenza opposta cambierebbe camera e tutorial, senza richiedere un nuovo anello.
 
 Località, anello, Trend senza optional, anatomia, occhi grandi, priorità di fedeltà ed esplorazione sono già chiariti. Le scelte aperte non impediscono laboratorio fisico e strumenti. La visita a Valle è una tappa della gita; il ritorno preserva l’obiettivo originario del giro completo.
@@ -644,7 +648,7 @@ Aggiornamento del 19 ottobre 2026: osservati i nuovi allegati, ripreso Street Vi
 - **[S8] Godot — Physics interpolation introduction.** Distinzione fra aggiornamento fisico e visualizzazione interpolata. Il valore proposto di 120 Hz è una scelta da collaudare. [Documentazione](https://docs.godotengine.org/en/stable/tutorials/physics/interpolation/physics_interpolation_introduction.html).
 - **[S9] NHTSA — Crash Prevention Effectiveness of Light-Vehicle Electronic Stability Control, DOT HS 811 486, giugno 2011, appendice.** Definizione del fattore statico di stabilità. [Rapporto ufficiale PDF](https://crashstats.nhtsa.dot.gov/Api/Public/ViewPublication/811486).
 - **[S10] OpenStreetMap Foundation — Copyright and License.** Attribuzione e condizioni dei dati OSM. [Indicazioni ufficiali](https://www.openstreetmap.org/copyright).
-- **[S14] Allegati dell’utente IMG_8548.webp e IMG_8549.png.** Primo riferimento per anatomia, secondo per occhi ingranditi; entrambi aperti e osservati. Nessuna identificazione di specie zoologica dedotta dalla sola foto.
+- **[S14] Allegati dell’utente IMG_8548.webp e IMG_8549.png.** Riferimenti precedenti, superati dai due nuovi topolini illustrati del 19 ottobre 2026. Provenienza e conservazione in `references/README.md`. Nessuna identificazione di specie zoologica dedotta dalle immagini.
 - **[S15] Google Street View, via Prestento, sessione del 19 ottobre 2026.** Osservazione diretta di prato e strada sul lato occidentale di Valle. Il prato PV-01 è un candidato di progetto; data delle immagini esposta marzo 2026. Non attestati confini catastali, misure o uso pubblico del terreno.
 - **[S16] YukioSanjo, Faedis – Valle – Chiesa 1, 7 ottobre 2020, CC BY-SA 4.0.** Foto originale osservata; facciata e rapporto con l’edificio adiacente. [Pagina del file](https://commons.wikimedia.org/wiki/File:Faedis_-_Valle_-_Chiesa_1.jpg).
 - **[S17] YukioSanjo, Faedis – Valle – Chiesa – 2, 7 ottobre 2020, CC BY-SA 4.0.** Foto originale osservata; campanile, orologio e rapporto con la chiesa. [Pagina del file](https://commons.wikimedia.org/wiki/File:Faedis_-_Valle_-_Chiesa_-_2.jpg).

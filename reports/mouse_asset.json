@@ -1,0 +1,9 @@
+{
+  "status": "sculpted_proportion_candidate",
+  "meshes": 31,
+  "triangles": 677500,
+  "bones": 46,
+  "asset": "godot\\assets\\characters\\soffumbergo_mouse.glb",
+  "reference": "User supplied Emile image, proportions only; no reference pixels or third-party mesh embedded",
+  "skinning": "unified coat with shoulder blends; 28 articulated digit bones; runtime round tail from four fixed segments"
+}

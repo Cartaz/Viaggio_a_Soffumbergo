@@ -1,0 +1,202 @@
+[
+  {
+    "file": "content.xml",
+    "bytes": 2680,
+    "resource": false
+  },
+  {
+    "file": "data\\carcols.meta",
+    "bytes": 20513,
+    "resource": false
+  },
+  {
+    "file": "data\\carvariations.meta",
+    "bytes": 2574,
+    "resource": false
+  },
+  {
+    "file": "data\\dlctext.meta",
+    "bytes": 191,
+    "resource": false
+  },
+  {
+    "file": "data\\handling.meta",
+    "bytes": 2953,
+    "resource": false
+  },
+  {
+    "file": "data\\vehicles.meta",
+    "bytes": 5812,
+    "resource": false
+  },
+  {
+    "file": "setup2.xml",
+    "bytes": 514,
+    "resource": false
+  },
+  {
+    "file": "x64\\audio\\sfx\\dlc_ta025ea888\\ta025ea888.awc",
+    "bytes": 3519696,
+    "resource": false
+  },
+  {
+    "file": "x64\\audio\\sfx\\dlc_ta025ea888\\ta025ea888_npc.awc",
+    "bytes": 1088432,
+    "resource": false
+  },
+  {
+    "file": "x64\\audio\\ta025ea888_game.dat151.rel",
+    "bytes": 836,
+    "resource": false
+  },
+  {
+    "file": "x64\\audio\\ta025ea888_sounds.dat54.rel",
+    "bytes": 4103,
+    "resource": false
+  },
+  {
+    "file": "x64\\data\\lang\\americandlc.rpf",
+    "bytes": 1024,
+    "resource": false
+  },
+  {
+    "file": "x64\\data\\lang\\americandlc\\global.gxt2",
+    "bytes": 51,
+    "resource": false
+  },
+  {
+    "file": "x64\\data\\lang\\chinesedlc.rpf",
+    "bytes": 1024,
+    "resource": false
+  },
+  {
+    "file": "x64\\data\\lang\\chinesedlc\\global.gxt2",
+    "bytes": 51,
+    "resource": false
+  },
+  {
+    "file": "x64\\data\\lang\\frenchdlc.rpf",
+    "bytes": 1024,
+    "resource": false
+  },
+  {
+    "file": "x64\\data\\lang\\frenchdlc\\global.gxt2",
+    "bytes": 51,
+    "resource": false
+  },
+  {
+    "file": "x64\\data\\lang\\germandlc.rpf",
+    "bytes": 1024,
+    "resource": false
+  },
+  {
+    "file": "x64\\data\\lang\\germandlc\\global.gxt2",
+    "bytes": 51,
+    "resource": false
+  },
+  {
+    "file": "x64\\data\\lang\\italiandlc.rpf",
+    "bytes": 1024,
+    "resource": false
+  },
+  {
+    "file": "x64\\data\\lang\\italiandlc\\global.gxt2",
+    "bytes": 51,
+    "resource": false
+  },
+  {
+    "file": "x64\\data\\lang\\japanesedlc.rpf",
+    "bytes": 1024,
+    "resource": false
+  },
+  {
+    "file": "x64\\data\\lang\\japanesedlc\\global.gxt2",
+    "bytes": 51,
+    "resource": false
+  },
+  {
+    "file": "x64\\data\\lang\\koreandlc.rpf",
+    "bytes": 1024,
+    "resource": false
+  },
+  {
+    "file": "x64\\data\\lang\\koreandlc\\global.gxt2",
+    "bytes": 51,
+    "resource": false
+  },
+  {
+    "file": "x64\\data\\lang\\mexicandlc.rpf",
+    "bytes": 1024,
+    "resource": false
+  },
+  {
+    "file": "x64\\data\\lang\\mexicandlc\\global.gxt2",
+    "bytes": 51,
+    "resource": false
+  },
+  {
+    "file": "x64\\data\\lang\\polishdlc.rpf",
+    "bytes": 1024,
+    "resource": false
+  },
+  {
+    "file": "x64\\data\\lang\\polishdlc\\global.gxt2",
+    "bytes": 51,
+    "resource": false
+  },
+  {
+    "file": "x64\\data\\lang\\portuguesedlc.rpf",
+    "bytes": 1024,
+    "resource": false
+  },
+  {
+    "file": "x64\\data\\lang\\portuguesedlc\\global.gxt2",
+    "bytes": 51,
+    "resource": false
+  },
+  {
+    "file": "x64\\data\\lang\\russiandlc.rpf",
+    "bytes": 1024,
+    "resource": false
+  },
+  {
+    "file": "x64\\data\\lang\\russiandlc\\global.gxt2",
+    "bytes": 51,
+    "resource": false
+  },
+  {
+    "file": "x64\\data\\lang\\spanishdlc.rpf",
+    "bytes": 1024,
+    "resource": false
+  },
+  {
+    "file": "x64\\data\\lang\\spanishdlc\\global.gxt2",
+    "bytes": 51,
+    "resource": false
+  },
+  {
+    "file": "x64\\vehiclemods\\gcmyarisgr_mods.rpf",
+    "bytes": 512,
+    "resource": false
+  },
+  {
+    "file": "x64\\vehicles.rpf",
+    "bytes": 20380672,
+    "resource": false
+  },
+  {
+    "file": "x64\\vehicles\\gcmyarisgr.yft",
+    "bytes": 9185778,
+    "resource": true
+  },
+  {
+    "file": "x64\\vehicles\\gcmyarisgr.ytd",
+    "bytes": 2014048,
+    "resource": true
+  },
+  {
+    "file": "x64\\vehicles\\gcmyarisgr_hi.yft",
+    "bytes": 9179943,
+    "resource": true
+  }
+]

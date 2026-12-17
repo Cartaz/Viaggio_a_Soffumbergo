@@ -1,0 +1,19 @@
+{
+	"capture_sizes": [
+		"(3840, 2160)",
+		"(3840, 2160)",
+		"(3840, 2160)",
+		"(3840, 2160)",
+		"(3840, 2160)"
+	],
+	"engine": "4.5.1-stable (official)",
+	"frames": 600,
+	"gpu": "AMD Radeon RX 6800",
+	"max_ms": 17.021,
+	"mean_fps": 59.9974801058356,
+	"p95_ms": 16.785,
+	"p99_ms": 16.908,
+	"passed": true,
+	"scope": "Three sculpted skinned characters and synthetic fitting bench only",
+	"uniform_scale": 1.1
+}

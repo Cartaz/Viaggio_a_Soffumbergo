@@ -1,0 +1,15 @@
+{
+  "cut_meshes": [
+    "Hybrid_chassis.002",
+    "Hybrid_chassis.003",
+    "Hybrid_interiorA_top.003",
+    "Hybrid_interiorA_top.005",
+    "Hybrid_Object002_Mesh_021.002",
+    "Hybrid_plasticInt_dash_bottom_Mesh_046"
+  ],
+  "aperture_m": [
+    0.32,
+    0.32
+  ],
+  "center_ray_clear": true
+}

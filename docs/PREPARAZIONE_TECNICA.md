@@ -1,5 +1,9 @@
 # Preparazione senza editor 3D
 
+**Direzione attiva aggiornata:** Bianca affusolata e Bernie compatto con rig a 35 ossa, guida e tenuta della coffa animate dalla fisica. Vedere [Animazioni](ANIMAZIONI.md) e [Personaggi](PERSONAGGI.md). Le descrizioni del precedente modello Emile e i relativi benchmark rimangono documentazione storica, non la specifica attuale dei protagonisti.
+
+**Documento storico della consegna preparatoria.** Il primo collaudo sul PC è stato eseguito il 19 ottobre 2026: stato aggiornato, strumenti e risultati in [COLLAUDO_PC.md](COLLAUDO_PC.md). I limiti del modello sotto elencati restano validi salvo le integrazioni esplicitate nel collaudo.
+
 La consegna contiene codice, dati e prove ripetibili. Godot e Blender non sono stati eseguiti. Non sono state create build, prodotti modelli finali o misurati FPS.
 
 ## Prove effettive

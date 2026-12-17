@@ -1,0 +1,32 @@
+{
+  "backup": "%USERPROFILE%\\Documents\\Codex\\2026-10-19\\mi\\work\\pirate-rig\\backup-20261019-233527",
+  "preserved": {
+    "Avvia laboratorio.cmd": "43b18532e63a0f754b0382abd712ff5b0c2e3560e5accfd4db6fbebb62cfa7b6",
+    "project.godot": "ec964d58421065aefc712e4ad0c2721f66ca56a9ffd6f6a55567425a5b5801f5",
+    "data/config/vehicle_lab.json": "b50bd7bcbf8100e185ca3bcf24416212c6236e21885f9e719cdddf5ff1a43058",
+    "godot/scripts/occupant_animation.gd": "1448ef5d624add9f6082831638d44b633802972e25fd00c3384e550bb3dce58e",
+    "godot/assets/characters/bianca.glb": "2dbbc7f686e94a02505ce21d61de83997aad671f9eef475d150274ec2e65f353",
+    "godot/assets/characters/bernie.glb": "9d34c351df9d1eeedcf5f79ad836f9fe36c489ea361c2a0a740f000894457326",
+    "art/vehicles/yaris_hybrid_mah/yaris_hybrid_red.glb": "7812e07575976178e9c157f0005dad5fa91234a3fb30c2950443cfc1ef9a1941",
+    "art/vehicles/yaris_hybrid_mah/yaris_hybrid_red_game.glb": "8fb8068f7b59552308d2bf1ca728e65916c049798b595290c8f8d6059cb8cbf0"
+  },
+  "vehicle_script": "582576a748f0838f8ed2decd8d490175a4d27a2e1a947c3685e72179be97c41a",
+  "original_design": true,
+  "validation": {
+    "native_driving_checks": 42,
+    "pirate_checks": 24,
+    "occupant_samples": 1260,
+    "dynamic_cases": [
+      5,
+      6,
+      2
+    ],
+    "all_passed": true,
+    "changed_vehicle_functions": [
+      "_ready",
+      "_build_proxies",
+      "_build_contact_supports"
+    ],
+    "mesh_triangles": 50378
+  }
+}

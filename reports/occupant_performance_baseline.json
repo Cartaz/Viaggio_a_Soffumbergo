@@ -1,0 +1,38 @@
+[
+  {
+    "draw_calls": 292.0,
+    "driver_lean_deg": 4.69415849766528,
+    "frames": 73,
+    "lookout_lean_deg": 8.71066233814867,
+    "mean_fps": 14.4610667473317,
+    "p95_ms": 71.032,
+    "phase": 0,
+    "physics_ms": 11.952,
+    "resolution": "(3840, 2160)",
+    "triangles": 98168.0
+  },
+  {
+    "draw_calls": 723.0,
+    "driver_lean_deg": 4.69415849766528,
+    "frames": 5888,
+    "lookout_lean_deg": 8.71066233814867,
+    "mean_fps": 1177.43586544036,
+    "p95_ms": 1.347,
+    "phase": 1,
+    "physics_ms": 0.483,
+    "resolution": "(3840, 2160)",
+    "triangles": 292656.0
+  },
+  {
+    "draw_calls": 49.0,
+    "driver_lean_deg": 5.72080167048895,
+    "frames": 7563,
+    "lookout_lean_deg": 9.65999118466239,
+    "mean_fps": 1512.53072609275,
+    "p95_ms": 1.037,
+    "phase": 2,
+    "physics_ms": 0.457,
+    "resolution": "(3840, 2160)",
+    "triangles": 23268.0
+  }
+]

@@ -1,0 +1,101 @@
+{
+  "backup": "%USERPROFILE%\\Documents\\Codex\\2026-10-19\\mi\\work\\hybrid-conversion\\backup-20261019-223039",
+  "installed": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "88fb89e1106d74782f5e4568bfb99b4f8c877b85790916536a76128b68abdc35"
+    },
+    {
+      "path": "art/source/yaris_hybrid_mah/yaris_hybrid_red.blend",
+      "sha256": "4737705664359e3617979c7567edf7ecf947b8464eab704ed5fc20c1142e5dd4"
+    },
+    {
+      "path": "art/vehicles/yaris_hybrid_mah/yaris_hybrid_red.glb",
+      "sha256": "074601085751f070477ab5e0d11b7046fc4f3555b282ab44d5d213d777e75a8d"
+    },
+    {
+      "path": "art/vehicles/yaris_hybrid_mah/yaris_hybrid_red_game.glb",
+      "sha256": "eb9f853b33922677b6b4b1d4095ba8c379b93d7c04576af15ea2f2f97377da63"
+    },
+    {
+      "path": "docs/DECISIONI.md",
+      "sha256": "3644ffde7ff7758a7e6bc10f3b9c41f28e606c095d53aadd2245aafd2b45511c"
+    },
+    {
+      "path": "docs/YARIS_HYBRID_MAH.md",
+      "sha256": "5e62f5f3268fbbb37cd2b74ca0125985222f54b9ec01641eeeff929d5909e0a6"
+    },
+    {
+      "path": "godot/scenes/yaris_game_visual.tscn",
+      "sha256": "dce993006ace3a515ba18c860357d3c97c29572424cbb68004bd14cf3489aefa"
+    },
+    {
+      "path": "godot/scenes/yaris_hybrid_visual.tscn",
+      "sha256": "711ec5e5270d8f1d794bd6846ef6d9f6182f9919914225e621d3c23cbf876ff2"
+    },
+    {
+      "path": "godot/scripts/lab.gd",
+      "sha256": "2335bb383cb9856c380ca34509e5727595b3fff5320c2687cfd08990d7fdaf4a"
+    },
+    {
+      "path": "godot/scripts/yaris_showroom.gd",
+      "sha256": "427a1d6bec6fc099ea4e3cce66de9084f3f53a8e1991c2339b072f84ff3b5ea0"
+    },
+    {
+      "path": "godot/tests/hybrid_yaris_check.gd",
+      "sha256": "54f88dd6e194bec672b7e313f6c476292964bc58f522c8f44d0a74d944cd0580"
+    },
+    {
+      "path": "README.md",
+      "sha256": "e3f7dd73ce3a22ca433a3e935050ff9a15fc1a5a88b21adb004b7abdbcbe4cb5"
+    },
+    {
+      "path": "reports/yaris_hybrid_mah/conversion.json",
+      "sha256": "bed77cf3209277a9a3cd208b4928b01c668ba23b296657301a33d6e85332309e"
+    },
+    {
+      "path": "reports/yaris_hybrid_mah/game_variant.json",
+      "sha256": "0ea7198cd766d3ed552b16976e798ce91b7b3278d6c40053ff0e8455495ef2e2"
+    },
+    {
+      "path": "docs/GR_YARIS.md",
+      "sha256": "94e3511d1cedf19f9dc8cb1c5ae3d6b30f67ec0771045920b44013655fb15bed"
+    }
+  ],
+  "preserved": {
+    "project.godot": "ec964d58421065aefc712e4ad0c2721f66ca56a9ffd6f6a55567425a5b5801f5",
+    "Avvia laboratorio.cmd": "43b18532e63a0f754b0382abd712ff5b0c2e3560e5accfd4db6fbebb62cfa7b6",
+    "art/vehicles/gr_yaris/gr_yaris_red.glb": "de144348877df26310c455b98b30b2d8325106b6c061959de8b12f1c922e16ff",
+    "art/vehicles/gr_yaris/gr_yaris_red_game.glb": "ee231ec3b380cc3f9b989cd8f6b3eb5515ab037f807eb2594f3a76471d767287",
+    "2021Toyota Yaris Hybird (No Driver) MAH Channel/2021Toyota Yaris Hybird MAH Channel.bussidmod": "3565e58ce1180dc5a3ae62dd7688c82c02cdaa145d1382db9e4e1a3a752df357",
+    "godot/scripts/vehicle_lab.gd": "a55fdff1515707cbc7ac6583deb7adc58066b64a0a16a5a78e7661f16e4ee1c0",
+    "godot/scripts/occupant_animation.gd": "1448ef5d624add9f6082831638d44b633802972e25fd00c3384e550bb3dce58e",
+    "godot/assets/characters/bernie.glb": "9d34c351df9d1eeedcf5f79ad836f9fe36c489ea361c2a0a740f000894457326",
+    "godot/assets/characters/bianca.glb": "2dbbc7f686e94a02505ce21d61de83997aad671f9eef475d150274ec2e65f353"
+  },
+  "asset_checks": [
+    {
+      "file": "yaris_hybrid_red.glb",
+      "bytes": 18988756,
+      "meshes": 56,
+      "embedded_images": 10,
+      "wheelbase": 2.56
+    },
+    {
+      "file": "yaris_hybrid_red_game.glb",
+      "bytes": 15978484,
+      "meshes": 56,
+      "embedded_images": 10,
+      "wheelbase": 2.56
+    }
+  ],
+  "validation": {
+    "native_checks": 42,
+    "native_failures": 0,
+    "python_checks": 28,
+    "gdscript_lint": "passed",
+    "camera_review": "CabinView moved between front seats after screenshot inspection",
+    "engine": "4.5.1-stable (official)",
+    "launcher": "Existing Avvia laboratorio.cmd, unmodified"
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "backup": "%USERPROFILE%\\Documents\\Codex\\2026-10-19\\mi\\work\\gr-conversion\\backup-20261019-221138",
+  "installed": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "1cd23da55e8c1f7df03fc87907e16affff5066c9bf40f77a61fc6104e55f2985"
+    },
+    {
+      "path": "art/source/gr_yaris/gr_yaris_red.blend",
+      "sha256": "eb861031bc5d4548c7c05211e9d6e87d0cbe131fb673eb38eceb79906a4f9080"
+    },
+    {
+      "path": "art/vehicles/gr_yaris/gr_yaris_red.glb",
+      "sha256": "de144348877df26310c455b98b30b2d8325106b6c061959de8b12f1c922e16ff"
+    },
+    {
+      "path": "art/vehicles/gr_yaris/gr_yaris_red_game.glb",
+      "sha256": "ee231ec3b380cc3f9b989cd8f6b3eb5515ab037f807eb2594f3a76471d767287"
+    },
+    {
+      "path": "docs/DECISIONI.md",
+      "sha256": "2c09797faf98b09c78e93f94c53c56efe5a04e23fc5006cb0b049a15f53063bc"
+    },
+    {
+      "path": "docs/GR_YARIS.md",
+      "sha256": "585c8e6cbe63826195709266fb2c717cc6c099c27bf8341678c8f88acc3c75df"
+    },
+    {
+      "path": "godot/scenes/gr_yaris_visual.tscn",
+      "sha256": "8ac1741da5be7dde9f81cec64a024df1459f133147ea4f8fdaaa5adaef334125"
+    },
+    {
+      "path": "godot/scenes/yaris_game_visual.tscn",
+      "sha256": "236d2a637e2f36737fd891d14f5a77b0726f4be2b5c7bf699b71ebdae5155805"
+    },
+    {
+      "path": "godot/scripts/lab.gd",
+      "sha256": "d3e5ae4bb2f452709500a095d33bb544a313c75e86532c052ca39efdace6d03f"
+    },
+    {
+      "path": "godot/scripts/yaris_showroom.gd",
+      "sha256": "a9f0728dee2c0664cf1f39dd7474d04e1a59c872edc321de00322e5ad15c6555"
+    },
+    {
+      "path": "godot/tests/gr_yaris_check.gd",
+      "sha256": "fe444cb1ec187b55e06a1dd7eaa68f107f41b81888b3a1b598d5aa82ba9e65a7"
+    },
+    {
+      "path": "README.md",
+      "sha256": "d91f0a948bf3c06604792e796ab584e7c8f36b4c9e95906ee8f2d4c6dfc1d768"
+    },
+    {
+      "path": "reports/gr_yaris/conversion.json",
+      "sha256": "cfcf2556740d66f8d495cea9c69d0836aa99dc8565323645f9de57fec2d71973"
+    },
+    {
+      "path": "reports/gr_yaris/game_variant.json",
+      "sha256": "d2894a68049b7623cee9acf316263c94479893d8c7a220bd2af349692aca58bd"
+    }
+  ],
+  "preserved": {
+    "project.godot": "ec964d58421065aefc712e4ad0c2721f66ca56a9ffd6f6a55567425a5b5801f5",
+    "Avvia laboratorio.cmd": "43b18532e63a0f754b0382abd712ff5b0c2e3560e5accfd4db6fbebb62cfa7b6",
+    "gcmyarisgr/dlc.rpf": "89a763953c2dd77ee4690b7ee746abcfaca0764cab30f43432aa3a7d19d79147",
+    "godot/scripts/vehicle_lab.gd": "a55fdff1515707cbc7ac6583deb7adc58066b64a0a16a5a78e7661f16e4ee1c0",
+    "godot/scripts/occupant_animation.gd": "1448ef5d624add9f6082831638d44b633802972e25fd00c3384e550bb3dce58e",
+    "godot/assets/characters/bernie.glb": "9d34c351df9d1eeedcf5f79ad836f9fe36c489ea361c2a0a740f000894457326",
+    "godot/assets/characters/bianca.glb": "2dbbc7f686e94a02505ce21d61de83997aad671f9eef475d150274ec2e65f353"
+  },
+  "asset_checks": [
+    {
+      "file": "gr_yaris_red.glb",
+      "bytes": 28664700,
+      "meshes": 26,
+      "embedded_images": 10,
+      "wheelbase": 2.56
+    },
+    {
+      "file": "gr_yaris_red_game.glb",
+      "bytes": 27801876,
+      "meshes": 26,
+      "embedded_images": 10,
+      "wheelbase": 2.56
+    }
+  ],
+  "native_checks": 40,
+  "native_failures": 0
+}

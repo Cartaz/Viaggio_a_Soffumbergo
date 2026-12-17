@@ -1,0 +1,13 @@
+{
+  "meshes": 30,
+  "triangles": 52606,
+  "mast_radius_m": [
+    0.108,
+    0.074
+  ],
+  "deck_radius_m": 0.62,
+  "outer_handrail_radius_m": 0.732,
+  "deck_height_m": 5.75,
+  "handbar_height_m": 6.226,
+  "original_asset": true
+}
