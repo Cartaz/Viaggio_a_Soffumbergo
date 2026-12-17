@@ -5,6 +5,7 @@ production package. A diagnostic pak overrides only the input curve and initial
 spawn. It never replaces data in the production directory or during its tests.
 """
 import argparse
+from soffu_common import UNREAL_PAK
 import csv
 import hashlib
 import json
@@ -19,7 +20,7 @@ import shapely
 from road_surface import RoadSurface
 
 ROOT=Path(__file__).resolve().parents[1]
-PAK=Path('C:/Program Files/Epic Games/UE_5.8/Engine/Binaries/Win64/UnrealPak.exe')
+PAK=UNREAL_PAK
 
 
 def digest(path):

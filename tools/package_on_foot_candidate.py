@@ -7,6 +7,7 @@ to avoid cmd.exe length limits for the 113 streaming maps.
 from __future__ import annotations
 
 import argparse
+from soffu_common import UE_ROOT
 import hashlib
 import json
 import os
@@ -23,7 +24,7 @@ else:
     _winapi = None  # Allows CPU-only source/validation tests on GitHub Linux.
 
 ROOT=Path(__file__).resolve().parents[1]
-UE=Path(r"C:\Program Files\Epic Games\UE_5.8")
+UE=UE_ROOT
 ACTIVE_PAK=ROOT/"build/DrivingWindows/Windows/SoffumbergoLab/Content/Paks/SoffumbergoLab-Windows.pak"
 ORIGINAL=ROOT/"Unreal"
 SOURCE_FILES=[

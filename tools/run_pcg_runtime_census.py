@@ -1,5 +1,6 @@
 """Observe all streamed PCG instances and compare to accepted Editor snapshots."""
 import argparse
+from soffu_common import UE_EDITOR_CMD
 import gzip
 import hashlib
 import json
@@ -72,7 +73,7 @@ def main():
             else:shutil.copyfile(file,qa/'Content'/file.name)
         for file in [world,draft/'circuit_itinerary.json']:shutil.copyfile(file,qa/'Content/Data'/file.name)
         binary=qa/'Binaries/Win64/UnrealEditor-SoffumbergoLab.dll'
-        command=['C:/Program Files/Epic Games/UE_5.8/Engine/Binaries/Win64/UnrealEditor-Cmd.exe',str(qa/'SoffumbergoLab.uproject')]
+        command=[str(UE_EDITOR_CMD),str(qa/'SoffumbergoLab.uproject')]
     command+=['/Game/Maps/CircuitoGuidabile','-game','-nullrhi','-unattended','-nosplash','-nosound','-CircuitVegetationSurvey',
         '-UseFixedTimeStep','-FPS=120','-LabOutput='+str(out),'-LabRunId='+args.run_id,'-abslog='+str(out/'engine.log')]
     guard_paths=[ROOT/'parameters/current_road_design.json',ROOT/'Unreal/Content/Data/circuit_driving_world.json',ROOT/'Unreal/Content/Data/circuit_itinerary.json',ROOT/'Unreal/Content/Maps/CircuitoGuidabile.umap']

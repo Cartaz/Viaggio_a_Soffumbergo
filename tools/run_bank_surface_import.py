@@ -1,5 +1,6 @@
 """Observe native material import to real process termination, without a timer kill."""
 import argparse
+from soffu_common import UE_EDITOR_CMD
 import json
 import os
 from pathlib import Path
@@ -14,7 +15,7 @@ def main():
     draft = args.draft.resolve(); prepared = json.loads((draft/'structure_preparation.json').read_text())
     state_path = draft/'bank_surface_worker.json'
     if state_path.exists(): raise RuntimeError('Preserve existing worker evidence')
-    command = ['C:/Program Files/Epic Games/UE_5.8/Engine/Binaries/Win64/UnrealEditor-Cmd.exe',
+    command = [str(UE_EDITOR_CMD),
         str(ROOT/'Unreal/SoffumbergoLab.uproject'), '-unattended', '-nosplash', '-nosound', '-nullrhi',
         '-ExecutePythonScript='+str(ROOT/'tools/import_bank_surface.py').replace('\\', '/'),
         '-abslog='+str(draft/'bank_surface_engine.log').replace('\\', '/')]

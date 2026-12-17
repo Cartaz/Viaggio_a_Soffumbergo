@@ -5,6 +5,7 @@ QA project/package. No collision, terrain, vehicle, pose or velocity correction
 is used after spawn. A ray survey alone cannot establish vehicle containment.
 """
 import argparse
+from soffu_common import UE_BINARIES
 import csv
 import hashlib
 import json
@@ -20,7 +21,7 @@ import shapely
 from road_surface import RoadSurface
 
 ROOT=Path(__file__).resolve().parents[1]
-ENGINE=Path('C:/Program Files/Epic Games/UE_5.8/Engine/Binaries/Win64')
+ENGINE=UE_BINARIES
 
 
 def sha(path):

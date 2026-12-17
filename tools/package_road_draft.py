@@ -1,5 +1,6 @@
 """Export a physically verified road candidate without replacing the live build."""
 import argparse
+from soffu_common import UE_ROOT
 import hashlib
 import json
 import os
@@ -12,7 +13,7 @@ import time
 import _winapi
 
 ROOT=Path(__file__).resolve().parents[1]
-ENGINE=Path('C:/Program Files/Epic Games/UE_5.8')
+ENGINE=UE_ROOT
 
 
 def sha(path):

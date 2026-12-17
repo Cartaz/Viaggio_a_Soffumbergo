@@ -78,7 +78,7 @@ Dalla cartella Unreal, con l'ambiente Python locale, usare per ogni esecuzione *
 
     .\.venv\Scripts\python.exe tools\inspect_eagle_bundle.py --archive "%USERPROFILE%\Downloads\download-20261114083722230.zip" --output results\eagle_bundle\NUOVO_INVENTARIO
 
-    .\.venv\Scripts\python.exe tools\extract_eagle_route_surfaces.py --output results\eagle_bundle\NUOVA_ESTRAZIONE
+    .\.venv\Scripts\python.exe tools\extract_eagle_route_surfaces.py --archive PERCORSO\download-20261114083722230.zip --output results\eagle_bundle\NUOVA_ESTRAZIONE
 
     .\.venv\Scripts\python.exe tools\audit_eagle_route_coverage.py --tile-manifest results\eagle_bundle\ellipsoid_route_20261111_v1\manifest.json --output results\eagle_bundle\NUOVA_COPERTURA
 
