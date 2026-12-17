@@ -22,4 +22,5 @@ public:
 private:
  UPROPERTY() TWeakObjectPtr<ASoffumbergoFootMouse> Leader;
  bool bReportedMissingLeader=false;
+ bool bReportedTooFar=false;
 };

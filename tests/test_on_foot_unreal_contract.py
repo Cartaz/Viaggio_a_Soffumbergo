@@ -1,7 +1,12 @@
 """Offline contract checks for the on-foot Unreal prototype.
 
 These are source/config checks only; native UE 5.8 runtime evidence is
-separately required before advertising feature as tested.
+separately required before advertising a feature as tested
+(tools/verify_on_foot_candidate.py, -LabOnFootSmokeTest).
+
+The checks are deliberately layout-independent: ALabVehicle is split across
+LabVehicle.cpp, LabVehicleOnFoot.cpp and LabInputCheck.cpp, and whitespace is
+ignored, so a refactor that keeps the safety contract keeps these tests green.
 """
 from pathlib import Path
 import re
@@ -11,7 +16,28 @@ ROOT=Path(__file__).resolve().parents[1]
 CODE=ROOT/"Unreal/Source/SoffumbergoLab"
 
 
-class FootMouseContractTests(unittest.TestCase):
+def _squash(text):
+    return re.sub(r"\s+","",text)
+
+
+def source(*names):
+    """Whitespace-free concatenation of the named files (all module files if none)."""
+    paths=[CODE/name for name in names] if names else sorted(CODE.glob("*.[ch]*"))
+    return _squash("\n".join(path.read_text(encoding="utf-8") for path in paths))
+
+
+VEHICLE=("LabVehicle.h","LabVehicle.cpp","LabVehicleOnFoot.cpp","LabInputCheck.cpp")
+
+
+class SourceContract(unittest.TestCase):
+    def assertHas(self,needle,haystack):
+        self.assertIn(_squash(needle),haystack)
+
+    def assertHasNot(self,needle,haystack):
+        self.assertNotIn(_squash(needle),haystack)
+
+
+class FootMouseContractTests(SourceContract):
     def test_input_mappings_are_present_and_not_duplicated(self):
         text=(ROOT/"Unreal/Config/DefaultInput.ini").read_text(encoding="utf-8")
         actions=re.findall(r'^\+ActionMappings=\(ActionName="(.*?)".*?Key=([^\)]+)\)',text,re.M)
@@ -25,63 +51,72 @@ class FootMouseContractTests(unittest.TestCase):
             self.assertEqual(len([k for a,k in axes if a==axis]),len(keys))
 
     def test_reentry_uses_persistent_vehicle_link_not_pawn_owner(self):
-        mouse=(CODE/"SoffumbergoFootMouse.h").read_text(encoding="utf-8")
-        cpp=(CODE/"LabVehicle.cpp").read_text(encoding="utf-8")
-        self.assertIn("ParkedVehicle.Get()==InVehicle",mouse)
-        self.assertIn("Explorer->IsAssociatedWith(this)",cpp)
-        self.assertNotIn("Explorer->GetOwner()!=this",cpp)
-        self.assertIn("PC->Possess(this)",cpp)
-        self.assertIn("PC->Possess(Explorer)",cpp)
+        mouse=source("SoffumbergoFootMouse.h")
+        car=source(*VEHICLE)
+        self.assertHas("ParkedVehicle.Get()==InVehicle",mouse)
+        self.assertHas("Explorer->IsAssociatedWith(this)",car)
+        self.assertHasNot("Explorer->GetOwner()!=this",car)
+        self.assertHas("PC->Possess(this)",car)
+        self.assertHas("PC->Possess(Explorer)",car)
 
     def test_physics_and_diagnostic_isolation_contract(self):
-        cpp=(CODE/"LabVehicle.cpp").read_text(encoding="utf-8")
-        self.assertIn("bInputCheck||CircuitPilot||InputKeys.Num()||BenchmarkSeconds>0",cpp)
-        self.assertIn("OverlapBlockingTestByChannel",cpp)
-        self.assertIn("ImpactNormal.Z<0.72f",cpp)
-        self.assertIn('M->SetBrakeTorque(5000,Wheel)',cpp)
-        self.assertIn("LabOnFootSmokeTest",cpp)
-        self.assertIn("walking_on_ground",cpp)
-        self.assertIn("parked_vehicle_displacement_cm",cpp)
+        car=source(*VEHICLE)
+        self.assertHas("bInputCheck||CircuitPilot||InputKeys.Num()||BenchmarkSeconds>0",car)
+        self.assertHas("OverlapBlockingTestByChannel",car)
+        self.assertHas("ImpactNormal.Z<0.72f",car)
+        self.assertHas("M->SetBrakeTorque(5000,Wheel)",car)
+        self.assertHas("LabOnFootSmokeTest",car)
+        self.assertHas("walking_on_ground",car)
+        self.assertHas("parked_vehicle_displacement_cm",car)
 
     def test_bianca_is_real_companion_without_teleporting(self):
-        follower=(CODE/"SoffumbergoCompanionMouse.cpp").read_text(encoding="utf-8")
-        header=(CODE/"SoffumbergoCompanionMouse.h").read_text(encoding="utf-8")
-        car=(CODE/"LabVehicle.cpp").read_text(encoding="utf-8")
-        self.assertIn("bRunPhysicsWithNoController=true",follower)
-        self.assertIn('bianca.bianca',follower)
-        self.assertIn("GetCharacterMovement()->AddInputVector(To/Dist,true)",follower)
-        self.assertIn("if(Dist>65.f)",follower)
-        self.assertNotIn("Dist<500.f",follower)
-        self.assertIn("InitCapsuleSize(5.f,11.f)",follower)
-        self.assertIn("VisualBounds.BoxExtent.Z",follower)
-        self.assertIn("GetMesh()->SetRelativeLocation(FVector(-VisualBounds.Origin.X*UniformScale",follower)
-        self.assertNotIn("SetActorLocation(",follower)
-        self.assertNotIn("TeleportTo(",follower)
-        self.assertIn("HasLeader",header)
-        self.assertIn("WalkingCompanion=Bianca;",car)
-        self.assertIn("Bianca->Follow(Explorer);",car)
-        self.assertIn("bFootSmokeCompanionGrounded",car)
-        self.assertIn("bianca_near_parked_car",car)
-        self.assertIn("Friend->Destroy()",car)
-        self.assertIn("no safe ground for companion Bianca",car)
+        follower=source("SoffumbergoCompanionMouse.cpp")
+        header=source("SoffumbergoCompanionMouse.h")
+        car=source(*VEHICLE)
+        self.assertHas("bRunPhysicsWithNoController=true",follower)
+        self.assertHas("bianca.bianca",follower)
+        self.assertHas("GetCharacterMovement()->AddInputVector(To/Dist,true)",follower)
+        self.assertHas("if(Dist>65.f)",follower)
+        self.assertHasNot("Dist<500.f",follower)
+        self.assertHas("InitCapsuleSize(5.f,11.f)",follower)
+        self.assertHas("SoffumbergoFitMouseMesh(GetMesh(),Asset,18.0,11.f,VisualBounds)",follower)
+        self.assertHasNot("SetActorLocation(",follower)
+        self.assertHasNot("TeleportTo(",follower)
+        self.assertHas("HasLeader",header)
+        self.assertHas("WalkingCompanion=Bianca;",car)
+        self.assertHas("Bianca->Follow(Explorer);",car)
+        self.assertHas("bFootSmokeCompanionGrounded",car)
+        self.assertHas("bianca_near_parked_car",car)
+        self.assertHas("Friend->Destroy()",car)
+        self.assertHas("no safe ground for companion Bianca",car)
 
     def test_no_second_orphan_mouse_if_possession_fails(self):
-        car=(CODE/"LabVehicle.cpp").read_text(encoding="utf-8")
-        self.assertRegex(car,r"if\(PC->GetPawn\(\)!=Explorer\)[\s\S]{0,500}Friend->Destroy\(\)")
-        self.assertIn("WalkingCompanion.Reset()",car)
-        self.assertIn("bFootSmokeCompanionSpawned&&bFootSmokeCompanionMoved",car)
+        car=source(*VEHICLE)
+        self.assertRegex(car,r"if\(PC->GetPawn\(\)!=Explorer\).{0,500}Friend->Destroy\(\)")
+        self.assertHas("WalkingCompanion.Reset()",car)
+        self.assertHas("bFootSmokeCompanionSpawned&&bFootSmokeCompanionMoved",car)
 
     def test_mouse_proportions_and_character_movement(self):
-        cpp=(CODE/"SoffumbergoFootMouse.cpp").read_text(encoding="utf-8")
-        self.assertIn("InitCapsuleSize(5.f,11.f)",cpp)
-        self.assertIn("MaxWalkSpeed=85.f",cpp)
-        self.assertIn("/Game/Imported/bernie.bernie",cpp)
-        self.assertIn("Existing->GetBounds()",cpp)
-        self.assertIn("VisualBounds.BoxExtent.Z",cpp)
-        self.assertIn("GetMesh()->SetRelativeLocation(FVector(-VisualBounds.Origin.X*Scale",cpp)
-        self.assertIn("SetRelativeScale3D(FVector(Scale))",cpp)
-        self.assertNotIn("SetActorLocation(",cpp)
-        self.assertNotIn("TeleportTo(",cpp)
+        mouse=source("SoffumbergoFootMouse.cpp")
+        self.assertHas("InitCapsuleSize(5.f,11.f)",mouse)
+        self.assertHas("MaxWalkSpeed=85.f",mouse)
+        self.assertHas("/Game/Imported/bernie.bernie",mouse)
+        self.assertHas("SoffumbergoFitMouseMesh(GetMesh(),Existing,18.0,11.f,VisualBounds)",mouse)
+        self.assertHasNot("SetActorLocation(",mouse)
+        self.assertHasNot("TeleportTo(",mouse)
+
+    def test_shared_mouse_fit_uses_real_bounds_and_uniform_scale(self):
+        fit=source("SoffumbergoMouseFit.h")
+        self.assertHas("OutBounds=Asset->GetBounds()",fit)
+        self.assertHas("OutBounds.BoxExtent.Z",fit)
+        self.assertHas("Mesh->SetRelativeScale3D(FVector(Scale))",fit)
+        self.assertHas("FVector(-OutBounds.Origin.X*Scale,-OutBounds.Origin.Y*Scale",fit)
+
+    def test_no_mouse_or_companion_teleport_anywhere_in_module(self):
+        everything=source()
+        for forbidden in ("Explorer->SetActorLocation(","Bianca->SetActorLocation(",
+                          "Friend->SetActorLocation(","Explorer->TeleportTo(","Bianca->TeleportTo("):
+            self.assertHasNot(forbidden,everything)
 
 
 if __name__=="__main__":

@@ -1,5 +1,6 @@
 #include "SoffumbergoFootMouse.h"
 #include "LabVehicle.h"
+#include "SoffumbergoMouseFit.h"
 #include "Camera/CameraComponent.h"
 #include "Components/CapsuleComponent.h"
 #include "Components/InputComponent.h"
@@ -47,15 +48,9 @@ void ASoffumbergoFootMouse::BeginPlay() {
  Super::BeginPlay();
  if(auto* Existing=LoadObject<USkeletalMesh>(nullptr,TEXT("/Game/Imported/bernie.bernie"))) {
   GetMesh()->SetSkeletalMeshAsset(Existing);
-  const FBoxSphereBounds VisualBounds=Existing->GetBounds();
-  const double HalfHeight=VisualBounds.BoxExtent.Z;
-  if(HalfHeight>0.1) {
-   // Uniform scale preserves original anatomy, including eye size. Place the
-   // true model bounds just above the capsule base, not its arbitrary asset pivot.
-   const float Scale=FMath::Clamp(float(18.0/(2.0*HalfHeight)),0.0001f,2.f);
-   GetMesh()->SetRelativeScale3D(FVector(Scale));
-   GetMesh()->SetRelativeLocation(FVector(-VisualBounds.Origin.X*Scale,
-     -VisualBounds.Origin.Y*Scale,-11.f-(VisualBounds.Origin.Z-HalfHeight)*Scale));
+  // Uniform scale on the real GetBounds(), feet on the capsule base (shared with Bianca).
+  FBoxSphereBounds VisualBounds;
+  if(const float Scale=SoffumbergoFitMouseMesh(GetMesh(),Existing,18.0,11.f,VisualBounds)) {
    UE_LOG(LogTemp,Display,TEXT("SOFFUMBERGO_MOUSE_BOUNDS raw_origin=%s raw_extent=%s visual_scale=%g offset=%s"),
      *VisualBounds.Origin.ToString(),*VisualBounds.BoxExtent.ToString(),Scale,*GetMesh()->GetRelativeLocation().ToString());
   }

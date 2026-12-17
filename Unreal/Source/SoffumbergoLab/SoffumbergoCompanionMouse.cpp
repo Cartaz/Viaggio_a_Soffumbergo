@@ -1,5 +1,6 @@
 #include "SoffumbergoCompanionMouse.h"
 #include "SoffumbergoFootMouse.h"
+#include "SoffumbergoMouseFit.h"
 #include "Components/CapsuleComponent.h"
 #include "Components/SkeletalMeshComponent.h"
 #include "GameFramework/CharacterMovementComponent.h"
@@ -30,14 +31,9 @@ void ASoffumbergoCompanionMouse::BeginPlay() {
  Super::BeginPlay();
  if(auto* Asset=LoadObject<USkeletalMesh>(nullptr,TEXT("/Game/Imported/bianca.bianca"))) {
   GetMesh()->SetSkeletalMeshAsset(Asset);
-  const FBoxSphereBounds VisualBounds=Asset->GetBounds();
-  const double HalfHeight=VisualBounds.BoxExtent.Z;
-  if(HalfHeight>0.1) {
-   // Uniform scale; anchor the actual imported mesh bounds to capsule feet.
-   const float UniformScale=FMath::Clamp(float(18.0/(2.0*HalfHeight)),0.0001f,2.f);
-   GetMesh()->SetRelativeScale3D(FVector(UniformScale));
-   GetMesh()->SetRelativeLocation(FVector(-VisualBounds.Origin.X*UniformScale,
-      -VisualBounds.Origin.Y*UniformScale,-11.f-(VisualBounds.Origin.Z-HalfHeight)*UniformScale));
+  // Same uniform, bounds-anchored fit as Bernie; never a pivot-based guess.
+  FBoxSphereBounds VisualBounds;
+  if(const float UniformScale=SoffumbergoFitMouseMesh(GetMesh(),Asset,18.0,11.f,VisualBounds)) {
    UE_LOG(LogTemp,Display,TEXT("SOFFUMBERGO_BIANCA_BOUNDS raw_origin=%s raw_extent=%s visual_scale=%g offset=%s"),
      *VisualBounds.Origin.ToString(),*VisualBounds.BoxExtent.ToString(),UniformScale,*GetMesh()->GetRelativeLocation().ToString());
   }
@@ -66,8 +62,10 @@ void ASoffumbergoCompanionMouse::Tick(float DeltaTime) {
   // threshold made it impossible for Bianca ever to catch up again.
   GetCharacterMovement()->AddInputVector(To/Dist,true);
  }
- if(Dist>=500.f&&!bReportedMissingLeader) {
+ // Warn once per separation episode; a separate flag keeps the later
+ // "lost leader" warning visible.
+ if(Dist>=500.f&&!bReportedTooFar) {
   UE_LOG(LogTemp,Warning,TEXT("SOFFUMBERGO_COMPANION too distant to follow without pathfinding"));
-  bReportedMissingLeader=true;
- }
+  bReportedTooFar=true;
+ } else if(Dist<250.f) bReportedTooFar=false;
 }
