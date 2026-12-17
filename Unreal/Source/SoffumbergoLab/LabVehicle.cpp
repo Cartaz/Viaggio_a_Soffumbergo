@@ -199,7 +199,11 @@ void ALabVehicle::BeginPlay() {
     VehicleMass=Part->GetNumberField(TEXT("mass_kg"));
     CentreOfMassUE=FVector(-(*Com)[2]->AsNumber(),(*Com)[0]->AsNumber(),(*Com)[1]->AsNumber())*100;
     DiagonalInertiaUE=FVector((*Tensor)[2]->AsArray()[2]->AsNumber(),(*Tensor)[0]->AsArray()[0]->AsNumber(),(*Tensor)[1]->AsArray()[1]->AsNumber())*10000;
-   } else UE_LOG(LogTemp,Error,TEXT("LAB_MASS invalid mass_properties.json entry '%s' (need mass_kg, com_m[3], inertia_kg_m2[3][3]); keeping built-in defaults"),*LoadName);
+   } else {
+    // Never simulate a vehicle whose configured mass data could not be applied.
+    UE_LOG(LogTemp,Error,TEXT("LAB_MASS invalid mass_properties.json entry '%s' (need mass_kg, com_m[3], inertia_kg_m2[3][3]); vehicle not simulated"),*LoadName);
+    return;
+   }
   }
  }
  auto* Asset = LoadObject<USkeletalMesh>(nullptr,TEXT("/Game/Imported/YarisChaos1.YarisChaos1"));
@@ -289,10 +293,17 @@ void ALabVehicle::BeginPlay() {
   TSharedPtr<FJsonObject> Object;
   if (!FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(Json),Object) || !Object->HasField(RunId)) { bReadyForSimulation=false; return; }
   auto Test = Object->GetObjectField(RunId);
+  const TArray<TSharedPtr<FJsonValue>>* Keys=nullptr;
+  if (!Test->HasTypedField<EJson::Number>(TEXT("duration_s"))||!Test->TryGetArrayField(TEXT("keys"),Keys)||Keys->Num()==0) {
+   UE_LOG(LogTemp,Error,TEXT("LAB_PROFILE invalid profiles.json entry '%s' (need duration_s and keys)"),*RunId); bReadyForSimulation=false; return;
+  }
   Duration = Test->GetNumberField(TEXT("duration_s"));
-  for (const auto& Row : Test->GetArrayField(TEXT("keys"))) {
+  for (const auto& Row : *Keys) {
    TArray<double> Key;
-   for (const auto& Value : Row->AsArray()) Key.Add(Value->AsNumber());
+   if (Row->Type==EJson::Array) for (const auto& Value : Row->AsArray()) Key.Add(Value->AsNumber());
+   if (Key.Num()<4) { // Tick reads time, throttle, brake and steering from every key.
+    UE_LOG(LogTemp,Error,TEXT("LAB_PROFILE invalid key in '%s' (need [t,throttle,brake,steer])"),*RunId); InputKeys.Reset(); bReadyForSimulation=false; return;
+   }
    InputKeys.Add(Key);
   }
  } else RunId = TEXT("manual");

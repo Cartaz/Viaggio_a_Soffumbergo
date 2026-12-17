@@ -56,6 +56,8 @@ bool UCircuitDrivePilot::Initialize() {
   for(const auto& Pose:Poses) {
    const TArray<TSharedPtr<FJsonValue>>* Rear=nullptr;
    if(Pose->Type!=EJson::Object||!Pose->AsObject()->TryGetArrayField(TEXT("rear_cm"),Rear)||Rear->Num()<2){Fail(TEXT("maneuver_pose_without_rear_cm"));return false;}
+   const auto PoseObject=Pose->AsObject();
+   if(!PoseObject->HasTypedField<EJson::Number>(TEXT("direction"))||!PoseObject->HasTypedField<EJson::Number>(TEXT("yaw_rad"))||!PoseObject->HasTypedField<EJson::Number>(TEXT("steering_rad"))){Fail(TEXT("maneuver_pose_incomplete"));return false;}
   }
   int32 First=0,Direction=Poses[1]->AsObject()->GetIntegerField(TEXT("direction"));
   auto AddTurnPhase=[&](int32 Last) {

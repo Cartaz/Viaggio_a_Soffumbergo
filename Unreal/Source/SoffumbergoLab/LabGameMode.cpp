@@ -60,7 +60,9 @@ AActor* ALabGameMode::ChoosePlayerStart_Implementation(AController* Player) {
  int32 TestStop=-1;
  if(SoffumbergoIsDrivingMap(GetWorld())&&FParse::Value(FCommandLine::Get(),TEXT("CircuitTestStop="),TestStop)&&TestStop>=0) {
   FString Json;TSharedPtr<FJsonObject> Data;
-  if(FFileHelper::LoadFileToString(Json,*(FPaths::ProjectContentDir()/TEXT("Data/circuit_itinerary.json")))&&FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(Json),Data)) {
+  if(!FFileHelper::LoadFileToString(Json,*(FPaths::ProjectContentDir()/TEXT("Data/circuit_itinerary.json")))||!FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(Json),Data))
+   return FailTestStart(TEXT("missing or unreadable Data/circuit_itinerary.json"));
+  {
    const auto& Stops=Data->GetArrayField(TEXT("stops"));
    if(!Stops.IsValidIndex(TestStop)||Stops[TestStop]->Type!=EJson::Object)return FailTestStart(*FString::Printf(TEXT("stop=%d outside stops (%d)"),TestStop,Stops.Num()));
    for(TActorIterator<APlayerStart> It(GetWorld());It;++It){
@@ -78,6 +80,7 @@ AActor* ALabGameMode::ChoosePlayerStart_Implementation(AController* Player) {
     It->GetRootComponent()->SetMobility(EComponentMobility::Movable);const bool Set=It->SetActorLocationAndRotation(Position+FVector(0,0,45),FRotator(0,FMath::RadiansToDegrees(Yaw),0));
     UE_LOG(LogTemp,Display,TEXT("CIRCUIT_TEST_START stop=%d approach=%d applied=%d position=%s yaw=%g"),TestStop,Approach,Set,*It->GetActorLocation().ToString(),It->GetActorRotation().Yaw);return *It;
    }
+   return FailTestStart(TEXT("no PlayerStart in the driving map"));
   }
  }
  return Super::ChoosePlayerStart_Implementation(Player);
