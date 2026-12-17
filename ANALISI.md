@@ -139,6 +139,28 @@ Fuori da questo piano, perché sono attività di sviluppo e non di pulizia: benc
 | 3 | Fatta. README come stato corrente, `docs/CRONOLOGIA.md`, AGENTS aggiornato, dossier di ottobre marcati come storici, `tools/README.md` con test di indice. |
 | 4 | Fatta in parte. `soffu_common.py` in 20 tool, percorso personale rimosso, `profiles.json` versionato in `parameters/`, `presets.json` rimosso, launcher unificati. **Non fatti:** timeout dei `subprocess` (B2: un timeout fisso ucciderebbe import UE lunghi e legittimi) e spostamento dei tool ∅ in `tools/legacy/` (rompeva import fra tool). |
 | 5–6 | Fatte. Vedi [Sviluppo Unreal](docs/SVILUPPO_UNREAL.md#stato-corrente--17-dicembre-2026): build UE 5.8.4 senza avvisi, 3 smoke test a piedi e giro completo Editor superati. La candidata on-foot va riqualificata sui nuovi sorgenti. |
-| 7 | Solo inventario; nessuno spostamento senza conferma cartella per cartella. |
+| 7 | Solo inventario (sotto); nessuno spostamento senza conferma cartella per cartella. |
 
 Restano decisioni dell'autore: diritti e licenza (M9) e il percorso personale ancora presente nella cronologia git (non riscritta).
+
+### Inventario di `build/` (fase 7, 17 dicembre 2026)
+
+Nessuna cartella è stata spostata. **Tutte** sono citate da rapporti JSON locali in `results/` o da file tracciati: spostarle renderebbe irrisolvibili i percorsi registrati nei rapporti (che non vanno riscritti). Un eventuale spostamento richiede quindi, per ciascuna, la conferma dell'autore e una nota di ricollocazione accanto ai rapporti.
+
+| Cartella | GB | Rif. file tracciati | Rif. JSON in `results/` | Note |
+|---|---:|---:|---:|---|
+| StructureGalleryQA | 12,94 | 1 | 89 | QA galleria strutture (ottobre) |
+| ReentryCandidateQA | 7,28 | 1 | 9 | QA rientro (ottobre) |
+| RoadCandidateWindows | 6,73 | 3 | 68 | candidata strada |
+| GuardrailQA | 4,79 | 1 | 8 | |
+| Qf4373a62b482 | 4,14 | 0 | 2 | candidata `f4373a62b482` (Mont Joanes): **tenere** |
+| Qe37b807b9236_v2 | 4,14 | 0 | 5 | |
+| Qe37b807b9236_pcg_census_v1 | 4,14 | 0 | 2 | |
+| Qaeb26a81ec49 | 3,84 | 0 | 2 | |
+| Qonfoot_20261111_v1 | 3,83 | 2 | 0 | copia tecnica candidata on-foot: **tenere** |
+| Q8809be22e2ff, Q65c51252eeea, Q1d27124cb307 | 3,82 ciascuna | 0 | 2 ciascuna | QA del 23 ottobre |
+| DrivingWindows | 0,89 | 16 | 90 | **pacchetto stabile `4a05593a4282`: non toccare** |
+| OnFootCandidateWindows | 0,83 | 3 | 12 | candidata on-foot: **tenere** |
+| ReentryQA, DrivingWindows_v1/v2_1a13bc28041e, CircuitWindows, Windows, SkyStabilityQA, Qe37b807b9236 | 0,35–0,88 | 1–64 | 0–9 | piccole; usate dai launcher (`Windows`, `CircuitWindows`) |
+
+Candidati più capienti per un eventuale archivio (circa 50 GB): StructureGalleryQA, ReentryCandidateQA, GuardrailQA, i tre `Qe37b…`, `Qaeb2…` e i tre Q del 23 ottobre.
