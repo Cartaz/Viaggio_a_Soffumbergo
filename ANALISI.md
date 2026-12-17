@@ -13,7 +13,7 @@ Durante l'audit non è stato modificato nessun file di progetto. Il report disti
 
 ## 1. Cos'è e come si avvia
 
-- **Scopo:** gioco single-player offline in UE 5.8. Una Yaris con albero maestro guida da Faedis a Valle di Soffumbergo, poi i topolini Bernie e Bianca esplorano a piedi. Terreno LiDAR FVG reale e dati OSM/FVG.
+- **Scopo:** gioco single-player offline in UE 5.8. Una Yaris con albero maestro guida da Faedis a Valle di Soffumbergo, poi i topolini Uaua e Bombi esplorano a piedi. Terreno LiDAR FVG reale e dati OSM/FVG.
 - **Stack:** C++ UE 5.8, con modulo runtime `SoffumbergoLab` (2.681 righe, 22 file) e modulo editor `SoffumbergoTerrainEditor`. Circa 14.800 righe di Python in 141 tool (pipeline GIS, import in Unreal, collaudi). Launcher `.cmd`/`.ps1` e CI GitHub su Ubuntu (solo Python).
 - **Avvio:** `Apri Unreal.cmd` (editor) oppure `Avvia percorso Soffumbergo.cmd` (pacchetto in `build/DrivingWindows`). Il checkout GitHub da solo **non basta**: `Unreal/Content` (6,1 GB), `terrain/`, `build/` (70 GB), `results/` (14 GB) e i dati LiDAR esistono solo in locale.
 
@@ -24,7 +24,7 @@ Durante l'audit non è stato modificato nessun file di progetto. Il report disti
 | `python -m compileall -q tools tests` | OK |
 | `python -m unittest discover -s tests` (.venv, Python 3.12.14) | **62/62 OK** in 0,29 s |
 | Build UBT `SoffumbergoLabEditor Win64 Development` (UE 5.8.4) | **Succeeded**: sorgenti già aggiornati, eseguito solo il link. Un avviso `[Upgrade] IncludeOrderVersion = Unreal5_6` |
-| Test nativo `-LabOnFootSmokeTest -CircuitTestStop=1 -nullrhi` su `CircuitoGuidabile` | **passed=true** in 33 s. Bernie 113 cm, Bianca 128 cm, auto spostata di 0,07 cm. Nessun errore del gioco nel log; 21 warning, tutti dell'editor (`LogEditorDataStorageUI`) |
+| Test nativo `-LabOnFootSmokeTest -CircuitTestStop=1 -nullrhi` su `CircuitoGuidabile` | **passed=true** in 33 s. Uaua 113 cm, Bombi 128 cm, auto spostata di 0,07 cm. Nessun errore del gioco nel log; 21 warning, tutti dell'editor (`LogEditorDataStorageUI`) |
 | Mappe e pacchetti richiamati dai launcher | Presenti (`Lab`, `ValleLiDAR`, `CircuitoSoffumbergo`, `CircuitoGuidabile`, 3 exe) |
 | Scansione dei segreti nella cronologia git (repo attuale + repo archiviato, 152+21 commit) | Nessuna chiave, token o password trovati |
 | GitHub | Repo **pubblica**, senza licenza. 4 PR aperte (#1, #3, #10, #20), 19 rami remoti. L'ultima CI (#20) è **annullata dopo 365 ore** |
@@ -38,7 +38,7 @@ Non eseguiti: giro completo di 18,9 km, prova D3D12/4K e packaging. Richiedono o
 **A1. Lavoro non salvato nell'archivio storico** [V]
 - `C:\Giochi\Archivi\...\Viaggio a Soffumbergo` (repo Godot) ha **23 file modificati e 307 non tracciati** sul ramo `main`. Rispetto al ramo GitHub `archive/pre-unreal-cleanup-2026-11-06`, **475 file mancano e 45 sono diversi**. Tra i mancanti ci sono 57 script `godot/scripts`, 69 test `godot/tests`, una ventina di tool (`validate_*.py`, `sync_*.py`, `tools/blender`, `tools/coffa`), 12 config `data/config` e 7 file `data/geography`. Il ramo di archivio ha 18 script e 7 test Godot, contro i 75 e 75 in locale.
 - Di conseguenza `README.md:9` («una copia integrale dello stato precedente… è recuperabile dal ramo archive») è **falso**.
-- La worktree `Soffumbergo-Unreal-5-8` (7,5 GB, di cui 7,4 GB in `experiments/unreal_5_8`) ha un file `.git` che punta a un percorso che non esiste più, quindi git non funziona lì. I suoi commit (`experiment/unreal-5-8`, `004b237`) sono già in `origin/main`. Lo stato della cartella di lavoro però non è verificabile con git. Contiene, tra l'altro, il `bootstrap_unreal.py` citato dal codice (vedi M6).
+- La worktree `Soffumbergo-Unreal-5-8` (7,5 GB, di cui 7,4 GB in `experiments/unreal_5_8`) ha un file `.git` che punta a un percorso che non esiste più, quindi git non funziona lì. I suoi commit (`experiment/unreal-5-8`, `84f47cf`) sono già in `origin/main`. Lo stato della cartella di lavoro però non è verificabile con git. Contiene, tra l'altro, il `bootstrap_unreal.py` citato dal codice (vedi M6).
 - **Correzione:** congelare l'archivio in uno ZIP con manifesto SHA-256 (senza cancellare nulla). Poi decidere se committare i sorgenti Godot e i tool in un nuovo ramo `archive/godot-working-tree-2026-11-06`, escludendo gli asset MAH non ridistribuibili, e correggere il README.
 
 **A2. `main` locale sporco e duplicato della PR #20 aperta, con CI bloccata** [V]
@@ -91,13 +91,13 @@ Non eseguiti: giro completo di 18,9 km, prova D3D12/4K e packaging. Richiedono o
 - **Correzione:** rimuovere o spostare `presets.json` e `profiles.json` in radice dopo conferma. Creare un unico `launch.ps1 -Map … -Package …` richiamato dai `.cmd`.
 
 **M8. Ordine su GitHub** [V]
-- Le PR #1 (`codex/bianca-bernie-models`), #3 (`survey/sector-d-borgo-alto`) e #10 (`feat/valle-3d-0.1`) sono aperte da ottobre e appartengono all'era Godot. Ci sono 19 rami remoti, di cui 13 già fusi.
+- Le PR #1 (`codex/topolini-models`), #3 (`survey/sector-d-borgo-alto`) e #10 (`feat/valle-3d-0.1`) sono aperte da ottobre e appartengono all'era Godot. Ci sono 19 rami remoti, di cui 13 già fusi.
 - **Correzione:** chiudere le PR obsolete con un commento che punti all'archivio. Eliminare i rami fusi, tranne `archive/*`.
 
 **M9. Diritti con repo pubblica** [S]
 - Nessuna licenza: è una scelta legittima, già documentata in `NOTICE.md`.
 - Il ramo pubblico `archive/pre-unreal-cleanup-2026-11-06` contiene `art/vehicles/yaris_2022/*.glb`, `art/source/yaris_2022/*.blend` e render PNG. Bisogna verificare che siano modelli propri e non derivati da MAH o Toyota.
-- I nomi «Bianca e Bernie» corrispondono a personaggi Disney (NOTICE lo riconosce). Valutare nomi propri prima di qualsiasi distribuzione.
+- I nomi originali dei topolini corrispondevano a personaggi Disney. **Deciso il 18/12/2026:** si chiamano Uaua e Bombi; l'aspetto resta quello attuale.
 - **Correzione:** decisione dell'autore. Eventualmente rendere privata la repo finché i diritti non sono chiariti.
 
 **M10. Spazio su disco** [V]
@@ -127,7 +127,7 @@ Non eseguiti: giro completo di 18,9 km, prova D3D12/4K e packaging. Richiedono o
 | **6. Rifattorizzazione di `LabVehicle`** | Prima riscrivere i test contratto (M5), poi dividere in GameMode, HUD e diagnostica. Ricompilare, rieseguire smoke test e giro completo nativo, confrontare con la baseline | Medio-alto (tocca il gameplay e i collaudi qualificati) | 1–2 giorni |
 | **7. Spazio su disco** | Inventario di `build/` e `results/` rispetto ai report referenziati, poi spostamento in `Archivi` con manifesto (stimati circa 40–50 GB recuperabili). La baseline `4a05593a4282` e la candidata on-foot restano intatte | Medio (serve la tua conferma cartella per cartella) | 1–2 h |
 
-Fuori da questo piano, perché sono attività di sviluppo e non di pulizia: benchmark 4K/60, rilievo dei muri di Mont Joanes, pathfinding di Bianca, decisione sui diritti (M9).
+Fuori da questo piano, perché sono attività di sviluppo e non di pulizia: benchmark 4K/60, rilievo dei muri di Mont Joanes, pathfinding di Bombi, decisione sui diritti (M9).
 
 ## 4. Stato di esecuzione (17 dicembre 2026)
 

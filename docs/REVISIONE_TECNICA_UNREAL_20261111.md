@@ -11,7 +11,7 @@ Sono stati ispezionati il progetto Unreal 5.8 presente su Windows, le istruzioni
 | **Geometria degli edifici di Via Mont Joanes** | **Criticità aperta** | Audit dei cinque edifici DBTsped più sospetti e confronto LiDAR; superfici superiori elevate in zone della traiettoria, ma posizione di muri a piano strada non accertata |
 | **Strada e guida** | Baseline conservata; collaudi storici circoscritti | Pacchetto attivo 4a05593a4282, candidata fisica f4373a62b482 separata. Nulla in questo audit autorizza promozione automatica |
 | **Esplorazione a piedi** | **Implementata e verificata in Editor** | Nuova classe SoffumbergoFootMouse e integrazione Yaris; discesa, 1,13 m di camminata con appoggio, rientro superati a Valle, Campeglio e Canal |
-| **Compagna Bianca** | Prima versione sperimentale in prova | Nuova classe SoffumbergoCompanionMouse con inseguimento fisico e collisione; controlli nativi superati nelle tre fermate, ma senza navigazione avanzata, animazioni o approvazione visiva |
+| **Compagna Bombi** | Prima versione sperimentale in prova | Nuova classe SoffumbergoCompanionMouse con inseguimento fisico e collisione; controlli nativi superati nelle tre fermate, ma senza navigazione avanzata, animazioni o approvazione visiva |
 | **Realismo della Yaris e topolini** | Non approvato esteticamente | La fisica e l'asset Yaris sono baselines tecniche, il nuovo topo conserva scala uniforme ma non è un asset finale |
 | **Edifici e luoghi di Soffumbergo** | Incompleti | Non è stato aggiunto alcun volume di facciata/collisione desunto automaticamente dal DSM; servono sopralluoghi e revisione Street View |
 | **Territorio, fondali e PCG** | Storicamente testati, non ricollaudati ora | Documentati 113 settori e 593.327 istanze, ma questa sessione non ha rifatto giri grafici completi né nuove catture approvate |
@@ -30,7 +30,7 @@ Dettagli, log esistenti e vincoli in [ESPLORAZIONE_A_PIEDI_UNREAL_20261111.md](E
 ## Problemi che non si possono dichiarare risolti
 
 1. **Ricostruzione antropica completa**: le sagome OSM/DBTsped e il DBM non definiscono automaticamente lo spessore e la posizione delle pareti, aperture e porticati. Non generare collisioni edilizie indiscriminate che bloccherebbero la Yaris.
-2. **Animazioni e compagna**: Bernie e Bianca sono ora soggetti fisici controllato/seguace in modalità prototipo, ma non dispongono ancora di locomozione animata definitiva, pathfinding attorno agli ostacoli e validazione visiva.
+2. **Animazioni e compagna**: Uaua e Bombi sono ora soggetti fisici controllato/seguace in modalità prototipo, ma non dispongono ancora di locomozione animata definitiva, pathfinding attorno agli ostacoli e validazione visiva.
 3. **Collaudo grafico completo**: verificare il 4K/60 sul giro realmente renderizzato, controllando la RX 6800 e il rischio di timeout grafici già documentati. La prova corta a 720p non sostituisce quella lunga.
 4. **Pacchetto Windows**: l'eseguibile distribuito non include automaticamente modifiche al sorgente C++; produrre una candidata separata senza sovrascrivere il pacchetto 4a e controllare menu, input, discesa, rientro, caricamento e comportamento delle ruote.
 5. **Fedeltà fotografica del borgo**: mancano rifiniture architettoniche con dati osservati, vegetazione e asset specifici della località.

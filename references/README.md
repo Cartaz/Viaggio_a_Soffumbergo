@@ -13,4 +13,4 @@ Le copie originali restano nel materiale di riferimento fornito in conversazione
 
 ## Nuova direzione artistica (19 ottobre 2026)
 
-L'utente richiede maggiore somiglianza visiva con **Bianca e Bernie** dei film Disney, senza perdere la regola anatomica precedente. Per i 20 riferimenti online individuati, uso previsto e limiti dei diritti, vedere [catalogo Bianca/Bernie](bianca_bernie/README.md) e [specifica per Blender](bianca_bernie/SPECIFICA_MODELLAZIONE.md). I file originali Disney **non sono incorporati** nella repository pubblica.
+L'utente richiede maggiore somiglianza visiva con i due topolini dei film Disney *The Rescuers*, senza perdere la regola anatomica precedente. Dal 18 dicembre 2026 i protagonisti del gioco si chiamano **Uaua** (pilota) e **Bombi** (compagna) e non usano i nomi dei personaggi Disney. Per i 20 riferimenti online individuati, uso previsto e limiti dei diritti, vedere il [catalogo dei riferimenti](topolini/README.md) e la [specifica per Blender](topolini/SPECIFICA_MODELLAZIONE.md). I file originali Disney **non sono incorporati** nella repository pubblica.

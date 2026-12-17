@@ -48,7 +48,7 @@ void ASoffumbergoFootMouse::BeginPlay() {
  Super::BeginPlay();
  if(auto* Existing=LoadObject<USkeletalMesh>(nullptr,TEXT("/Game/Imported/bernie.bernie"))) {
   GetMesh()->SetSkeletalMeshAsset(Existing);
-  // Uniform scale on the real GetBounds(), feet on the capsule base (shared with Bianca).
+  // Uniform scale on the real GetBounds(), feet on the capsule base (shared with Bombi).
   FBoxSphereBounds VisualBounds;
   if(const float Scale=SoffumbergoFitMouseMesh(GetMesh(),Existing,18.0,11.f,VisualBounds)) {
    UE_LOG(LogTemp,Display,TEXT("SOFFUMBERGO_MOUSE_BOUNDS raw_origin=%s raw_extent=%s visual_scale=%g offset=%s"),

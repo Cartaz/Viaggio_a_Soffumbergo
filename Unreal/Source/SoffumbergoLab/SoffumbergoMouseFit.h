@@ -4,7 +4,7 @@
 #include "Engine/SkeletalMesh.h"
 
 /**
- * Shared by Bernie and Bianca. Uniform scale preserves the original anatomy,
+ * Shared by Uaua and Bombi. Uniform scale preserves the original anatomy,
  * including eye size. The real imported mesh bounds (GetBounds(), not the
  * asset pivot) are placed on the capsule feet.
  * Returns the applied scale, or 0 when the asset has degenerate bounds.

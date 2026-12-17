@@ -1,4 +1,4 @@
-// On-foot exploration (Bernie + Bianca) of ALabVehicle, split from
+// On-foot exploration (Uaua + Bombi) of ALabVehicle, split from
 // LabVehicle.cpp. Same class; behaviour unchanged.
 #include "LabVehicle.h"
 #include "SoffumbergoFootMouse.h"
@@ -52,9 +52,9 @@ void ALabVehicle::TryExitOnFoot() {
        SpawnPoint,FRotator(0,GetActorRotation().Yaw,0),Spawn);
   if(!Explorer) continue;
   Explorer->SetParkedVehicle(this);
-  // Find a second authentic surface position for Bianca. A failed candidate
+  // Find a second authentic surface position for Bombi. A failed candidate
   // never becomes a hidden or teleporting NPC.
-  ASoffumbergoCompanionMouse* Bianca=nullptr;
+  ASoffumbergoCompanionMouse* Companion=nullptr;
   for(const float Rearward:{-95.f,95.f,-145.f}) {
    const FVector Candidate=SideCenter+GetActorForwardVector()*Rearward;
    FHitResult CompanionFloor;
@@ -69,17 +69,17 @@ void ALabVehicle::TryExitOnFoot() {
    FActorSpawnParameters FriendSpawn;
    FriendSpawn.Owner=this;
    FriendSpawn.SpawnCollisionHandlingOverride=ESpawnActorCollisionHandlingMethod::DontSpawnIfColliding;
-   Bianca=GetWorld()->SpawnActor<ASoffumbergoCompanionMouse>(
+   Companion=GetWorld()->SpawnActor<ASoffumbergoCompanionMouse>(
       CompanionSpawn,FRotator(0,GetActorRotation().Yaw,0),FriendSpawn);
-   if(Bianca)break;
+   if(Companion)break;
   }
-  if(!Bianca) {
+  if(!Companion) {
    Explorer->Destroy();
-   UE_LOG(LogTemp,Warning,TEXT("SOFFUMBERGO_ON_FOOT_REJECT no safe ground for companion Bianca"));
+   UE_LOG(LogTemp,Warning,TEXT("SOFFUMBERGO_ON_FOOT_REJECT no safe ground for companion Bombi"));
    continue;
   }
-  Bianca->Follow(Explorer);
-  WalkingCompanion=Bianca;
+  Companion->Follow(Explorer);
+  WalkingCompanion=Companion;
   Gas=0;Braking=1;Steering=0;
   auto* M=CastChecked<UChaosWheeledVehicleMovementComponent>(GetVehicleMovement());
   M->SetThrottleInput(0);M->SetSteeringInput(0);M->SetBrakeInput(1);
@@ -110,13 +110,13 @@ void ALabVehicle::CompleteOnFootReturn(ASoffumbergoFootMouse* Explorer) {
  auto* PC=Cast<APlayerController>(Explorer->GetController());
  if(!PC||PC->GetPawn()!=Explorer)return;
  // Reentry is local; never teleport the pawn or the physics-driven Yaris.
- const auto* Bianca=WalkingCompanion.Get();
- if(!IsValid(Bianca)||!Bianca->HasLeader(Explorer)||
-    FVector::Dist(Bianca->GetActorLocation(),GetActorLocation())>320.f||
-    !Bianca->GetCharacterMovement()->IsMovingOnGround()||
+ const auto* Companion=WalkingCompanion.Get();
+ if(!IsValid(Companion)||!Companion->HasLeader(Explorer)||
+    FVector::Dist(Companion->GetActorLocation(),GetActorLocation())>320.f||
+    !Companion->GetCharacterMovement()->IsMovingOnGround()||
     FVector::Dist(Explorer->GetActorLocation(),GetActorLocation())>300.f||
     GetMesh()->GetPhysicsLinearVelocity().Size()>50.f) {
-  UE_LOG(LogTemp,Display,TEXT("SOFFUMBERGO_ON_FOOT_REENTER_REJECT mouse or Bianca too far, airborne, or car moving"));
+  UE_LOG(LogTemp,Display,TEXT("SOFFUMBERGO_ON_FOOT_REENTER_REJECT mouse or Bombi too far, airborne, or car moving"));
   return;
  }
  PC->Possess(this);
@@ -126,7 +126,7 @@ void ALabVehicle::CompleteOnFootReturn(ASoffumbergoFootMouse* Explorer) {
  for(const auto& MouseInCar:Occupants)if(MouseInCar)MouseInCar->SetVisibility(true,true);
  if(auto* Friend=WalkingCompanion.Get())Friend->Destroy();
  WalkingCompanion.Reset();
- UE_LOG(LogTemp,Display,TEXT("SOFFUMBERGO_ON_FOOT_REENTER successful with companion Bianca"));
+ UE_LOG(LogTemp,Display,TEXT("SOFFUMBERGO_ON_FOOT_REENTER successful with companion Bombi"));
  Explorer->Destroy();
 }
 
@@ -165,7 +165,7 @@ void ALabVehicle::TickOnFootSmoke(float Delta) {
     bFootSmokeScreenshotRequested=true;
     UE_LOG(LogTemp,Display,TEXT("SOFFUMBERGO_ON_FOOT_SCREENSHOT requested=%s"),*Screenshot);
    }
-   // Diagnostic second view: expose the following Bianca behind Bernie.
+   // Diagnostic second view: expose the following Bombi behind Uaua.
    // This changes no regular user camera and is disabled for NullRHI.
    const bool Rendering=!FParse::Param(FCommandLine::Get(),TEXT("nullrhi"));
    if(Rendering&&PC&&WalkSeconds>=0.82&&!bFootSmokeReviewViewSet) {
@@ -208,7 +208,7 @@ void ALabVehicle::TickOnFootSmoke(float Delta) {
   Result->SetStringField(TEXT("scope"),Headless?TEXT("Native NullRHI on-foot transfer, movement and reentry; no rendering evidence"):TEXT("Native rendered on-foot transfer, movement and reentry; not a full game or 4K benchmark"));
   Result->SetBoolField(TEXT("nullrhi"),Headless);
   Result->SetBoolField(TEXT("screenshot_requested"),bFootSmokeScreenshotRequested);
-  Result->SetBoolField(TEXT("bianca_review_screenshot_requested"),bFootSmokeReviewShotRequested);
+  Result->SetBoolField(TEXT("companion_review_screenshot_requested"),bFootSmokeReviewShotRequested);
   Result->SetBoolField(TEXT("diagnostic_view_restored"),Headless||bFootSmokeViewRestored);
   Result->SetStringField(TEXT("rhi"),GDynamicRHI?GDynamicRHI->GetName():TEXT("unavailable"));
   if(GetWorld()->GetGameViewport()&&GetWorld()->GetGameViewport()->Viewport) {
@@ -220,11 +220,11 @@ void ALabVehicle::TickOnFootSmoke(float Delta) {
   Result->SetBoolField(TEXT("moved_more_than_10_cm"),bFootSmokeMoved);
   Result->SetBoolField(TEXT("reentered"),bFootSmokeReentered);
   Result->SetBoolField(TEXT("walking_on_ground"),bFootSmokeGrounded);
-  Result->SetBoolField(TEXT("bianca_spawned"),bFootSmokeCompanionSpawned);
-  Result->SetBoolField(TEXT("bianca_followed_more_than_10_cm"),bFootSmokeCompanionMoved);
-  Result->SetBoolField(TEXT("bianca_walking_on_ground"),bFootSmokeCompanionGrounded);
-  Result->SetBoolField(TEXT("bianca_near_parked_car"),bFootSmokeCompanionNearCar);
-  Result->SetNumberField(TEXT("bianca_travel_cm"),FootSmokeCompanionTravel);
+  Result->SetBoolField(TEXT("companion_spawned"),bFootSmokeCompanionSpawned);
+  Result->SetBoolField(TEXT("companion_followed_more_than_10_cm"),bFootSmokeCompanionMoved);
+  Result->SetBoolField(TEXT("companion_walking_on_ground"),bFootSmokeCompanionGrounded);
+  Result->SetBoolField(TEXT("companion_near_parked_car"),bFootSmokeCompanionNearCar);
+  Result->SetNumberField(TEXT("companion_travel_cm"),FootSmokeCompanionTravel);
   Result->SetNumberField(TEXT("mouse_travel_cm"),FootSmokeWalkDistance);
   Result->SetNumberField(TEXT("parked_vehicle_displacement_cm"),bFootSmokeExited?FVector::Dist(FootSmokeVehicleStart,GetActorLocation()):-1.0);
   Result->SetBoolField(TEXT("passed"),bFootSmokeExited&&bFootSmokeMoved&&bFootSmokeGrounded&&

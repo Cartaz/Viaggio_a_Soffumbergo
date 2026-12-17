@@ -31,14 +31,14 @@ void ASoffumbergoCompanionMouse::BeginPlay() {
  Super::BeginPlay();
  if(auto* Asset=LoadObject<USkeletalMesh>(nullptr,TEXT("/Game/Imported/bianca.bianca"))) {
   GetMesh()->SetSkeletalMeshAsset(Asset);
-  // Same uniform, bounds-anchored fit as Bernie; never a pivot-based guess.
+  // Same uniform, bounds-anchored fit as Uaua; never a pivot-based guess.
   FBoxSphereBounds VisualBounds;
   if(const float UniformScale=SoffumbergoFitMouseMesh(GetMesh(),Asset,18.0,11.f,VisualBounds)) {
-   UE_LOG(LogTemp,Display,TEXT("SOFFUMBERGO_BIANCA_BOUNDS raw_origin=%s raw_extent=%s visual_scale=%g offset=%s"),
+   UE_LOG(LogTemp,Display,TEXT("SOFFUMBERGO_COMPANION_BOUNDS raw_origin=%s raw_extent=%s visual_scale=%g offset=%s"),
      *VisualBounds.Origin.ToString(),*VisualBounds.BoxExtent.ToString(),UniformScale,*GetMesh()->GetRelativeLocation().ToString());
   }
  } else {
-  UE_LOG(LogTemp,Warning,TEXT("SOFFUMBERGO_COMPANION mesh Bianca missing; capsule logic still valid"));
+  UE_LOG(LogTemp,Warning,TEXT("SOFFUMBERGO_COMPANION mesh Bombi missing; capsule logic still valid"));
  }
 }
 void ASoffumbergoCompanionMouse::Tick(float DeltaTime) {
@@ -59,7 +59,7 @@ void ASoffumbergoCompanionMouse::Tick(float DeltaTime) {
  const double Dist=To.Size();
  if(Dist>65.f) {
   // Keep walking even if the leader gets far away. Freezing at the warning
-  // threshold made it impossible for Bianca ever to catch up again.
+  // threshold made it impossible for Bombi ever to catch up again.
   GetCharacterMovement()->AddInputVector(To/Dist,true);
  }
  // Warn once per separation episode; a separate flag keeps the later

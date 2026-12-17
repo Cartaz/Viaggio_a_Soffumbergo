@@ -9,7 +9,7 @@ Il riepilogo per area (guida, esplorazione a piedi, pacchetti, territorio) è ne
 | Strada guidabile, giro completo e manovre | [STRADA_GUIDABILE.md](STRADA_GUIDABILE.md) |
 | Territorio LiDAR, settori e vegetazione | [TERRENO_E_VEGETAZIONE.md](TERRENO_E_VEGETAZIONE.md), [TERRITORIO_COMPLETO.md](TERRITORIO_COMPLETO.md) |
 | Stabilità grafica e limiti 4K/60 | [STABILITA_GRAFICA.md](STABILITA_GRAFICA.md) |
-| Esplorazione a piedi (Bernie e Bianca) | [ESPLORAZIONE_A_PIEDI_UNREAL_20261111.md](ESPLORAZIONE_A_PIEDI_UNREAL_20261111.md), [BIANCA_ACCOMPAGNATRICE_UNREAL_20261111.md](BIANCA_ACCOMPAGNATRICE_UNREAL_20261111.md) |
+| Esplorazione a piedi (Uaua e Bombi) | [ESPLORAZIONE_A_PIEDI_UNREAL_20261111.md](ESPLORAZIONE_A_PIEDI_UNREAL_20261111.md), [BOMBI_ACCOMPAGNATRICE_UNREAL_20261111.md](BOMBI_ACCOMPAGNATRICE_UNREAL_20261111.md) |
 | Candidata Windows on-foot | [PACCHETTO_ONFOOT_UNREAL_20261111.md](PACCHETTO_ONFOOT_UNREAL_20261111.md) |
 | Edifici e Mont Joanes | [REVISIONE_CANAL_MONT_JOANES_20261106.md](REVISIONE_CANAL_MONT_JOANES_20261106.md), [CONFRONTO_FVG_EDIFICI_MONT_JOANES_20261107.md](CONFRONTO_FVG_EDIFICI_MONT_JOANES_20261107.md), [EAGLE_LIDAR_VERIFICATO_20261111.md](EAGLE_LIDAR_VERIFICATO_20261111.md) |
 | Priorità tecniche aperte | [REVISIONE_TECNICA_UNREAL_20261111.md](REVISIONE_TECNICA_UNREAL_20261111.md) |
@@ -27,7 +27,7 @@ La riorganizzazione è stata verificata con le build Editor e Game di UE 5.8.4, 
 
 Si sono resi più severi soltanto i casi di dati non validi: un itinerario malformato fa fallire il pilota con un motivo esplicito, una fermata di prova inesistente chiude il test con `CIRCUIT_TEST_START failed` invece di partire dal PlayerStart predefinito, il check del terreno richiede esattamente 9 campioni letti e colpiti, una voce non valida di `mass_properties.json` o un profilo `-LabTest` con chiavi `[t, acceleratore, freno, sterzo]` incomplete chiudono il run con un errore invece di simulare con valori predefiniti o leggere fuori dai limiti. Restano senza errore, come prima, un file `mass_properties.json` assente o una voce `-LabLoad` inesistente (masse predefinite).
 
-**Effetto sulla candidata on-foot.** Poiché i sorgenti C++ sono cambiati, rieseguire oggi `tools/attest_on_foot_candidate.py` sui rapporti di `onfoot_20261111_v1` dà 18/19: fallisce, come previsto, solo `all_source_versions_unchanged`. Anche l'asserzione sull'hash di `LabVehicle.cpp` in `tools/audit_driven_building_clearance.py` non vale più per quella bozza. Le attestazioni dell'11 novembre restano valide per i sorgenti del commit `739e83e`; una nuova candidata va confezionata e qualificata da capo. `tools/package_on_foot_candidate.py` ora registra gli hash di tutti i file sotto `Unreal/Source` (più `Config/DefaultInput.ini`), non più di un elenco scritto a mano.
+**Effetto sulla candidata on-foot.** Poiché i sorgenti C++ sono cambiati, rieseguire oggi `tools/attest_on_foot_candidate.py` sui rapporti di `onfoot_20261111_v1` dà 18/19: fallisce, come previsto, solo `all_source_versions_unchanged`. Anche l'asserzione sull'hash di `LabVehicle.cpp` in `tools/audit_driven_building_clearance.py` non vale più per quella bozza. Le attestazioni dell'11 novembre restano valide per i sorgenti del commit `e5f589c`; una nuova candidata va confezionata e qualificata da capo. `tools/package_on_foot_candidate.py` ora registra gli hash di tutti i file sotto `Unreal/Source` (più `Config/DefaultInput.ini`), non più di un elenco scritto a mano.
 
 ---
 

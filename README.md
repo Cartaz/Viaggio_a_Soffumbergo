@@ -1,13 +1,13 @@
 # Viaggio a Soffumbergo — Unreal Engine 5.8
 
-Gioco 3D single-player e offline in **realismo fiabesco**. Una Toyota Yaris Hybrid rossa con albero maestro e coffa porta due topolini, Bernie e Bianca, da Faedis a Valle di Soffumbergo: guida sull'anello, sosta nel prato sotto il borgo, visita a piedi e ritorno senza ribaltarsi. Terreno LiDAR, edifici e strade seguono fonti documentate, ognuna con i propri limiti.
+Gioco 3D single-player e offline in **realismo fiabesco**. Una Toyota Yaris Hybrid rossa con albero maestro e coffa porta due topolini, Uaua e Bombi, da Faedis a Valle di Soffumbergo: guida sull'anello, sosta nel prato sotto il borgo, visita a piedi e ritorno senza ribaltarsi. Terreno LiDAR, edifici e strade seguono fonti documentate, ognuna con i propri limiti.
 
 ## Stato corrente (17 dicembre 2026)
 
 | Area | Stato verificato | Ancora aperto |
 |---|---|---|
 | Guida | Giro fisico completo Chaos di **18.857,99 m, 31 fasi e 3 manovre**, senza ripristini né uscite dalla superficie guidabile. Superato sia in Editor sia con il vero `.exe` della candidata | Giro renderizzato a 4K/60 FPS sulla RX 6800 **non certificato** |
-| A piedi | Uscita dalla Yaris, camminata di Bernie con Bianca che lo segue, rientro. Test nativi NullRHI superati a Valle, Campeglio e Canal, più una prova D3D12 a 1280×720 | Pathfinding, animazioni finali, camminata lunga nel borgo |
+| A piedi | Uscita dalla Yaris, camminata di Uaua con Bombi che lo segue, rientro. Test nativi NullRHI superati a Valle, Campeglio e Canal, più una prova D3D12 a 1280×720 | Pathfinding, animazioni finali, camminata lunga nel borgo |
 | Pacchetti Windows | Distribuzione stabile `4a05593a4282` (`build/DrivingWindows`). Candidata `onfoot_20261111_v1` qualificata 19/19 nell'ambito funzionale, **non promossa** (`release_promotion_authorized=false`) | Approvazione visiva e benchmark 4K |
 | Territorio | 113 settori Landscape LiDAR a 0,5 m e circa 593.000 istanze di vegetazione PCG. Dati Eagle.fvg (DTM, DBM e due DSM) verificati su tutto il giro | Muri reali di Mont Joanes, facciate, fedeltà del borgo |
 
@@ -20,7 +20,7 @@ Serve l'installazione locale completa: il checkout GitHub da solo **non basta** 
 - **Editor:** `Apri Unreal.cmd`, oppure `Unreal/SoffumbergoLab.uproject` con UE 5.8 (rilevato 5.8.4).
 - **Gioco sul percorso:** `Avvia percorso Soffumbergo.cmd`, che usa il pacchetto in `build/DrivingWindows`, altrimenti l'Editor in modalità `-game`. Varianti: `Avvia terreno LiDAR.cmd` (mappa `ValleLiDAR`) e `Avvia territorio completo LiDAR.cmd` (`CircuitoSoffumbergo`). I tre launcher condividono gli argomenti 4K/60 definiti in `tools/launch_4k_args.cmd`.
 - **Laboratorio di guida sintetico** (mappa `Lab`, preset A/B, solo per prove della fisica): `Avvia laboratorio Unreal.cmd`, tramite `launch_windows.ps1`.
-- **Comandi:** W/S per avanti e indietro, A/D per sterzare, Spazio per frenare, C per cambiare vista, R per ripartire. Con l'auto ferma, E fa scendere: poi WASD e mouse muovono Bernie ed E vicino alla Yaris fa risalire. Esc per uscire.
+- **Comandi:** W/S per avanti e indietro, A/D per sterzare, Spazio per frenare, C per cambiare vista, R per ripartire. Con l'auto ferma, E fa scendere: poi WASD e mouse muovono Uaua ed E vicino alla Yaris fa risalire. Esc per uscire.
 - **Compilazione C++:** `build_unreal.ps1` (target Editor). Per un motore installato altrove si passa `-EngineRoot`; i tool Python leggono invece la variabile d'ambiente `UE_ROOT`.
 
 ## Verifiche
@@ -65,6 +65,8 @@ Unreal 5.8 è il motore scelto dal 22 ottobre 2026. Il vecchio progetto Godot è
 - [`archive/unreal-5-8-experiment-working-tree-2026-10-22`](https://github.com/Cartaz/Viaggio_a_Soffumbergo/tree/archive/unreal-5-8-experiment-working-tree-2026-10-22): il primo esperimento Unreal, compreso `bootstrap_unreal.py`.
 
 La copia locale integrale, con manifesto SHA-256, è in `C:\Giochi\Archivi\Viaggio_a_Soffumbergo_20261106\Snapshot_audit_20261217`. Il ramo `wip/village-massing-20261111` conserva due tool di anteprima del borgo non ancora integrati.
+
+Il 18 dicembre 2026 la repository è stata ricreata con una cronologia ripulita: niente percorsi personali, niente file sorgente del modello Yaris acquistato né mesh dei topolini (gli hash dei commit sono cambiati). La repository precedente, con le PR #1–#21, è archiviata come privata in `Cartaz/Viaggio_a_Soffumbergo_archivio_20261218`; la cronologia originale completa è anche nel bundle `Viaggio_a_Soffumbergo_cronologia_originale_20261218.bundle` della cartella di snapshot locale.
 
 ## Documentazione
 

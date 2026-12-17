@@ -25,17 +25,24 @@ def sha(path:Path):
     return digest.hexdigest()
 
 
+def companion_field(result:dict,key:str):
+    """Read a companion field; reports before 18 Dec 2026 used the bianca_ prefix."""
+    if key in result or not key.startswith("companion_"):
+        return result.get(key)
+    return result.get("bianca_"+key[len("companion_"):])
+
+
 def report_checks(result:dict, *, rendered:bool):
     expected=("entered","moved_more_than_10_cm","reentered",
-              "walking_on_ground","bianca_spawned",
-              "bianca_followed_more_than_10_cm","bianca_walking_on_ground",
-              "bianca_near_parked_car","passed")
-    checks={k:result.get(k) is True for k in expected}
+              "walking_on_ground","companion_spawned",
+              "companion_followed_more_than_10_cm","companion_walking_on_ground",
+              "companion_near_parked_car","passed")
+    checks={k:companion_field(result,k) is True for k in expected}
     checks["vehicle_essentially_parked"]=(
         isinstance(result.get("parked_vehicle_displacement_cm"),(int,float)) and
         0<=result["parked_vehicle_displacement_cm"]<50)
     checks["mouse_moved_metrically"]=result.get("mouse_travel_cm",0)>10
-    checks["bianca_moved_metrically"]=result.get("bianca_travel_cm",0)>10
+    checks["companion_moved_metrically"]=(companion_field(result,"companion_travel_cm") or 0)>10
     if rendered:
         checks["native_D3D12"]=result.get("rhi")=="D3D12" and result.get("nullrhi") is False
         checks["actual_viewport_720p"]=(

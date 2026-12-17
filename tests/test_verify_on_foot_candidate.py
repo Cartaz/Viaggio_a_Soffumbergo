@@ -10,10 +10,10 @@ from verify_on_foot_candidate import report_checks, artifact_integrity, sha
 class NativeOnFootEvidenceTests(unittest.TestCase):
     def valid(self,render):
         data={k:True for k in ("entered","moved_more_than_10_cm","reentered",
-              "walking_on_ground","bianca_spawned","bianca_followed_more_than_10_cm",
-              "bianca_walking_on_ground","bianca_near_parked_car","passed")}
+              "walking_on_ground","companion_spawned","companion_followed_more_than_10_cm",
+              "companion_walking_on_ground","companion_near_parked_car","passed")}
         data.update(parked_vehicle_displacement_cm=0.15,
-                    mouse_travel_cm=113.0,bianca_travel_cm=128.0,
+                    mouse_travel_cm=113.0,companion_travel_cm=128.0,
                     nullrhi=not render,rhi="D3D12" if render else "Null")
         if render:
             data.update(viewport_width=1280,viewport_height=720,
@@ -34,11 +34,17 @@ class NativeOnFootEvidenceTests(unittest.TestCase):
                 data=self.valid(True);data[field]=value
                 self.assertFalse(all(report_checks(data,rendered=True).values()))
 
+    def test_reports_before_rename_still_read(self):
+        data={k.replace("companion_","bianca_"):v for k,v in self.valid(False).items()}
+        self.assertTrue(all(report_checks(data,rendered=False).values()))
+        data["bianca_walking_on_ground"]=False
+        self.assertFalse(all(report_checks(data,rendered=False).values()))
+
     def test_companion_fails_if_airborne_or_missing(self):
-        for field,value in (("bianca_spawned",False),
-                            ("bianca_walking_on_ground",False),
-                            ("bianca_near_parked_car",False),
-                            ("bianca_travel_cm",0)):
+        for field,value in (("companion_spawned",False),
+                            ("companion_walking_on_ground",False),
+                            ("companion_near_parked_car",False),
+                            ("companion_travel_cm",0)):
             with self.subTest(field=field):
                 data=self.valid(False);data[field]=value
                 self.assertFalse(all(report_checks(data,rendered=False).values()))
