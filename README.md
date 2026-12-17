@@ -1,77 +1,73 @@
 # Viaggio a Soffumbergo — Unreal Engine 5.8
 
-Gioco 3D in **realismo fiabesco**: una Toyota Yaris Hybrid rossa con albero maestro e coffa porta due topolini da Faedis a Valle di Soffumbergo. La gita prevede guida sull'anello, sosta nel prato sotto il borgo, visita a piedi e ritorno senza ribaltarsi. Valle richiede fedeltà ai riscontri reali; terreno LiDAR e osservazioni stradali hanno fonti e limiti separati.
+Gioco 3D single-player e offline in **realismo fiabesco**. Una Toyota Yaris Hybrid rossa con albero maestro e coffa porta due topolini, Bernie e Bianca, da Faedis a Valle di Soffumbergo: guida sull'anello, sosta nel prato sotto il borgo, visita a piedi e ritorno senza ribaltarsi. Terreno LiDAR, edifici e strade seguono fonti documentate, ognuna con i propri limiti.
 
-## Aggiornamento verificato dell'11 novembre 2026
+## Stato corrente (17 dicembre 2026)
 
-La versione Unreal dispone ora di un primo sistema **guida → discesa → esplorazione a piedi → rientro** con modello Bernie proporzionato uniformemente e controlli WASD/mouse/E. I test nativi in editor con fisica Chaos sono superati a **Valle, Campeglio e Canal di Grivò**; anche un primo inseguimento fisico di Bianca è verificato nelle tre fermate. Una prova breve D3D12 con viewport effettivo 1280×720 supera il ciclo senza crash e produce un'immagine QA, non approvata come resa finale. Si tratta di **sorgente compilato**, non di una build Windows distribuita né di un borgo finito. Vedi [Esplorazione a piedi](docs/ESPLORAZIONE_A_PIEDI_UNREAL_20261111.md) e [Revisione tecnica per priorità](docs/REVISIONE_TECNICA_UNREAL_20261111.md). In particolare i muri reali, la compagna Bianca e il target 4K/60 restano aperti.
+| Area | Stato verificato | Ancora aperto |
+|---|---|---|
+| Guida | Giro fisico completo Chaos di **18.857,99 m, 31 fasi e 3 manovre**, senza ripristini né uscite dalla superficie guidabile. Superato sia in Editor sia con il vero `.exe` della candidata | Giro renderizzato a 4K/60 FPS sulla RX 6800 **non certificato** |
+| A piedi | Uscita dalla Yaris, camminata di Bernie con Bianca che lo segue, rientro. Test nativi NullRHI superati a Valle, Campeglio e Canal, più una prova D3D12 a 1280×720 | Pathfinding, animazioni finali, camminata lunga nel borgo |
+| Pacchetti Windows | Distribuzione stabile `4a05593a4282` (`build/DrivingWindows`). Candidata `onfoot_20261111_v1` qualificata 19/19 nell'ambito funzionale, **non promossa** (`release_promotion_authorized=false`) | Approvazione visiva e benchmark 4K |
+| Territorio | 113 settori Landscape LiDAR a 0,5 m e circa 593.000 istanze di vegetazione PCG. Dati Eagle.fvg (DTM, DBM e due DSM) verificati su tutto il giro | Muri reali di Mont Joanes, facciate, fedeltà del borgo |
 
-## Un solo progetto attivo
+I dettagli e le prove di ogni voce sono nei documenti linkati sotto. Le sezioni datate che prima si accumulavano qui sono in [docs/CRONOLOGIA.md](docs/CRONOLOGIA.md). L'audit del 17/12/2026 è in [ANALISI.md](ANALISI.md).
 
-Il motore scelto il **22 ottobre 2026** è **Unreal Engine 5.8** (installazione locale rilevata: 5.8.4). Il vecchio laboratorio Godot non fa più parte del ramo `main`; una copia integrale dello stato precedente alla pulizia è recuperabile dal ramo [archive/pre-unreal-cleanup-2026-11-06](https://github.com/Cartaz/Viaggio_a_Soffumbergo/tree/archive/pre-unreal-cleanup-2026-11-06).
+## Come si avvia
 
-**Cartella di sviluppo Windows:** `C:\Giochi\Sviluppo\Viaggio a Soffumbergo Unreal`. Il progetto Unreal si apre da `Unreal/SoffumbergoLab.uproject` oppure con `Apri Unreal.cmd`, nell'installazione locale completa. I launcher per strada, territorio LiDAR e laboratorio richiedono asset e pacchetti locali.
+Serve l'installazione locale completa: il checkout GitHub da solo **non basta** (vedi «Contenuti locali»).
 
-## Stato registrato
+- **Editor:** `Apri Unreal.cmd`, oppure `Unreal/SoffumbergoLab.uproject` con UE 5.8 (rilevato 5.8.4).
+- **Gioco sul percorso:** `Avvia percorso Soffumbergo.cmd`, che usa il pacchetto in `build/DrivingWindows`, altrimenti l'Editor in modalità `-game`. Varianti: `Avvia terreno LiDAR.cmd` (mappa `ValleLiDAR`) e `Avvia territorio completo LiDAR.cmd` (`CircuitoSoffumbergo`). I tre launcher condividono gli argomenti 4K/60 definiti in `tools/launch_4k_args.cmd`.
+- **Laboratorio di guida sintetico** (mappa `Lab`, preset A/B, solo per prove della fisica): `Avvia laboratorio Unreal.cmd`, tramite `launch_windows.ps1`.
+- **Comandi:** W/S per avanti e indietro, A/D per sterzare, Spazio per frenare, C per cambiare vista, R per ripartire. Con l'auto ferma, E fa scendere: poi WASD e mouse muovono Bernie ed E vicino alla Yaris fa risalire. Esc per uscire.
+- **Compilazione C++:** `build_unreal.ps1` (target Editor). Per un motore installato altrove si passa `-EngineRoot`; i tool Python leggono invece la variabile d'ambiente `UE_ROOT`.
 
-I report locali aggiornati al 25 ottobre 2026 riportano 113 settori di terreno LiDAR, 593.327 istanze di vegetazione PCG, una Yaris con fisica Chaos, prove di percorso di circa **18,86 km**, tre manovre e vari controlli Editor/Windows `NullRHI`. **Sono collaudi circoscritti**, non un gioco già finito. La percorrenza renderizzata completa e i **60 FPS stabili a 3840×2160 sulla RX 6800** sono ancora da confermare; i riscontri Street View, le facciate, gli ingombri degli edifici e la qualità artistica restano aperti.
+## Verifiche
 
-Il 6 novembre 2026 sono stati verificati sul computer la presenza del progetto, dei dati e dei tool, aggiornati i riferimenti dei tool a un'unica cartella e superata la compilazione sintattica degli script Python. **Non è stato eseguito un nuovo collaudo grafico o fisico in Unreal.**
+```
+python -m compileall -q tools tests
+python -m pip install -r requirements-tools.txt
+python -m unittest discover -s tests
+```
+
+La CI GitHub (`.github/workflows/unreal_source.yml`) esegue solo questi controlli: non può avviare Unreal. Le modifiche al C++ vanno compilate con UE 5.8 e provate nel motore. Gli strumenti principali sono:
+- `tools/run_driving_lap.py` per il giro completo;
+- `-LabOnFootSmokeTest -CircuitTestStop=N` per il test a piedi;
+- `tools/verify_on_foot_candidate.py` per verificare i pacchetti.
+
+Bisogna sempre distinguere i risultati NullRHI da quelli renderizzati.
 
 ## Cartelle
 
-- `Unreal/` — codice C++ `SoffumbergoLab`, editor, configurazioni e definizione `.uproject`.
-- `tools/` — generatori, verificatori, importatori, audit e pipeline Windows.
-- `parameters/` — parametri versionati dei candidati per strada, territorio e vegetazione.
-- `data/geography/` — geodati e metadati condivisibili, rilievi OSM/Street View e provenienza. Le copie complete dei dati sono sul PC.
-- `docs/` — documentazione Unreal attiva e dossier geografici ancora utili.
-- `references/`, `reports/` — indici di sopralluogo e tavole di riferimento. Non includono le vecchie prove del motore Godot.
+- `Unreal/`: progetto e codice C++. Il modulo `SoffumbergoLab` contiene veicolo, topolini, GameMode, HUD e streaming del circuito; `SoffumbergoTerrainEditor` contiene gli importatori dell'Editor.
+- `tools/`: pipeline GIS, importazioni, audit e collaudi. L'indice per area è in [tools/README.md](tools/README.md); i percorsi comuni sono in `tools/soffu_common.py`.
+- `parameters/`: parametri versionati di strada, territorio, vegetazione e veicolo, compresi `profiles.json` e `mass_properties.json` (copie versionate dei file in `Unreal/Content/Data/`).
+- `data/geography/`: geodati condivisibili, rilievi OSM e Street View, provenienza.
+- `docs/`, `references/`, `reports/`: documentazione e tavole di riferimento.
+- `tests/`: test Python eseguiti in CI.
 
 ## Contenuti locali esclusi da GitHub
 
-La cartella `Unreal/Content/` locale occupa circa **6,1 GB** e include mappe, asset Unreal e contenuto importato; restano locali anche `terrain/`, le tessere LiDAR a 0,5 m (`data/lidar/raw_20261020/`), `build/`, `results/`, `private/` e i pacchetti Windows. Non sono caricati automaticamente per ragioni di dimensione, provenienza e diritti. **Il solo checkout GitHub non è sufficiente ad avviare il gioco.** Evitare di ricostruire asset mancanti con finzioni non documentate.
+Restano solo su questo PC, per dimensione, provenienza e diritti:
+- `Unreal/Content/` (circa 6,1 GB, con mappe e asset importati);
+- `terrain/`;
+- le tessere LiDAR (`data/lidar/raw_20261020/`) e i dati Eagle.fvg (`results/eagle_bundle/`);
+- `build/`, `results/` e `private/`.
 
-## Documentazione corrente
+Non ricostruire gli asset mancanti con finzioni non documentate. Un asset di gioco mancante produce un errore esplicito nel log (`/Game/Imported/...`).
 
-[Stato dello sviluppo Unreal](docs/SVILUPPO_UNREAL.md) · [Strada guidabile](docs/STRADA_GUIDABILE.md) · [Territorio e vegetazione](docs/TERRENO_E_VEGETAZIONE.md) · [Stabilità grafica](docs/STABILITA_GRAFICA.md) · [Sopralluogo circuito](docs/CIRCUITO_SOPRALLUOGO.md) · [Istruzioni per gli agenti](AGENTS.md).
+## Storia e archivi
 
-Per recuperare lo stato Godot antecedente senza reintrodurlo nel progetto attivo, usare la cronologia Git o il ramo di archivio. I dati geografici originati nello sviluppo precedente sono stati **conservati**, perché ancora necessari ad alcuni strumenti Unreal.
+Unreal 5.8 è il motore scelto dal 22 ottobre 2026. Il vecchio progetto Godot è stato ritirato da `main` il 6 novembre e si trova in tre rami:
+- [`archive/pre-unreal-cleanup-2026-11-06`](https://github.com/Cartaz/Viaggio_a_Soffumbergo/tree/archive/pre-unreal-cleanup-2026-11-06): ultimo stato committato prima della pulizia;
+- [`archive/godot-working-tree-2026-11-06`](https://github.com/Cartaz/Viaggio_a_Soffumbergo/tree/archive/godot-working-tree-2026-11-06): i sorgenti Godot che erano rimasti non committati (script, test, tool e documenti; **senza** binari né asset MAH);
+- [`archive/unreal-5-8-experiment-working-tree-2026-10-22`](https://github.com/Cartaz/Viaggio_a_Soffumbergo/tree/archive/unreal-5-8-experiment-working-tree-2026-10-22): il primo esperimento Unreal, compreso `bootstrap_unreal.py`.
 
-**Licenze:** nessuna licenza generale del gioco è stata ancora scelta. Vedere [NOTICE.md](NOTICE.md).
+La copia locale integrale, con manifesto SHA-256, è in `C:\Giochi\Archivi\Viaggio_a_Soffumbergo_20261106\Snapshot_audit_20261217`. Il ramo `wip/village-massing-20261111` conserva due tool di anteprima del borgo non ancora integrati.
 
+## Documentazione
 
-## Audit CPU del percorso — 6 novembre 2026
+[Stato dello sviluppo Unreal](docs/SVILUPPO_UNREAL.md) · [Strada guidabile](docs/STRADA_GUIDABILE.md) · [Territorio e vegetazione](docs/TERRENO_E_VEGETAZIONE.md) · [Stabilità grafica](docs/STABILITA_GRAFICA.md) · [Esplorazione a piedi](docs/ESPLORAZIONE_A_PIEDI_UNREAL_20261111.md) · [Pacchetto on-foot](docs/PACCHETTO_ONFOOT_UNREAL_20261111.md) · [Dati Eagle LiDAR](docs/EAGLE_LIDAR_VERIFICATO_20261111.md) · [Sopralluogo circuito](docs/CIRCUITO_SOPRALLUOGO.md) · [Cronologia](docs/CRONOLOGIA.md) · [Istruzioni per gli agenti](AGENTS.md)
 
-È disponibile un nuovo [controllo delle sovrapposizioni tra telaio della Yaris ed edifici mappati](docs/AUDIT_INGOMBRI_EDIFICI_20261106.md). Analizza anche gli intervalli fra due pose fisiche registrate dalla candidata Unreal `f4373a62b482`, con un inviluppo planimetrico prudente. Sono stati controllati **105.214 intervalli**, nessuno escluso; rimangono **tre impronte OSM da confrontare con le fonti**, senza nuovi edifici segnalati. I cinque test sintetici Python sono superati. Non è una verifica 3D di collisione né un collaudo grafico; la geometria del circuito e il pacchetto attivo sono rimasti invariati.
-
-## Via Mont Joanes — tavole di revisione (6 novembre 2026)
-
-È disponibile la [revisione planimetrica dei due edifici critici](docs/REVISIONE_CANAL_MONT_JOANES_20261106.md), con [tavola 36158227](docs/figure_mont_joanes/plan_36158227.svg), [tavola 36158219](docs/figure_mont_joanes/plan_36158219.svg) e confronto HTML. Usando le mesh asfaltate della candidata f437 e le impronte OSM archiviate, l'audit trova rispettivamente **14,677 m²** e **12,378 m²** di intersezione *sulla mappa* entro 64×64 m. L'identità delle facciate rispetto ai poligoni e la loro posizione reale restano da verificare: non sono state applicate correzioni arbitrarie o collisioni edilizie. Il tool riproducibile è `tools/review_mont_joanes_clearance.py`, con quattro nuovi test sintetici.
-
-## Confronto FVG: edifici regionali e circuito (7 novembre 2026)
-
-L'audit [DBTsped/CTRN/OSM sulla candidata f437](docs/CONFRONTO_FVG_EDIFICI_MONT_JOANES_20261107.md) ha acquisito tre livelli WFS regionali nel riquadro di 240 × 240 m attorno a Via Mont Joanes (62, 64 e 76 poligoni), mantenendo in locale i GeoJSON e la provenienza SHA-256. Sono stati confrontati **105.214 intervalli** della telemetria fisica: il DBTsped segnala **5 impronte e 184 intervalli** potenzialmente sovrapposti al telaio 2D, la CTRN **2 impronte e 50 intervalli** in ciascuna edizione.
-
-[Mappa SVG con i cinque punti](docs/figure_fvg_mont_joanes/overview.svg) · [Confronto HTML consultabile](docs/figure_fvg_mont_joanes/overview.html). Non sono collisioni reali dimostrate, né un sopralluogo di tutte le case del circuito; le carte sono di epoche differenti e non equivalgono a un rilievo dei muri al piano strada. Nessuna modifica agli asset o al pacchetto attivo è stata effettuata.
-
-## Archivio storico: prima verifica solo DTM (7 novembre 2026; superata dall'acquisizione dell'11 novembre)
-
-Verificato il [DTM ellissoidico originale a 0,5 m dei sette hotspot](docs/AUDIT_ALTIMETRICO_CANAL_MONT_JOANES_20261107.md) con lo strumento riproducibile tools/audit_mont_joanes_height_sources.py: tutti i punti sono coperti dalla tessera Ell_DTM_06701307.asc, con quote del suolo nudo comprese fra **261,894 m e 265,249 m**. Il rapporto SHA-256 rimane soltanto in locale. I **DSM e DBM ufficiali** sono documentati dalla Regione e acquistabili/scaricabili via Eagle.fvg, ma non sono ancora stati acquisiti qui; lo strumento accetta soltanto originali con provenienza, datum ellissoidico, griglia 0,5 m e hash dichiarati. Nessuna altezza di muro o collisione è stata dedotta dal solo DTM.
-
-## Archivio storico: preparazione download Eagle.fvg (ora completato)
-Il nuovo tools/inspect_eagle_bundle.py consente di inventariare in sicurezza l'archivio ZIP Eagle.fvg quando il download è concluso: cataloga i file e identifica candidati DTM/DSM/DBM/LiDAR e può estrarre la tessera 06701307 con controllo CRC e SHA-256 dei file estratti. Rifiuta file .zip.part temporanei e non modifica la geometria Unreal. Vedi docs/PREPARAZIONE_ARCHIVIO_EAGLE_20261107.md per comandi e limiti. Il carrello richiesto conteneva 1.034 risorse; la presenza di DSM/DBM nello ZIP rimane da verificare.
-
-## Nuove superfici LiDAR ufficiali (11 novembre 2026)
-Il [rapporto sull'acquisizione Eagle.fvg](docs/EAGLE_LIDAR_VERIFICATO_20261111.md) documenta il completamento dei dati altimetrici ellissoidici: **41 DTM originali verificati contro lo ZIP, 123 nuovi raster DBM/DSM primo/ultimo ritorno**, tutti con risoluzione 0,5 m e SHA-256/CRC verificati. Il giro fisico nativo f437 (105.215 pose) è coperto al 100% da celle valide di tutti e quattro i prodotti. La [nuova analisi altimetrica delle interferenze](tools/audit_eagle_surface_clearance.py) pesa le celle LiDAR nelle vere intersezioni 2D telaio/edifici, senza scambiare tetti e muri. Il programma di [estrazione verificata](tools/extract_eagle_route_surfaces.py) e il [controllo di copertura](tools/audit_eagle_route_coverage.py) sono riproducibili. Dati regionali originali e risultati completi restano esclusivamente locali; non sono state modificate mesh o collisioni Unreal.
-
-## Bianca e Bernie a piedi — collaudi nativi completati
-
-[Rapporto dell'esplorazione in coppia](docs/BIANCA_ACCOMPAGNATRICE_UNREAL_20261111.md): due personaggi scheletrici realmente renderizzati e appoggiati al suolo, con uscita dalla Yaris, inseguimento fisico locale senza teletrasporto e rientro di entrambi. Collaudi `NullRHI` superati a Valle, Campeglio e Canal; seconda prova D3D12 1280×720 con entrambi i modelli visibili. Restano asset artistici/animazioni, navigazione tra vicoli, edifici fedeli e benchmark 4K/60; pacchetto stabile Windows non sostituito.
-
-## Pacchetto Windows on-foot in candidata separata (11 novembre 2026)
-
-La build [onfoot_20261111_v1](docs/PACCHETTO_ONFOOT_UNREAL_20261111.md) e stata compilata/cucinata in Windows con Unreal 5.8 e **non sostituisce la distribuzione stabile**. La nuova versione conserva la fisica della Yaris e aggiunge Bernie e Bianca a piedi: **quattro verifiche sul vero eseguibile** sono riuscite (Valle, Campeglio, Canal in NullRHI e Valle in D3D12 con viewport effettivo 1280x720). Si aggiungono gli strumenti per la preparazione e verifica indipendente della candidata, che proteggono gli hash della baseline. Il giro fisico completo Editor ha superato 18.857,99 m, 31 fasi e tre manovre; i risultati del giro con l'eseguibile candidato vanno verificati nel proprio rapporto, senza trasferire automaticamente quello Editor. Nessuna certificazione del giro renderizzato 4K/60 FPS.
-
-## Qualifica completa della candidata Windows on-foot (11 novembre 2026)
-
-La [candidata Windows](docs/PACCHETTO_ONFOOT_UNREAL_20261111.md) ha superato **un giro fisico completo con il vero .exe**, non soltanto in Editor: **18.857,99 m, 31 fasi e tre manovre, senza ripristini né uscite dalla superficie guidabile**. Le quattro prove del gameplay Bernie/Bianca (3 × NullRHI e 1 × D3D12 1280×720) sono state ripetute contro l'eseguibile e superate. Il [gate di qualificazione](tools/attest_on_foot_candidate.py) confronta manifesti, hash, giro completo e verifiche del binario: **19/19 controlli superati**. La distribuzione Windows stabile rimane intatta. La qualifica è funzionale e non certifica il giro grafico a 4K/60 FPS, la fedeltà artistica di Soffumbergo, le animazioni finali né la navigazione avanzata dei personaggi.
+**Licenze:** l'autore non ha ancora scelto una licenza generale per il gioco. Vedere [NOTICE.md](NOTICE.md) per dati OSM e FVG, riferimenti e asset di terzi.

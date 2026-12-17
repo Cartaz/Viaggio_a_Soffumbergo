@@ -1,5 +1,7 @@
 # Settore C — Colloredo / Valle Soffumbergo / via Prestento
 
+> **Documento storico (ottobre 2026).** I tool e i test citati qui (per esempio `tools/check_project.py`, `tools/prepare_route.py`, `tests/test_sector_*.py`) non sono più nel ramo `main` dal 6/11/2026: si trovano nel ramo [`archive/pre-unreal-cleanup-2026-11-06`](https://github.com/Cartaz/Viaggio_a_Soffumbergo/tree/archive/pre-unreal-cleanup-2026-11-06). I dati geografici descritti restano validi e sono in `data/geography/`.
+
 **Stato (20 ottobre 2026): mappatura parziale.** Fonte vincolante: file `CIRCUITO_SOPRALLUOGO.md` del progetto ChatGPT (19 ottobre 2026). Non dichiarare un rilievo completo: il dossier contava soltanto i campioni CIR-08, CIR-09 e CIR-11. Non è stato effettuato un nuovo attraversamento continuativo di Street View, né un test del percorso in Godot.
 
 ## Confini esatti del settore

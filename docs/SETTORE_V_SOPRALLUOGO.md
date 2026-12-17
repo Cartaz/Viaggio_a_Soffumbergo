@@ -1,5 +1,7 @@
 # Settore V — Valle di Soffumbergo: mappatura planimetrica e sopralluogo incompleto
 
+> **Documento storico (ottobre 2026).** I tool e i test citati qui (per esempio `tools/check_project.py`, `tools/prepare_route.py`, `tests/test_sector_*.py`) non sono più nel ramo `main` dal 6/11/2026: si trovano nel ramo [`archive/pre-unreal-cleanup-2026-11-06`](https://github.com/Cartaz/Viaggio_a_Soffumbergo/tree/archive/pre-unreal-cleanup-2026-11-06). I dati geografici descritti restano validi e sono in `data/geography/`.
+
 Aggiornamento: 20 ottobre 2026. **È stata ricostruita integralmente la polilinea 2D del ramo di andata e ritorno presente nell'estratto OSM esistente, non l'intera copertura Street View, né un terreno 3D collaudato.**
 
 ## Riferimento non negoziabile
@@ -59,6 +61,6 @@ Fonte: `data/geography/provenance.json`; OSM 18/10/2026, EPSG:4326 lon/lat, coor
 - [Pianta SVG del settore](../reports/sector_v_planimetry.svg): i tratti di andata e ritorno coincidono nella pianta, perché la tappa in piazza richiede di ripercorrere lo stesso asse.
 - [Checklist degli edifici entro 60 m](../reports/sector_v_building_checklist.csv): 53 sagome con gli stessi `VAL-B...` dell'inventario generale; nessuna facciata è segnata come verificata.
 - [Centrolinea GeoJSON](../data/geography/sector_v_route.geojson), [contesto con sagome e accessi](../data/geography/sector_v_context.geojson) e [registro JSON](../data/geography/sector_v_survey.json).
-- [Test di integrità](../tests/test_sector_v.py): verificano l'esatta concatenazione delle way OSM, la geometria del ritorno, i quattro passaggi originali, la conservazione delle geometrie sorgenti e la distinzione tra osservato e ignoto.
+- [Test di integrità](https://github.com/Cartaz/Viaggio_a_Soffumbergo/blob/archive/pre-unreal-cleanup-2026-11-06/tests/test_sector_v.py): verificano l'esatta concatenazione delle way OSM, la geometria del ritorno, i quattro passaggi originali, la conservazione delle geometrie sorgenti e la distinzione tra osservato e ignoto.
 
 La pianta SVG usa spessori grafici puramente simbolici per strada e sentieri: **non equivale a una rappresentazione in scala della larghezza della carreggiata**, che resta ignota. L'esistenza dei sentieri OSM non certifica libertà di accesso, gradini superabili o percorso a piedi continuo dal prato.

@@ -1,5 +1,7 @@
 # Valle di Soffumbergo — DTM LiDAR 0,5 m acquisito, 20 ottobre 2026
 
+> **Documento storico (ottobre 2026).** I tool e i test citati qui (per esempio `tools/check_project.py`, `tools/prepare_route.py`, `tests/test_sector_*.py`) non sono più nel ramo `main` dal 6/11/2026: si trovano nel ramo [`archive/pre-unreal-cleanup-2026-11-06`](https://github.com/Cartaz/Viaggio_a_Soffumbergo/tree/archive/pre-unreal-cleanup-2026-11-06). I dati geografici descritti restano validi e sono in `data/geography/`.
+
 **Stato verificato: ricevute quattro griglie originali di terreno nudo, elaborate in un GeoTIFF e in un GLB di prova.** I raster originali e i derivati non sono stati pubblicati nel repository; sono disponibili nella conversazione con il caricamento dell'utente. Il **terreno** non equivale a strada, edificio o terreno già verificato nel motore.
 
 ## Provenienza delle tessere
