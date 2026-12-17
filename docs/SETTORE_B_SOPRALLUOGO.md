@@ -1,5 +1,7 @@
 # Settore B — via Monte San Lorenzo → località Colloredo
 
+> **Documento storico (ottobre 2026).** I tool e i test citati qui (per esempio `tools/check_project.py`, `tools/prepare_route.py`, `tests/test_sector_*.py`) non sono più nel ramo `main` dal 6/11/2026: si trovano nel ramo [`archive/pre-unreal-cleanup-2026-11-06`](https://github.com/Cartaz/Viaggio_a_Soffumbergo/tree/archive/pre-unreal-cleanup-2026-11-06). I dati geografici descritti restano validi e sono in `data/geography/`.
+
 **Ricognizione documentale del 20 ottobre 2026. Stato: cartografia sorgente e panorami intermedi non acquisiti; tre nodi osservati in precedenza. Non è una mappatura stradale completa.**
 
 ## Identificazione univoca
@@ -52,7 +54,7 @@ L'acquisizione non si dichiara completa sulla base di **18 panorami complessivi 
 
 - [`data/geography/sector_b_observations.geojson`](../data/geography/sector_b_observations.geojson): soltanto 3 geometrie `Point`, **nessuna LineString inventata**.
 - [`references/circuito/settore_b.json`](../references/circuito/settore_b.json): tratte B-07/B-08, rischi, valori mancanti espressi come `null` e stato della ricognizione.
-- [`tools/extract_sector_b.py`](../tools/extract_sector_b.py): estrazione **opzionale** di una candidatura da una base OSM GeoJSON acquisita separatamente. Non scarica dati; non conferma il percorso. Esempio, **solo dopo** una estrazione OSM completa:
+- [`tools/extract_sector_b.py`](https://github.com/Cartaz/Viaggio_a_Soffumbergo/blob/archive/pre-unreal-cleanup-2026-11-06/tools/extract_sector_b.py): estrazione **opzionale** di una candidatura da una base OSM GeoJSON acquisita separatamente. Non scarica dati; non conferma il percorso. Esempio, **solo dopo** una estrazione OSM completa:
 
 ```bash
 python tools/extract_sector_b.py --input data/geography/osm_survey.geojson --output reports/sector_b_osm_candidate.geojson
@@ -60,7 +62,7 @@ python tools/extract_sector_b.py --input data/geography/osm_survey.geojson --out
 
 L'estrazione attuale presente in `data/geography/osm_survey.geojson` riguarda **solo Valle**, e quindi deve produrre un errore di mancanza dei nodi B; non falsificare coordinate o collegamenti per superare il controllo. Dopo l'acquisizione di un estratto sufficientemente ampio, confrontare manualmente la candidata col percorso della fonte primaria.
 
-- [`tests/test_sector_b_survey.py`](../tests/test_sector_b_survey.py): prove sintetiche che rifiutano reti scollegate o incomplete e impediscono di classificare i panorami come asse stradale definitivo.
+- [`tests/test_sector_b_survey.py`](https://github.com/Cartaz/Viaggio_a_Soffumbergo/blob/archive/pre-unreal-cleanup-2026-11-06/tests/test_sector_b_survey.py): prove sintetiche che rifiutano reti scollegate o incomplete e impediscono di classificare i panorami come asse stradale definitivo.
 
 ## Fonti e limiti d'uso
 

@@ -1,5 +1,7 @@
 # Settore A — Faedis, SR356, Campeglio (ricognizione documentata)
 
+> **Documento storico (ottobre 2026).** I tool e i test citati qui (per esempio `tools/check_project.py`, `tools/prepare_route.py`, `tests/test_sector_*.py`) non sono più nel ramo `main` dal 6/11/2026: si trovano nel ramo [`archive/pre-unreal-cleanup-2026-11-06`](https://github.com/Cartaz/Viaggio_a_Soffumbergo/tree/archive/pre-unreal-cleanup-2026-11-06). I dati geografici descritti restano validi e sono in `data/geography/`.
+
 **Data del dossier:** 20 ottobre 2026. **Fonte primaria:** `CIRCUITO_SOPRALLUOGO.md` fornito nei file del progetto ChatGPT, sessione di ricognizione 19 ottobre 2026. **Stato:** inventario dei passaggi completo rispetto al dossier; rilievo visivo e planimetrico continuo **non completo**.
 
 ## Confini, verso e precedenze

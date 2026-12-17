@@ -4,6 +4,7 @@ Only a separate QA package's diagnostic initial spawn is overridden. The car,
 physics, road, terrain and anthropic assets are exactly the candidate export.
 """
 import argparse
+from soffu_common import UNREAL_PAK
 import csv
 import hashlib
 import json
@@ -20,7 +21,7 @@ import numpy as np
 from road_surface import RoadSurface
 
 ROOT=Path(__file__).resolve().parents[1]
-PAK=Path('C:/Program Files/Epic Games/UE_5.8/Engine/Binaries/Win64/UnrealPak.exe')
+PAK=UNREAL_PAK
 
 
 def sha(path):

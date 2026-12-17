@@ -1,5 +1,6 @@
 @echo off
-set "UE_EDITOR=C:\Program Files\Epic Games\UE_5.8\Engine\Binaries\Win64\UnrealEditor.exe"
+call "%~dp0tools\launch_4k_args.cmd"
+set "UE_EDITOR=%SOFFU_UE_EDITOR%"
 if not exist "%UE_EDITOR%" (
  echo Unreal Engine 5.8 non trovato.
  pause

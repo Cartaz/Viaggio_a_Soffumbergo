@@ -1,5 +1,6 @@
 """One-shot native import with explicit process/final-result evidence."""
 import argparse
+from soffu_common import UE_EDITOR_CMD
 import json
 import os
 from pathlib import Path
@@ -22,7 +23,7 @@ def main():
     if not audit['passed'] or audit['build_id']!=prepared['build_id']:raise RuntimeError('Matching geometry audit required')
     result_path=draft/('native_import_worker'+('' if args.attempt=='v1' else '_'+args.attempt)+'.json')
     if result_path.exists():raise RuntimeError('Preserve earlier import run')
-    engine=Path('C:/Program Files/Epic Games/UE_5.8/Engine/Binaries/Win64/UnrealEditor-Cmd.exe')
+    engine=UE_EDITOR_CMD
     command=[str(engine),str(ROOT/'Unreal/SoffumbergoLab.uproject'),'-unattended','-nosplash','-nosound','-nullrhi',
         '-ExecutePythonScript='+str(ROOT/'tools/import_shoulder_repair.py').replace('\\','/'),
         '-abslog='+str(draft/('shoulder_import_engine_'+args.attempt+'.log')).replace('\\','/')]

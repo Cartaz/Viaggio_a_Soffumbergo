@@ -1,5 +1,6 @@
 """Drive the real Yaris by controls, retaining a fresh per-run evidence directory."""
 import argparse
+from soffu_common import UE_EDITOR_CMD
 import hashlib
 import json
 from pathlib import Path
@@ -31,7 +32,7 @@ data=args.itinerary.resolve() if args.itinerary else root/'Unreal/Content/Data/c
 world=args.world.resolve() if args.world else root/'Unreal/Content/Data/circuit_driving_world.json'
 assert itinerary['build_id']==json.loads(world.read_text())['build_id']
 package=args.package_root.resolve() if args.package_root else root/'build/DrivingWindows/Windows'
-exe=package/'SoffumbergoLab/Binaries/Win64/SoffumbergoLab.exe' if args.packaged else Path('C:/Program Files/Epic Games/UE_5.8/Engine/Binaries/Win64/UnrealEditor-Cmd.exe')
+exe=package/'SoffumbergoLab/Binaries/Win64/SoffumbergoLab.exe' if args.packaged else UE_EDITOR_CMD
 cmd=[str(exe)]
 if not args.packaged:cmd.append(str(root/'Unreal/SoffumbergoLab.uproject'))
 cmd+=['/Game/Maps/CircuitoGuidabile','-game','-unattended','-nosplash','-nosound','-CircuitAutoDrive','-LabUncapped',

@@ -1,5 +1,6 @@
 """Observable native PCG worker; observation expiry never kills or restarts Unreal."""
 import argparse
+from soffu_common import UE_EDITOR_CMD
 import json
 import os
 from pathlib import Path
@@ -18,7 +19,7 @@ def main():
     state_path = draft/('world_pcg_worker_'+args.attempt+'.json')
     if state_path.exists(): raise RuntimeError('Preserve previous worker')
     log_path = draft/('world_pcg_engine_'+args.attempt+'.log'); console_path = draft/('world_pcg_console_'+args.attempt+'.log')
-    command = ['C:/Program Files/Epic Games/UE_5.8/Engine/Binaries/Win64/UnrealEditor-Cmd.exe',
+    command = [str(UE_EDITOR_CMD),
         str(ROOT/'Unreal/SoffumbergoLab.uproject'), '-unattended', '-nosplash', '-nosound', '-nullrhi',
         '-ExecutePythonScript='+str(ROOT/'tools/import_world_vegetation.py').replace('\\', '/'), '-abslog='+str(log_path).replace('\\', '/')]
     env = os.environ.copy(); env['SOFFUMBERGO_WORLD_PCG_MANIFEST'] = prepared['manifest']

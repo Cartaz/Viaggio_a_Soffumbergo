@@ -1,5 +1,7 @@
 # Settore F — Canal di Grivò → Borgo Scubla → Faedis
 
+> **Documento storico (ottobre 2026).** I tool e i test citati qui (per esempio `tools/check_project.py`, `tools/prepare_route.py`, `tests/test_sector_*.py`) non sono più nel ramo `main` dal 6/11/2026: si trovano nel ramo [`archive/pre-unreal-cleanup-2026-11-06`](https://github.com/Cartaz/Viaggio_a_Soffumbergo/tree/archive/pre-unreal-cleanup-2026-11-06). I dati geografici descritti restano validi e sono in `data/geography/`.
+
 **Ricognizione strutturata: 20 ottobre 2026. Copertura *non continua*; mappatura integrale ancora aperta.**
 
 ## Riferimento vincolante

@@ -4,6 +4,7 @@ Only the isolated QA profile and startup sky-capture switch differ. This is a
 single-location stability diagnostic, never a full-route or root-cause claim.
 """
 import argparse,hashlib,json,shutil,subprocess,time,_winapi
+from soffu_common import UE_EDITOR_CMD
 from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -37,7 +38,7 @@ def main():
  dll=original/'Binaries/Win64/UnrealEditor-SoffumbergoLab.dll';assert sha(dll)==source['native_binary_sha256']
  protected=[dll,original/'Content/Data/circuit_driving_world.json',original/'Content/Data/circuit_itinerary.json',ROOT/'parameters/current_road_design.json',world,route]
  before={str(f):sha(f) for f in protected}
- exe=Path('C:/Program Files/Epic Games/UE_5.8/Engine/Binaries/Win64/UnrealEditor-Cmd.exe')
+ exe=UE_EDITOR_CMD
  command=[str(exe),str(qa/'SoffumbergoLab.uproject'),'/Game/Maps/CircuitoGuidabile','-game','-unattended','-nosplash','-nosound',
   '-CircuitTestStop=0','-LabTest=sky_stability_hold','-LabRunId='+args.run_id,'-LabOutput='+str(out),'-abslog='+str(out/'engine.log'),
   '-RenderOffscreen','-windowed','-ForceRes','-ResX=3840','-ResY=2160','-LabPreset=C',

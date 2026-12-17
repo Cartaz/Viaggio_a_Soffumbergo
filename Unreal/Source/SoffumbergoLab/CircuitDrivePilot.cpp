@@ -35,17 +35,30 @@ bool UCircuitDrivePilot::Initialize() {
  if(!FFileHelper::LoadFileToString(Json,*(FPaths::ProjectContentDir()/TEXT("Data/circuit_itinerary.json")))||!FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(Json),Data)){Fail(TEXT("missing_itinerary"));return false;}
  BuildId=Data->GetStringField(TEXT("build_id"));
  ItinerarySHA1=CircuitFileSHA1(FPaths::ProjectContentDir()/TEXT("Data/circuit_itinerary.json"));
- TArray<FVector> Route;for(const auto& V:Data->GetArrayField(TEXT("points_cm")))Route.Add(ReadPoint(V));
+ TArray<FVector> Route;
+ for(const auto& V:Data->GetArrayField(TEXT("points_cm"))) {
+  if(V->Type!=EJson::Array||V->AsArray().Num()<2){Fail(TEXT("invalid_route_point"));return false;}
+  Route.Add(ReadPoint(V));
+ }
  const TArray<TSharedPtr<FJsonValue>>* Turns=nullptr;
  if(!Data->TryGetArrayField(TEXT("maneuvers"),Turns)||Turns->Num()!=3){Fail(TEXT("missing_three_maneuver_plans"));return false;}
  int32 Start=0,StopOrdinal=0,StartingPhase=-1;
  for(const auto& Value:*Turns) {
+  if(Value->Type!=EJson::Object){Fail(TEXT("invalid_maneuver"));return false;}
   const auto Turn=Value->AsObject();const int32 Stop=Turn->GetIntegerField(TEXT("index"));
+  if(Stop<Start||!Route.IsValidIndex(Stop)){Fail(TEXT("maneuver_index_outside_route"));return false;}
   FCircuitDrivePhase Main;Main.Name=TEXT("Road_to_")+Turn->GetStringField(TEXT("name"));
   const int32 MainStart=(StopOrdinal==TestStop&&ApproachTest)?FMath::Max(Start,Stop-20):Start;
   for(int32 I=MainStart;I<=Stop;++I)Main.Points.Add(Route[I]);CompletePhase(Main);Phases.Add(MoveTemp(Main));
   if(StopOrdinal==TestStop)StartingPhase=Phases.Num()-(ApproachTest?1:0);++StopOrdinal;
   const auto& Poses=Turn->GetArrayField(TEXT("poses"));
+  if(Poses.Num()<2){Fail(TEXT("maneuver_without_poses"));return false;}
+  for(const auto& Pose:Poses) {
+   const TArray<TSharedPtr<FJsonValue>>* Rear=nullptr;
+   if(Pose->Type!=EJson::Object||!Pose->AsObject()->TryGetArrayField(TEXT("rear_cm"),Rear)||Rear->Num()<2){Fail(TEXT("maneuver_pose_without_rear_cm"));return false;}
+   const auto PoseObject=Pose->AsObject();
+   if(!PoseObject->HasTypedField<EJson::Number>(TEXT("direction"))||!PoseObject->HasTypedField<EJson::Number>(TEXT("yaw_rad"))||!PoseObject->HasTypedField<EJson::Number>(TEXT("steering_rad"))){Fail(TEXT("maneuver_pose_incomplete"));return false;}
+  }
   int32 First=0,Direction=Poses[1]->AsObject()->GetIntegerField(TEXT("direction"));
   auto AddTurnPhase=[&](int32 Last) {
    if(Last<=First)return;

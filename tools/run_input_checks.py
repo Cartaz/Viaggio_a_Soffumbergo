@@ -1,5 +1,6 @@
 """Exercise configured keyboard bindings through the native viewport at real 4K."""
 import argparse
+from soffu_common import UE_EDITOR_CMD
 import hashlib
 import json
 from pathlib import Path
@@ -22,7 +23,7 @@ if args.package_root:
 else:assert data['build_id']==json.loads((root/'parameters/current_road_design.json').read_text())['build_id']
 package=args.package_root.resolve() if args.package_root else root/'build/DrivingWindows/Windows'
 game=package/'SoffumbergoLab/Binaries/Win64/SoffumbergoLab.exe'
-exe=(package/'SoffumbergoLab.exe' if args.bootstrap else game) if args.packaged else Path('C:/Program Files/Epic Games/UE_5.8/Engine/Binaries/Win64/UnrealEditor-Cmd.exe')
+exe=(package/'SoffumbergoLab.exe' if args.bootstrap else game) if args.packaged else UE_EDITOR_CMD
 cmd=[str(exe)]
 if not args.packaged:cmd.append(str(root/'Unreal/SoffumbergoLab.uproject'))
 if not args.default_map:cmd+=['/Game/Maps/CircuitoGuidabile']

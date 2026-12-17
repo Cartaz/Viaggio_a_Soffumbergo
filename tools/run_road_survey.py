@@ -1,5 +1,6 @@
 """Actual engine collision check along the complete built candidate carriageway."""
 import argparse
+from soffu_common import UE_EDITOR_CMD
 import hashlib
 import json
 from pathlib import Path
@@ -25,7 +26,7 @@ if args.run_id:
     if out.exists():raise RuntimeError('Preserving earlier survey; choose a fresh run id')
 out.mkdir(parents=True,exist_ok=True)
 package=args.package_root.resolve() if args.package_root else root/'build/DrivingWindows/Windows'
-exe=package/'SoffumbergoLab/Binaries/Win64/SoffumbergoLab.exe' if args.packaged else Path('C:/Program Files/Epic Games/UE_5.8/Engine/Binaries/Win64/UnrealEditor-Cmd.exe')
+exe=package/'SoffumbergoLab/Binaries/Win64/SoffumbergoLab.exe' if args.packaged else UE_EDITOR_CMD
 command=[str(exe)]
 if not args.packaged:command.append(str(root/'Unreal/SoffumbergoLab.uproject'))
 command+=['/Game/Maps/CircuitoGuidabile','-game','-unattended','-nullrhi','-nosound','-nosplash','-CircuitRoadSurvey',

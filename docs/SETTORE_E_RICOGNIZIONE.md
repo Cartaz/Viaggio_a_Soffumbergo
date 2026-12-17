@@ -1,5 +1,7 @@
 # Settore E — discesa Costalunga / Mont Joanes / Canal di Grivò
 
+> **Documento storico (ottobre 2026).** I tool e i test citati qui (per esempio `tools/check_project.py`, `tools/prepare_route.py`, `tests/test_sector_*.py`) non sono più nel ramo `main` dal 6/11/2026: si trovano nel ramo [`archive/pre-unreal-cleanup-2026-11-06`](https://github.com/Cartaz/Viaggio_a_Soffumbergo/tree/archive/pre-unreal-cleanup-2026-11-06). I dati geografici descritti restano validi e sono in `data/geography/`.
+
 **Scheda tecnica provvisoria — 20 ottobre 2026. La mappatura visiva completa non è stata eseguita.**
 
 Fonte vincolante: [CIRCUITO_SOPRALLUOGO.md](CIRCUITO_SOPRALLUOGO.md), ricognizione del 19/10/2026. Il settore E non passa da via Monte Piccat (settori V e D). L'ordine qui documentato deriva dal **link originale del percorso** fornito dall'utente e non dalle ipotesi precedenti.

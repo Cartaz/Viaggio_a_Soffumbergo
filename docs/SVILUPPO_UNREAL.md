@@ -1,6 +1,41 @@
-# Sviluppo Unreal — 22 ottobre 2026
+# Sviluppo Unreal
 
-## Incremento eseguito
+## Stato corrente — 17 dicembre 2026
+
+Il riepilogo per area (guida, esplorazione a piedi, pacchetti, territorio) è nel [README](../README.md#stato-corrente-17-dicembre-2026). Per ogni area, il documento di riferimento è:
+
+| Area | Documento attuale |
+|---|---|
+| Strada guidabile, giro completo e manovre | [STRADA_GUIDABILE.md](STRADA_GUIDABILE.md) |
+| Territorio LiDAR, settori e vegetazione | [TERRENO_E_VEGETAZIONE.md](TERRENO_E_VEGETAZIONE.md), [TERRITORIO_COMPLETO.md](TERRITORIO_COMPLETO.md) |
+| Stabilità grafica e limiti 4K/60 | [STABILITA_GRAFICA.md](STABILITA_GRAFICA.md) |
+| Esplorazione a piedi (Bernie e Bianca) | [ESPLORAZIONE_A_PIEDI_UNREAL_20261111.md](ESPLORAZIONE_A_PIEDI_UNREAL_20261111.md), [BIANCA_ACCOMPAGNATRICE_UNREAL_20261111.md](BIANCA_ACCOMPAGNATRICE_UNREAL_20261111.md) |
+| Candidata Windows on-foot | [PACCHETTO_ONFOOT_UNREAL_20261111.md](PACCHETTO_ONFOOT_UNREAL_20261111.md) |
+| Edifici e Mont Joanes | [REVISIONE_CANAL_MONT_JOANES_20261106.md](REVISIONE_CANAL_MONT_JOANES_20261106.md), [CONFRONTO_FVG_EDIFICI_MONT_JOANES_20261107.md](CONFRONTO_FVG_EDIFICI_MONT_JOANES_20261107.md), [EAGLE_LIDAR_VERIFICATO_20261111.md](EAGLE_LIDAR_VERIFICATO_20261111.md) |
+| Priorità tecniche aperte | [REVISIONE_TECNICA_UNREAL_20261111.md](REVISIONE_TECNICA_UNREAL_20261111.md) |
+
+**Organizzazione del codice C++ (`Unreal/Source/SoffumbergoLab`)**, riorganizzata il 17/12/2026 senza cambiare il comportamento di guida e a piedi:
+- `LabVehicle.cpp`: veicolo Chaos, telemetria e benchmark.
+- `LabVehicleOnFoot.cpp`: uscita, camminata, rientro e smoke test a piedi.
+- `LabInputCheck.cpp`: verifica dei comandi.
+- `LabGameMode.h/.cpp`: GameMode, laboratorio sintetico, check del terreno e HUD.
+- `LabMaps.h`: riconoscimento delle mappe geografiche.
+- `SoffumbergoMouseFit.h`: adattamento uniforme delle mesh dei topolini sui `GetBounds()`.
+- `CircuitTerrainWorld` e `CircuitDrivePilot`: streaming del circuito e pilota diagnostico.
+
+La riorganizzazione è stata verificata con le build Editor e Game di UE 5.8.4, i tre smoke test nativi a piedi (fermate 0, 1 e 2) e un giro completo nativo in Editor `NullRHI` (31/31 fasi, 3 manovre, 18.858 m, scarto laterale massimo 2,39 m, nessun reset); le prove locali sono in `results/driving_laps/audit_cleanup_20261217_editor_full_v5/`, eseguito sul binario finale (hash della DLL Editor coincidente). Il giro `v2` aveva dato lo stesso esito prima delle correzioni di revisione; `v1`, `v3` e `v4` sono stati interrotti e sono incompleti. Il giro non è un collaudo grafico 4K.
+
+Si sono resi più severi soltanto i casi di dati non validi: un itinerario malformato fa fallire il pilota con un motivo esplicito, una fermata di prova inesistente chiude il test con `CIRCUIT_TEST_START failed` invece di partire dal PlayerStart predefinito, il check del terreno richiede esattamente 9 campioni letti e colpiti, una voce non valida di `mass_properties.json` o un profilo `-LabTest` con chiavi `[t, acceleratore, freno, sterzo]` incomplete chiudono il run con un errore invece di simulare con valori predefiniti o leggere fuori dai limiti. Restano senza errore, come prima, un file `mass_properties.json` assente o una voce `-LabLoad` inesistente (masse predefinite).
+
+**Effetto sulla candidata on-foot.** Poiché i sorgenti C++ sono cambiati, rieseguire oggi `tools/attest_on_foot_candidate.py` sui rapporti di `onfoot_20261111_v1` dà 18/19: fallisce, come previsto, solo `all_source_versions_unchanged`. Anche l'asserzione sull'hash di `LabVehicle.cpp` in `tools/audit_driven_building_clearance.py` non vale più per quella bozza. Le attestazioni dell'11 novembre restano valide per i sorgenti del commit `739e83e`; una nuova candidata va confezionata e qualificata da capo. `tools/package_on_foot_candidate.py` ora registra gli hash di tutti i file sotto `Unreal/Source` (più `Config/DefaultInput.ini`), non più di un elenco scritto a mano.
+
+---
+
+## Registro del 22 ottobre 2026 (storico)
+
+Questa sezione descrive il primo ritaglio LiDAR. I numeri successivi sono nei documenti della tabella sopra.
+
+### Incremento eseguito
 
 **Aggiornamento territorio esteso:** il successivo incremento importa tutti i 113 settori Landscape e verifica il caricamento nativo. Quattro ponti sono confermati in Street View. Stato corrente, numeri e limiti in [Territorio completo](TERRITORIO_COMPLETO.md); l'elenco seguente conserva le evidenze del primo ritaglio.
 
@@ -14,7 +49,7 @@
 8. **Inventario esteso.** Lette tutte le 41 tessere: 123.984.000 campioni sorgente validi, zero NoData nei file forniti. Mosaico a passo originale 0,5 m, 10.140×12.780 celle includendo le zone senza copertura. Controllati 24.324.800 confronti di sovrapposizione con la sorgente già selezionata: 33.195 differenze oltre 1 mm e massimo circa 0,63 m. Non si dichiara che tutte le giunzioni siano identiche. Nelle sovrapposizioni si conserva un valore originale della tessera il cui campione è più lontano dal bordo; nessuna media o lisciatura. La provenienza per cella è salvata e le giunzioni richiedono revisione prima dell'importazione estesa.
 9. **Profilo territoriale candidato.** Ricavati 9.959 campioni di quota lungo il tracciato OSM candidato, senza campioni mancanti. Segnalati 63 tratti fra campioni con pendenza del suolo oltre il 20%: sono punti da rivedere per allineamento e profilo stradale, non rampe che il gioco deve copiare alla cieca. Non vengono identificati come ponti o errori del rilievo senza altri riscontri. Il mosaico esteso non è ancora il mondo importato in Unreal.
 
-## Evidenze
+### Evidenze
 
 - `results/landscape_collision.json`: dato importato e collisioni.
 - `terrain/valle_first/vegetation_mask.json`: fonti, trasformazione, margini e copertura.
@@ -29,7 +64,7 @@
 - `results/territory/coverage_route.png`, `route_terrain_anomalies.csv` e `results/territory_review.json`: copertura e punti da rivedere sul tracciato candidato.
 - `results/current_build_manifest.json`: impronte di sorgenti, asset e binario locale.
 
-## Diagnostica del renderer a 4K
+### Diagnostica del renderer a 4K
 
 Misure sull'eseguibile Windows con camera fissa e veicolo congelato, scena di soli 252×252 m. Ogni profilo ha un passaggio di 60 secondi dopo 30 secondi di riscaldamento; non sono tre ripetizioni e non è una sequenza rappresentativa P3. Risoluzione effettiva 3840×2160, scala scena 100%, risoluzione dinamica disattivata. La fisica congelata non produce misure valide di massa dinamica: il rapporto lo segnala; le prove di guida sono separate.
 
@@ -43,7 +78,7 @@ Il profilo C conserva Lumen e il rendering nativo 4K, usa qualità intermedia di
 
 CSV grezzi, impostazioni, tempi e limiti in `results/lidar_render_diagnostic/` e `results/lidar_render_diagnostic.json`. Le allocazioni delle texture riportate dal motore non sono la misura dell'intera VRAM residente.
 
-## Prossime attività
+### Prossime attività (ottobre 2026)
 
 - Rifinire la resa e completare la verifica visiva con camera in movimento; pacchetto Windows e tre prove esportate di base già eseguiti.
 - Completare la prova Windows del territorio esteso e poi attraversare i confini con l'auto: importazione completa e sonda del caricamento nel motore sono già riuscite.

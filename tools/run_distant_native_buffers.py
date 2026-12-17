@@ -1,5 +1,6 @@
 """Sequential NullRHI native buffer audit with observable process lifetime."""
 import argparse
+from soffu_common import UE_EDITOR_CMD
 import json
 import os
 from pathlib import Path
@@ -14,7 +15,7 @@ def main():
     draft=args.draft.resolve();prep=json.loads((draft/'structure_preparation.json').read_text())
     path=draft/'distant_buffer_worker.json'
     if path.exists():raise RuntimeError('Preserve previous worker')
-    command=['C:/Program Files/Epic Games/UE_5.8/Engine/Binaries/Win64/UnrealEditor-Cmd.exe',str(ROOT/'Unreal/SoffumbergoLab.uproject'),
+    command=[str(UE_EDITOR_CMD),str(ROOT/'Unreal/SoffumbergoLab.uproject'),
         '-nullrhi','-unattended','-nosplash','-nosound',
         '-ExecutePythonScript='+str(ROOT/'tools/audit_distant_native_buffers.py').replace('\\','/'),
         '-abslog='+str(draft/'distant_buffer_engine.log').replace('\\','/')]

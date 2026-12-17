@@ -1,5 +1,6 @@
 """Execute real Chaos vehicle checks on the saved LiDAR map, not on a plane."""
 import csv
+from soffu_common import UE_EDITOR_CMD
 import json
 import math
 from pathlib import Path
@@ -21,7 +22,7 @@ if args.driving:args.circuit=True
 map_path='/Game/Maps/CircuitoGuidabile' if args.driving else '/Game/Maps/CircuitoSoffumbergo' if args.circuit else '/Game/Maps/ValleLiDAR'
 
 ROOT=Path(__file__).resolve().parents[1]
-ENGINE=Path('C:/Program Files/Epic Games/UE_5.8/Engine/Binaries/Win64/UnrealEditor-Cmd.exe')
+ENGINE=UE_EDITOR_CMD
 if args.packaged:ENGINE=ROOT/('build/DrivingWindows/Windows' if args.driving else 'build/CircuitWindows/Windows' if args.circuit else 'build/Windows')/'SoffumbergoLab/Binaries/Win64/SoffumbergoLab.exe'
 label='lidar_vehicle_packaged' if args.packaged else 'lidar_vehicle'
 if args.circuit:label=label.replace('lidar_vehicle','circuit_vehicle')

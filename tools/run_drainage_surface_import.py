@@ -1,5 +1,6 @@
 """Run the native drainage authoring script to real completion, without drawing."""
 import argparse
+from soffu_common import UE_EDITOR_CMD
 import json
 import os
 from pathlib import Path
@@ -15,7 +16,7 @@ def main():
     prepared = json.loads((draft/'structure_preparation.json').read_text())
     state_path = draft/'drainage_worker.json'
     if state_path.exists(): raise RuntimeError('Preserve previous worker evidence')
-    command = ['C:/Program Files/Epic Games/UE_5.8/Engine/Binaries/Win64/UnrealEditor-Cmd.exe',
+    command = [str(UE_EDITOR_CMD),
         str(ROOT/'Unreal/SoffumbergoLab.uproject'), '-unattended', '-nosplash', '-nosound', '-nullrhi',
         '-ExecutePythonScript='+str(ROOT/'tools/import_drainage_surface.py').replace('\\', '/'),
         '-abslog='+str(draft/'drainage_engine.log').replace('\\', '/')]

@@ -1,13 +1,14 @@
 @echo off
+call "%~dp0tools\launch_4k_args.cmd"
 set "DRIVING_PACKAGE=%~dp0build\DrivingWindows\Windows\SoffumbergoLab.exe"
 if exist "%DRIVING_PACKAGE%" (
- start "" "%DRIVING_PACKAGE%" /Game/Maps/CircuitoGuidabile -windowed -ResX=3840 -ResY=2160 -ForceRes -LabPreset=C -ExecCmds="t.MaxFPS 60,r.SkyLight.RealTimeReflectionCapture 0" -ini:GameUserSettings:[/Script/Engine.GameUserSettings]:FrameRateLimit=60 -ini:Engine:[SystemSettings]:t.MaxFPS=60,[SystemSettings]:r.SkyLight.RealTimeReflectionCapture=0
+ start "" "%DRIVING_PACKAGE%" /Game/Maps/CircuitoGuidabile %SOFFU_4K_ARGS%
  exit /b 0
 )
-set "DRIVING_EDITOR=C:\Program Files\Epic Games\UE_5.8\Engine\Binaries\Win64\UnrealEditor.exe"
+set "DRIVING_EDITOR=%SOFFU_UE_EDITOR%"
 if not exist "%DRIVING_EDITOR%" (
  echo Unreal Engine 5.8 e pacchetto del percorso non trovati.
  pause
  exit /b 1
 )
-start "" "%DRIVING_EDITOR%" "%~dp0Unreal\SoffumbergoLab.uproject" /Game/Maps/CircuitoGuidabile -game -windowed -ResX=3840 -ResY=2160 -ForceRes -LabPreset=C -ExecCmds="t.MaxFPS 60,r.SkyLight.RealTimeReflectionCapture 0" -ini:GameUserSettings:[/Script/Engine.GameUserSettings]:FrameRateLimit=60 -ini:Engine:[SystemSettings]:t.MaxFPS=60,[SystemSettings]:r.SkyLight.RealTimeReflectionCapture=0
+start "" "%DRIVING_EDITOR%" "%~dp0Unreal\SoffumbergoLab.uproject" /Game/Maps/CircuitoGuidabile -game %SOFFU_4K_ARGS%

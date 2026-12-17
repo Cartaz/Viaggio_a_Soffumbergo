@@ -6,6 +6,7 @@ Exact runtime signatures must prove the draft, rather than active loose data,
 was loaded. The live project and packaged game never change.
 """
 import argparse
+from soffu_common import UE_BINARIES
 import hashlib
 import json
 from pathlib import Path
@@ -17,7 +18,7 @@ import _winapi
 import sys
 
 ROOT=Path(__file__).resolve().parents[1]
-ENGINE=Path('C:/Program Files/Epic Games/UE_5.8/Engine/Binaries/Win64')
+ENGINE=UE_BINARIES
 
 
 def sha(path,algorithm='sha256'):

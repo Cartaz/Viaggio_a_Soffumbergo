@@ -1,5 +1,7 @@
 # Tracciato di Valle di Soffumbergo — QGIS e LiDAR
 
+> **Documento storico (ottobre 2026).** I tool e i test citati qui (per esempio `tools/check_project.py`, `tools/prepare_route.py`, `tests/test_sector_*.py`) non sono più nel ramo `main` dal 6/11/2026: si trovano nel ramo [`archive/pre-unreal-cleanup-2026-11-06`](https://github.com/Cartaz/Viaggio_a_Soffumbergo/tree/archive/pre-unreal-cleanup-2026-11-06). I dati geografici descritti restano validi e sono in `data/geography/`.
+
 Avvio: **20 ottobre 2026**. Stato: **rete e candidato OSM 2D completi topologicamente**, ma da verificare sul percorso reale, **senza DTM acquisito né quote/pendenze verificate**. Il sopralluogo virtuale resta parziale; cfr. `docs/CIRCUITO_SOPRALLUOGO.md`.
 
 ## Fonte e ambito

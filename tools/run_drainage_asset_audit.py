@@ -1,5 +1,6 @@
 """Read back saved drainage assets in a separate NullRHI process."""
 import argparse
+from soffu_common import UE_EDITOR_CMD
 import json
 import os
 from pathlib import Path
@@ -18,7 +19,7 @@ def main():
     state_path = draft/('drainage_asset_worker_'+args.attempt+'.json')
     report_path = draft/('drainage_asset_audit_'+args.attempt+'.json')
     if state_path.exists() or report_path.exists(): raise RuntimeError('Preserve previous audit evidence')
-    command = ['C:/Program Files/Epic Games/UE_5.8/Engine/Binaries/Win64/UnrealEditor-Cmd.exe',
+    command = [str(UE_EDITOR_CMD),
         str(ROOT/'Unreal/SoffumbergoLab.uproject'), '-unattended', '-nosplash', '-nosound', '-nullrhi',
         '-ExecutePythonScript='+str(ROOT/'tools/audit_drainage_assets.py').replace('\\', '/'),
         '-abslog='+str(draft/('drainage_asset_engine_'+args.attempt+'.log')).replace('\\', '/')]

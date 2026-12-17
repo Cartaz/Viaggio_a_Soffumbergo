@@ -2,8 +2,6 @@
 #include "CoreMinimal.h"
 #include "WheeledVehiclePawn.h"
 #include "ChaosVehicleWheel.h"
-#include "GameFramework/GameModeBase.h"
-#include "GameFramework/HUD.h"
 #include "LabVehicle.generated.h"
 
 UCLASS()
@@ -100,18 +98,4 @@ private:
  double TerrainWaitSeconds=0;
  UPROPERTY() TObjectPtr<class UCircuitDrivePilot> CircuitPilot;
 };
-UCLASS()
-class ALabGameMode : public AGameModeBase {
- GENERATED_BODY()
-public:
- ALabGameMode();
- virtual void BeginPlay() override;
- virtual AActor* ChoosePlayerStart_Implementation(AController* Player) override;
-};
-
-UCLASS()
-class ALidarDrivingHUD : public AHUD {
- GENERATED_BODY()
-public:
- virtual void DrawHUD() override;
-};
+// ALabGameMode and ALidarDrivingHUD: see LabGameMode.h.

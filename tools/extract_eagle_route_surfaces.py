@@ -19,7 +19,6 @@ from inspect_eagle_bundle import checked_members
 
 ROOT=Path(__file__).resolve().parents[1]
 DTM_ROOT=ROOT/"data/lidar/raw_20261020"
-ZIP_DEFAULT=Path(r"%USERPROFILE%\Downloads\download-20261114083722230.zip")
 ROLES=("DBM","DSM_FIRST","DSM_LAST")
 SOURCE_URL="https://eaglefvg.regione.fvg.it/eagle/main.aspx?configuration=guest"
 
@@ -144,7 +143,8 @@ def extract_verified(source_zip:Path, original_dtm_dir:Path, output:Path):
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--archive",type=Path,default=ZIP_DEFAULT)
+    p.add_argument("--archive",type=Path,required=True,
+                   help="Original Eagle.fvg ZIP (the 14 Nov 2026 download), never modified")
     p.add_argument("--dtm-dir",type=Path,default=DTM_ROOT)
     p.add_argument("--output",type=Path,required=True)
     a=p.parse_args()
