@@ -5,7 +5,7 @@ if exist "%CIRCUIT_PACKAGE%" (
  start "" "%CIRCUIT_PACKAGE%" /Game/Maps/CircuitoSoffumbergo %SOFFU_4K_ARGS%
  exit /b 0
 )
-set "CIRCUIT_EDITOR=C:\Program Files\Epic Games\UE_5.8\Engine\Binaries\Win64\UnrealEditor.exe"
+set "CIRCUIT_EDITOR=%SOFFU_UE_EDITOR%"
 if not exist "%CIRCUIT_EDITOR%" (
  echo Unreal Engine 5.8 e pacchetto del territorio non trovati.
  pause

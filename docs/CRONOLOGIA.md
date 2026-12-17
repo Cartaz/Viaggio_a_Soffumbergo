@@ -51,3 +51,7 @@ La [candidata Windows](PACCHETTO_ONFOOT_UNREAL_20261111.md) ha superato **un gir
 ### Riepilogo dell'11 novembre 2026 (era in testa al README)
 
 La versione Unreal dispone ora di un primo sistema **guida → discesa → esplorazione a piedi → rientro** con modello Bernie proporzionato uniformemente e controlli WASD/mouse/E. I test nativi in editor con fisica Chaos sono superati a **Valle, Campeglio e Canal di Grivò**; anche un primo inseguimento fisico di Bianca è verificato nelle tre fermate. Una prova breve D3D12 con viewport effettivo 1280×720 supera il ciclo senza crash e produce un'immagine QA, non approvata come resa finale. Si tratta di **sorgente compilato**, non di una build Windows distribuita né di un borgo finito. Vedi [Esplorazione a piedi](ESPLORAZIONE_A_PIEDI_UNREAL_20261111.md) e [Revisione tecnica per priorità](REVISIONE_TECNICA_UNREAL_20261111.md). In particolare i muri reali, la compagna Bianca e il target 4K/60 restano aperti.
+
+## Dicembre 2026
+
+- **17 dicembre 2026 — audit e riordino.** README ridotto allo stato corrente, tool indicizzati e senza percorsi personali, C++ diviso in più file con letture JSON validate; giro completo Editor `NullRHI` e smoke test a piedi superati. La candidata on-foot va riqualificata sui nuovi sorgenti. Vedi [ANALISI.md](../ANALISI.md) e [Sviluppo Unreal](SVILUPPO_UNREAL.md).

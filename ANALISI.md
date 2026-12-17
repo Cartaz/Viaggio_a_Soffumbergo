@@ -128,3 +128,17 @@ Non eseguiti: giro completo di 18,9 km, prova D3D12/4K e packaging. Richiedono o
 | **7. Spazio su disco** | Inventario di `build/` e `results/` rispetto ai report referenziati, poi spostamento in `Archivi` con manifesto (stimati circa 40–50 GB recuperabili). La baseline `4a05593a4282` e la candidata on-foot restano intatte | Medio (serve la tua conferma cartella per cartella) | 1–2 h |
 
 Fuori da questo piano, perché sono attività di sviluppo e non di pulizia: benchmark 4K/60, rilievo dei muri di Mont Joanes, pathfinding di Bianca, decisione sui diritti (M9).
+
+## 4. Stato di esecuzione (17 dicembre 2026)
+
+| Fase | Esito |
+|---|---|
+| 0 | Fatta. ZIP con manifesto SHA-256 in `Archivi/…/Snapshot_audit_20261217/` (CRC verificati); clone completo (non più shallow); `git worktree repair` sull'archivio. |
+| 1 | Fatta. PR #20 fusa (CI verde); PR #1, #3 e #10 chiuse con commento, rami conservati; 11 rami remoti già fusi eliminati; i 2 tool orfani sono sul ramo `wip/village-massing-20261111`. |
+| 2 | Fatta. Rami `archive/godot-working-tree-2026-11-06` e `archive/unreal-5-8-experiment-working-tree-2026-10-22`, solo testo, senza asset MAH né binari. |
+| 3 | Fatta. README come stato corrente, `docs/CRONOLOGIA.md`, AGENTS aggiornato, dossier di ottobre marcati come storici, `tools/README.md` con test di indice. |
+| 4 | Fatta in parte. `soffu_common.py` in 20 tool, percorso personale rimosso, `profiles.json` versionato in `parameters/`, `presets.json` rimosso, launcher unificati. **Non fatti:** timeout dei `subprocess` (B2: un timeout fisso ucciderebbe import UE lunghi e legittimi) e spostamento dei tool ∅ in `tools/legacy/` (rompeva import fra tool). |
+| 5–6 | Fatte. Vedi [Sviluppo Unreal](docs/SVILUPPO_UNREAL.md#stato-corrente--17-dicembre-2026): build UE 5.8.4 senza avvisi, 3 smoke test a piedi e giro completo Editor superati. La candidata on-foot va riqualificata sui nuovi sorgenti. |
+| 7 | Solo inventario; nessuno spostamento senza conferma cartella per cartella. |
+
+Restano decisioni dell'autore: diritti e licenza (M9) e il percorso personale ancora presente nella cronologia git (non riscritta).

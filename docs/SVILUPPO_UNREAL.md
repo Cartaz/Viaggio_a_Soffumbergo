@@ -14,7 +14,7 @@ Il riepilogo per area (guida, esplorazione a piedi, pacchetti, territorio) è ne
 | Edifici e Mont Joanes | [REVISIONE_CANAL_MONT_JOANES_20261106.md](REVISIONE_CANAL_MONT_JOANES_20261106.md), [CONFRONTO_FVG_EDIFICI_MONT_JOANES_20261107.md](CONFRONTO_FVG_EDIFICI_MONT_JOANES_20261107.md), [EAGLE_LIDAR_VERIFICATO_20261111.md](EAGLE_LIDAR_VERIFICATO_20261111.md) |
 | Priorità tecniche aperte | [REVISIONE_TECNICA_UNREAL_20261111.md](REVISIONE_TECNICA_UNREAL_20261111.md) |
 
-**Organizzazione del codice C++ (`Unreal/Source/SoffumbergoLab`)**, riorganizzata il 17/12/2026 senza cambiare il comportamento:
+**Organizzazione del codice C++ (`Unreal/Source/SoffumbergoLab`)**, riorganizzata il 17/12/2026 senza cambiare il comportamento di guida e a piedi:
 - `LabVehicle.cpp`: veicolo Chaos, telemetria e benchmark.
 - `LabVehicleOnFoot.cpp`: uscita, camminata, rientro e smoke test a piedi.
 - `LabInputCheck.cpp`: verifica dei comandi.
@@ -23,7 +23,11 @@ Il riepilogo per area (guida, esplorazione a piedi, pacchetti, territorio) è ne
 - `SoffumbergoMouseFit.h`: adattamento uniforme delle mesh dei topolini sui `GetBounds()`.
 - `CircuitTerrainWorld` e `CircuitDrivePilot`: streaming del circuito e pilota diagnostico.
 
-La riorganizzazione è stata verificata con le build Editor e Game di UE 5.8.4, i tre smoke test nativi a piedi (fermate 0, 1 e 2) e un giro completo nativo in Editor; le prove sono in `results/driving_laps/audit_cleanup_20261217_editor_full_v2/`.
+La riorganizzazione è stata verificata con le build Editor e Game di UE 5.8.4, i tre smoke test nativi a piedi (fermate 0, 1 e 2) e un giro completo nativo in Editor `NullRHI` (31/31 fasi, 3 manovre, 18.858 m, scarto laterale massimo 2,39 m, nessun reset); le prove locali sono in `results/driving_laps/audit_cleanup_20261217_editor_full_v2/`. Il giro non è un collaudo grafico 4K.
+
+Si sono resi più severi soltanto i casi di dati non validi: un itinerario malformato fa fallire il pilota con un motivo esplicito, una fermata di prova inesistente chiude il test con `CIRCUIT_TEST_START failed` invece di partire dal PlayerStart predefinito, e il check del terreno richiede esattamente 9 campioni letti e colpiti.
+
+**Effetto sulla candidata on-foot.** Poiché i sorgenti C++ sono cambiati, rieseguire oggi `tools/attest_on_foot_candidate.py` sui rapporti di `onfoot_20261111_v1` dà 18/19: fallisce, come previsto, solo `all_source_versions_unchanged`. Anche l'asserzione sull'hash di `LabVehicle.cpp` in `tools/audit_driven_building_clearance.py` non vale più per quella bozza. Le attestazioni dell'11 novembre restano valide per i sorgenti del commit `739e83e`; una nuova candidata va confezionata e qualificata da capo. `tools/package_on_foot_candidate.py` ora registra anche gli hash dei nuovi file (`LabVehicleOnFoot.cpp`, `LabGameMode.*`, `LabMaps.h`, `SoffumbergoMouseFit.h`, `LabInputCheck.cpp`).
 
 ---
 

@@ -51,21 +51,27 @@ void ALidarDrivingHUD::DrawHUD() {
 }
 ALabGameMode::ALabGameMode() { DefaultPawnClass=(FParse::Param(FCommandLine::Get(),TEXT("CircuitTerrainSurvey"))||FParse::Param(FCommandLine::Get(),TEXT("CircuitRoadSurvey")))?nullptr:ALabVehicle::StaticClass();HUDClass=ALidarDrivingHUD::StaticClass(); }
 AActor* ALabGameMode::ChoosePlayerStart_Implementation(AController* Player) {
+ // A native stop test with bad itinerary data must end visibly, not start from the default PlayerStart.
+ auto FailTestStart=[this,Player](const TCHAR* Reason)->AActor* {
+  UE_LOG(LogTemp,Error,TEXT("CIRCUIT_TEST_START failed: %s"),Reason);
+  FPlatformMisc::RequestExitWithStatus(false,3);
+  return this->Super::ChoosePlayerStart_Implementation(Player);
+ };
  int32 TestStop=-1;
  if(SoffumbergoIsDrivingMap(GetWorld())&&FParse::Value(FCommandLine::Get(),TEXT("CircuitTestStop="),TestStop)&&TestStop>=0) {
   FString Json;TSharedPtr<FJsonObject> Data;
   if(FFileHelper::LoadFileToString(Json,*(FPaths::ProjectContentDir()/TEXT("Data/circuit_itinerary.json")))&&FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(Json),Data)) {
    const auto& Stops=Data->GetArrayField(TEXT("stops"));
-   if(Stops.IsValidIndex(TestStop))for(TActorIterator<APlayerStart> It(GetWorld());It;++It){
+   if(!Stops.IsValidIndex(TestStop)||Stops[TestStop]->Type!=EJson::Object)return FailTestStart(*FString::Printf(TEXT("stop=%d outside stops (%d)"),TestStop,Stops.Num()));
+   for(TActorIterator<APlayerStart> It(GetWorld());It;++It){
     const auto Stop=Stops[TestStop]->AsObject();const auto& P=Stop->GetArrayField(TEXT("position_cm"));
-    if(P.Num()<3){UE_LOG(LogTemp,Error,TEXT("CIRCUIT_TEST_START invalid position_cm for stop=%d"),TestStop);break;}
+    if(P.Num()<3)return FailTestStart(*FString::Printf(TEXT("invalid position_cm for stop=%d"),TestStop));
     FVector Position(P[0]->AsNumber(),P[1]->AsNumber(),P[2]->AsNumber());double Yaw=Stop->GetNumberField(TEXT("arrival_yaw_rad"));
     const bool Approach=FParse::Param(FCommandLine::Get(),TEXT("CircuitTestApproach"));
     if(Approach) {
      const auto& Points=Data->GetArrayField(TEXT("points_cm"));const int32 Index=FMath::Max(0,Stop->GetIntegerField(TEXT("index"))-20);
-     if(!Points.IsValidIndex(Index+1)||Points[Index]->AsArray().Num()<3||Points[Index+1]->AsArray().Num()<2) {
-      UE_LOG(LogTemp,Error,TEXT("CIRCUIT_TEST_START approach index %d outside points_cm (%d)"),Index,Points.Num());break;
-     }
+     if(!Points.IsValidIndex(Index+1)||Points[Index]->AsArray().Num()<3||Points[Index+1]->AsArray().Num()<2)
+      return FailTestStart(*FString::Printf(TEXT("approach index %d outside points_cm (%d)"),Index,Points.Num()));
      const auto& A=Points[Index]->AsArray();const auto& B=Points[Index+1]->AsArray();
      Position=FVector(A[0]->AsNumber(),A[1]->AsNumber(),A[2]->AsNumber());Yaw=FMath::Atan2(B[1]->AsNumber()-A[1]->AsNumber(),B[0]->AsNumber()-A[0]->AsNumber());
     }
@@ -204,14 +210,15 @@ void ALabGameMode::BeginPlay() {
     }
    }
    auto Bounds=Terrain->GetBounds();
-   Report->SetNumberField(TEXT("ray_hits"),Hits);Report->SetNumberField(TEXT("ray_expected"),SampleCount);
+   constexpr int32 ExpectedSamples=9; // Fixed terrain-check contract: a truncated sample file must not pass.
+   Report->SetNumberField(TEXT("ray_hits"),Hits);Report->SetNumberField(TEXT("ray_expected"),ExpectedSamples);
    Report->SetNumberField(TEXT("component_ray_hits"),ComponentHits);Report->SetNumberField(TEXT("reverse_ray_hits"),ReverseHits);
    Report->SetBoolField(TEXT("actor_collision_enabled"),Actor->GetActorEnableCollision());
    Report->SetNumberField(TEXT("visibility_response"),Actor->GetStaticMeshComponent()->GetCollisionResponseToChannel(ECC_Visibility));
    Report->SetNumberField(TEXT("max_height_error_cm"),MaximumError);Report->SetNumberField(TEXT("minimum_up_normal_dot"),MinimumNormalZ);
    Report->SetNumberField(TEXT("extent_x_m"),Bounds.BoxExtent.X*2/100);Report->SetNumberField(TEXT("extent_y_m"),Bounds.BoxExtent.Y*2/100);
    Report->SetNumberField(TEXT("height_range_m"),Bounds.BoxExtent.Z*2/100);Report->SetNumberField(TEXT("render_lods"),Terrain->GetNumLODs());
-   Report->SetBoolField(TEXT("passed"),SampleCount>0&&Hits==SampleCount&&MaximumError<0.1&&MinimumNormalZ>0);
+   Report->SetBoolField(TEXT("passed"),SampleCount==ExpectedSamples&&Hits==ExpectedSamples&&MaximumError<0.1&&MinimumNormalZ>0);
    Report->SetStringField(TEXT("axes"),TEXT("UE X east,Y south,Z up; original ellipsoidal datum retained"));
    Report->SetBoolField(TEXT("road_surface_verified"),false);
    SaveReport();

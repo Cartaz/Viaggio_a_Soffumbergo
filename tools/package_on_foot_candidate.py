@@ -30,6 +30,12 @@ ORIGINAL=ROOT/"Unreal"
 SOURCE_FILES=[
     "Source/SoffumbergoLab/LabVehicle.h",
     "Source/SoffumbergoLab/LabVehicle.cpp",
+    "Source/SoffumbergoLab/LabVehicleOnFoot.cpp",
+    "Source/SoffumbergoLab/LabInputCheck.cpp",
+    "Source/SoffumbergoLab/LabGameMode.h",
+    "Source/SoffumbergoLab/LabGameMode.cpp",
+    "Source/SoffumbergoLab/LabMaps.h",
+    "Source/SoffumbergoLab/SoffumbergoMouseFit.h",
     "Source/SoffumbergoLab/SoffumbergoFootMouse.h",
     "Source/SoffumbergoLab/SoffumbergoFootMouse.cpp",
     "Source/SoffumbergoLab/SoffumbergoCompanionMouse.h",

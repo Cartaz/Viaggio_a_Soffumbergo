@@ -5,7 +5,7 @@ if exist "%DRIVING_PACKAGE%" (
  start "" "%DRIVING_PACKAGE%" /Game/Maps/CircuitoGuidabile %SOFFU_4K_ARGS%
  exit /b 0
 )
-set "DRIVING_EDITOR=C:\Program Files\Epic Games\UE_5.8\Engine\Binaries\Win64\UnrealEditor.exe"
+set "DRIVING_EDITOR=%SOFFU_UE_EDITOR%"
 if not exist "%DRIVING_EDITOR%" (
  echo Unreal Engine 5.8 e pacchetto del percorso non trovati.
  pause

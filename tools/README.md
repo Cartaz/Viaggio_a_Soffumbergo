@@ -78,7 +78,7 @@ Percorsi comuni: `soffu_common.py` fornisce `ROOT`, `UE_ROOT` (sovrascrivibile c
 - `record_build_manifest.py` ∅ — registra sorgenti, asset e pacchetto di un incremento.
 - `fix_driving_presentation.py` (UE) ∅ — quote geografiche sopra il suolo dell'atmosfera.
 - `check_circuit_launcher.py` ∅ — confronta il bootstrap esportato con la mappa del launcher.
-- `launch_4k_args.cmd` — argomenti 4K/60 condivisi dai tre launcher `Avvia *.cmd` in radice.
+- `launch_4k_args.cmd` — argomenti 4K/60 e percorso dell'Editor (sovrascrivibile con `UE_ROOT`) condivisi dai launcher `.cmd` in radice.
 
 ## Banchine, scarpate, drenaggio e strutture a bordo strada
 - `prepare_bank_surface.py` ∅ — maschera del materiale di una scarpata osservata.

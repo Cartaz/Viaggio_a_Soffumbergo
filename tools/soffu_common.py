@@ -12,7 +12,7 @@ import os
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-UE_ROOT = Path(os.environ.get("UE_ROOT", r"C:\Program Files\Epic Games\UE_5.8"))
+UE_ROOT = Path(os.environ.get("UE_ROOT") or r"C:\Program Files\Epic Games\UE_5.8")  # empty value = default
 UE_BINARIES = UE_ROOT / "Engine" / "Binaries" / "Win64"
 UE_EDITOR_CMD = UE_BINARIES / "UnrealEditor-Cmd.exe"
 UNREAL_PAK = UE_BINARIES / "UnrealPak.exe"
