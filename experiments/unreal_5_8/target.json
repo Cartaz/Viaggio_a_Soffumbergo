@@ -1,0 +1,10 @@
+{
+  "source": "Direct user updates in the current conversation, 21-22 October 2026",
+  "platforms": ["Windows"],
+  "native_resolution": [3840,2160],
+  "target_fps": 60,
+  "gpu": "AMD Radeon RX 6800",
+  "vehicle": "Latest locally tested red Yaris Hybrid MAH with pirate mast/coffa and occupants",
+  "art_direction": "Realismo fiabesco; sparse low-poly laboratory is not final-quality approval",
+  "supersedes": ["1080p performance target in earlier project documents", "Linux build requirement for this comparison"]
+}

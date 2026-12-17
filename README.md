@@ -46,7 +46,7 @@ Il territorio segue l’anello di circa 20 km mostrato dall’utente. Valle è l
 
 ## Vincoli confermati
 
-- PC Linux e Windows, gioco nativo offline e singolo giocatore.
+- PC Windows, gioco nativo offline e singolo giocatore. Aggiornamento dell'utente del 22/10/2026: Windows only.
 - Realismo fiabesco e fisica coerente per guida, carico alto e occupanti; superato il precedente indirizzo cartoonesco.
 - Soffumbergo fedele al borgo vero e ai panorami documentati: nessun Cervino o paesaggio alpino inventato derivato dall'immagine di riferimento.
 - Yaris Hybrid MY 2022 Trend italiana senza optional aggiuntivi; rosso mantenuto come richiesto.
@@ -81,7 +81,7 @@ Il territorio segue l’anello di circa 20 km mostrato dall’utente. Valle è l
 
 Il progetto contiene `project.godot`, scene e sorgenti. Base verificata in questa consegna: **Godot 4.5.1 con Jolt integrato** e **Blender 4.5.3 LTS**. Non sono indicati come le versioni più recenti. QGIS rimane utile per terreno e trasformazioni di datum.
 
-Unreal Engine 5.8 è il candidato richiesto per un futuro test isolato contro Godot: disponibilità e build esatta vanno verificate prima della prova. **Nessuna migrazione avviata o decisa.** Il confronto deve misurare il campione P3 su Ryzen 7 5700X3D, RX 6800 e 32 GB RAM, mirando a 1080p/60 FPS; nessun risultato rappresentativo è stato misurato. Protocollo ed evidenze richieste in [TEST_MOTORI.md](docs/TEST_MOTORI.md).
+Unreal Engine 5.8 è il candidato del test isolato contro Godot. **Nessuna migrazione avviata o decisa.** Il confronto deve misurare il campione P3 su Ryzen 7 5700X3D, RX 6800 e 32 GB RAM, mirando a **3840×2160 a 60 FPS su Windows**, secondo l'aggiornamento dell'utente del 22/10/2026; nessun risultato del banco minimale certifica P3. Protocollo in [TEST_MOTORI.md](docs/TEST_MOTORI.md), prove e limiti del laboratorio in [UNREAL_VS_GODOT_2026.md](reports/UNREAL_VS_GODOT_2026.md).
 
 ## Primo risultato da costruire
 

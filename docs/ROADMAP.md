@@ -8,7 +8,7 @@ Stato attuale: preparazione tecnica, laboratorio avviato in Godot e prima ricost
 - [x] Definire il protocollo [Unreal 5.8 vs Godot](TEST_MOTORI.md), senza avviare una migrazione.
 - [ ] Verificare disponibilità e build esatta di Unreal 5.8 e fissare la versione Godot di confronto (base corrente 4.5.1/Jolt).
 - [ ] Preparare il campione equivalente nei due motori in una prova isolata, conservando sorgenti e laboratorio Godot.
-- [ ] Raccogliere immagini/video in gioco e misure su RX 6800 a 1080p, target 60 FPS, con preset e limiti dichiarati.
+- [ ] Raccogliere immagini/video in gioco e misure su RX 6800 a 3840×2160 su Windows, target 60 FPS, con preset e limiti dichiarati.
 - [ ] Valutare qualità, prestazioni, fisica, workflow e costi di conversione; un eventuale cambio di motore richiede una decisione separata.
 
 Sono completate soltanto decisione e specifica del test. Nessun benchmark o risultato Unreal è attestato.
@@ -90,7 +90,7 @@ Uscita: giro valido e incidente dimostrati sulla geometria provvisoria.
 - [ ] Realizzare albero, coffa, accessi e cinematismi.
 - [ ] Costruire prato candidato PV-01, tratto stradale e collegamento al borgo usando riscontri dichiarati; conservare chiesa, campanile e panorami reali, senza Cervino o scenario alpino inventato.
 - [ ] Mostrare parcheggio, portiera, pedana, discesa e risalita dalla coffa.
-- [ ] Verificare camera e prestazioni con carico e materiali rappresentativi su RX 6800 a 1080p/60 FPS secondo [TEST_MOTORI.md](TEST_MOTORI.md); archiviare misure e limiti.
+- [ ] Verificare camera e prestazioni con carico e materiali rappresentativi su RX 6800 a 4K/60 FPS su Windows secondo [TEST_MOTORI.md](TEST_MOTORI.md); archiviare misure e limiti.
 
 Uscita: campione giocabile che dimostri insieme realismo fiabesco, fedeltà geografica, guida e passaggio a quattro zampe, con immagini/video e benchmark riproducibili. Il test comparativo non chiude P3 né autorizza da solo la migrazione.
 
@@ -111,7 +111,7 @@ Uscita: visita continua senza blocchi e senza duplicazioni di personaggi o masse
 - [ ] Completare l’ambiente del circuito, con località secondarie più generiche.
 - [ ] Rifinire audio, UI, tutorial, accessibilità e input.
 - [ ] Verificare un giro completo con sosta e ritorno.
-- [ ] Collaudare build esportate su Linux e Windows.
+- [ ] Collaudare la build esportata Windows; Linux escluso dalla richiesta aggiornata del 22/10/2026.
 - [ ] Misurare prestazioni sull’hardware dichiarato e registrare limiti residui.
 - [ ] Confezionare build, sorgenti artistici e documentazione.
 

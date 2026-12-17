@@ -1,0 +1,13 @@
+{
+  "status": "original_synthetic_render_sample",
+  "vertices": 859,
+  "triangles": 1542,
+  "trees": 14,
+  "rocks": 6,
+  "generic_buildings": 3,
+  "hills": 2,
+  "road": "synthetic, not reconstructed OSM/asphalt",
+  "axes": "source X forward,Y left,Z up; Godot GLB instance rotated +90deg around Y; UE FBX reflects Y",
+  "collisions": "scenery visual only; physical laboratory separately defined",
+  "third_party_assets": false
+}

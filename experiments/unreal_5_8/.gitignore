@@ -1,0 +1,15 @@
+local_snapshot/
+private/
+Unreal/Binaries/
+Unreal/DerivedDataCache/
+Unreal/Intermediate/
+Unreal/Saved/
+Unreal/Content/Imported/
+__pycache__/
+results/godot/*.png
+results/graphics/*.png
+results/attempts/**/*.png
+results/unreal_import*.txt
+results/unreal_reimport*.txt
+results/unreal_scenery_import.txt
+results/unreal_static_attempt*.txt

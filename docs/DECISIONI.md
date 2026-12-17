@@ -1,12 +1,13 @@
 # Decisioni e vincoli
 
-Aggiornato il 21 ottobre 2026. Il progetto completo rimane il riferimento per i dettagli; questo elenco permette di controllare le richieste senza confonderle con ipotesi tecniche.
+Aggiornato il 22 ottobre 2026. Il progetto completo rimane il riferimento per i dettagli; questo elenco permette di controllare le richieste senza confonderle con ipotesi tecniche.
 
 ## Richieste confermate dall’utente
 
 | Tema | Decisione |
 | --- | --- |
-| Distribuzione | Nativa per Linux e Windows |
+| Distribuzione | Nativa solo Windows; aggiornamento diretto dell'utente del 22/10/2026 |
+| Target prestazioni | 3840×2160 a 60 FPS su RX 6800; aggiornamento diretto dell'utente, supera 1080p |
 | Direzione artistica | Realismo fiabesco, confermato dall'utente; supera il cartoonesco iniziale. Materiali PBR, ambienti dettagliati, luce cinematografica, pelo e tessuti credibili |
 | Percorso | Anello degli allegati, riconoscibile e adattabile |
 | Meta | Valle di Soffumbergo |
@@ -29,7 +30,13 @@ Fonte: conferma «realismo fiabesco» nella conversazione [Confronto Godot Unrea
 
 La decisione riguarda la resa dell'intera scena. Restano vincolanti Valle di Soffumbergo documentata (nessun Cervino o borgo alpino inventato), Yaris Hybrid Trend italiana MY 2022 rossa senza optional con foro, albero e coffa, topolini naturali quadrupedi con soli occhi ingranditi. L'auto illustrata non sostituisce i riferimenti Toyota; i personaggi bipedi dell'immagine non sostituiscono i riferimenti anatomici. Bianca e Bernie restano ispirazione estetica per design originali, senza riproduzioni non autorizzate.
 
-La vertical slice P3 deve dimostrare questa resa insieme a guida e visita. Si prepara il confronto **Unreal Engine 5.8 vs Godot**, senza migrare ora e senza attribuire vantaggi o FPS non misurati. Godot 4.5.1/Jolt resta la base corrente; la build esatta del candidato Unreal va verificata prima del test, senza sostituzioni di versione implicite. Target comune: Ryzen 7 5700X3D, RX 6800, 32 GB RAM, 1080p/60 FPS. Criteri, protocollo ed esiti ancora aperti in [TEST_MOTORI.md](TEST_MOTORI.md).
+La vertical slice P3 deve dimostrare questa resa insieme a guida e visita. Si prepara il confronto **Unreal Engine 5.8 vs Godot**, senza migrare ora e senza attribuire vantaggi o FPS non misurati. Godot 4.5.1/Jolt resta la base corrente; la build esatta del candidato Unreal va verificata prima del test, senza sostituzioni di versione implicite. Target comune aggiornato: Ryzen 7 5700X3D, RX 6800, 32 GB RAM, **4K/60 FPS su Windows**. Criteri, protocollo ed esiti ancora aperti in [TEST_MOTORI.md](TEST_MOTORI.md).
+
+Aggiornamenti diretti dell'utente nella conversazione del laboratorio Unreal:
+«ti ricordo che il target è 4k 60fps» e «non serve la build linux, sarà windows only».
+Si conservano le prove storiche a 1080p come diagnostica; Linux non è più un requisito.
+Per questo confronto è selezionata l'ultima Yaris Hybrid MAH locale già testata,
+con coffa pirata e occupanti, secondo la richiesta successiva dell'utente.
 
 ## Scelte progettuali proposte
 

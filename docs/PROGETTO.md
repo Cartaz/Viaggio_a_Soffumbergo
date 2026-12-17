@@ -10,7 +10,7 @@ Un’auto piccola, due topolini grandi e un albero maestro decisamente fuori sca
 
 | Aspetto | Specifica |
 | --- | --- |
-| Piattaforme | Gioco nativo per PC Linux e Windows, offline, giocatore singolo |
+| Piattaforme | Gioco nativo per PC Windows, offline, giocatore singolo; Windows only secondo l'aggiornamento dell'utente del 22/10/2026 |
 | Territorio | Circuito riconoscibile; Valle di Soffumbergo fedele nelle parti documentate, Faedis e le altre località più generiche |
 | Grafica | Realismo fiabesco: materiali PBR, ambienti dettagliati, luce cinematografica, pelo e tessuti credibili, atmosfera accogliente |
 | Veicolo | Toyota Yaris Hybrid MY 2022 Trend per il mercato italiano, rossa, senza optional aggiuntivi, proporzioni fedeli |
@@ -490,7 +490,7 @@ Per ogni asset: nome, autore/origine, licenza, scala, versione, numero di materi
 
 ## 16. Prestazioni e caricamento
 
-Obiettivo principale: 1080p a 60 fps sulla macchina di riferimento indicata nel contesto, Ryzen 7 5700X3D, RX 6800 e 32 GB RAM. È un target da misurare: non è una prestazione già ottenuta. Aggiungere preset ridotto e limitatore a 30/60/120 fps.
+Obiettivo principale aggiornato dall'utente: 3840×2160 (4K) a 60 fps su Windows, sulla macchina di riferimento Ryzen 7 5700X3D, RX 6800 e 32 GB RAM. È un target da misurare: non è una prestazione già ottenuta. Supera 1080p; conservare le misure precedenti come diagnostica. Aggiungere preset ridotto e limitatore a 30/60/120 fps.
 
 Budget iniziali indicativi: VRAM del gioco entro 6 GB e RAM entro 8 GB sul percorso completo; frame CPU e GPU con margine rispetto ai 16,7 ms di 60 fps. I budget si aggiornano dopo il primo settore rappresentativo, conservando i risultati misurati.
 
@@ -530,7 +530,7 @@ Non si passa a una fase costosa se la precedente non supera il suo controllo. Og
 | 4. Borgo ed esplorazione | Ricostruire gli esterni documentati di Valle e collegarli al prato; locomozione, compagna, interazioni e salvataggi | Visita del paese completa | Andata/ritorno a piedi e rientro in auto senza blocchi; fedeltà verificata per elemento |
 | 4b. Produzione circuito | Completare l’anello con priorità di dettaglio e fedeltà per zona | Circuito completo e coerente | Nessuna grande zona in stato di prototipo; Valle rimane il centro artistico |
 | 5. Rifinitura | Audio, tutorial, UI, risultati, accessibilità e comfort | Versione candidata completa | Un nuovo giocatore capisce obiettivo e segnali; nessuna modifica urgente alla meccanica |
-| 6. Collaudo e consegna | Test incrociati Linux/Windows, profiling, correzioni e packaging | Build finali, sorgenti e rapporto verifiche | Criteri della sezione 20 superati o limiti esplicitamente documentati |
+| 6. Collaudo e consegna | Test Windows, profiling, correzioni e packaging | Build finale Windows, sorgenti e rapporto verifiche | Criteri della sezione 20 superati o limiti esplicitamente documentati |
 
 La prima decisione importante dopo il laboratorio fisico è se la guida è divertente anche con una scatola al posto dell’auto. Il settore rappresentativo verifica poi se quella guida regge con camera, personaggi e ambiente definitivi.
 
@@ -591,11 +591,11 @@ Provare: traguardo anticipato, passaggio inverso, salto di checkpoint, scorciato
 
 ### 20.4 Prestazioni e piattaforme
 
-Misurare nella build esportata, dopo riscaldamento, su un giro intero e su scene peggiori ripetute. Registrare hardware, OS, driver, risoluzione, preset, versione motore e parametri fisici. Obiettivo iniziale sulla macchina di riferimento: frame time al 95° percentile entro 20 ms, al 99° entro 33,3 ms e media almeno 60 fps a 1080p nel preset concordato; documentare stalli isolati e caricamenti.
+Misurare nella build esportata, dopo riscaldamento, su un giro intero e su scene peggiori ripetute. Registrare hardware, OS, driver, risoluzione, preset, versione motore e parametri fisici. Obiettivo aggiornato sulla macchina di riferimento: frame time al 95° percentile entro 20 ms, al 99° entro 33,3 ms e media almeno 60 fps a 3840×2160 su Windows nel preset concordato; documentare stalli isolati e caricamenti. La sola media non certifica 60 fps stabili.
 
 Per P3 e il confronto Unreal 5.8 vs Godot applicare [TEST_MOTORI.md](TEST_MOTORI.md) su Ryzen 7 5700X3D, RX 6800 e 32 GB RAM, con materiali PBR, pelo, tessuti e ambiente rappresentativi. Il test del campione non sostituisce quello dell'anello completo. Questi sono obiettivi, non risultati misurati.
 
-Eseguire almeno tre giri consecutivi senza crescita anomala della memoria. Verificare avvio a rete disconnessa, assenza di dipendenze di sviluppo sul PC destinatario, input, audio, cambio risoluzione e salvataggio impostazioni. I test Linux e Windows devono avvenire su sistemi reali o ambienti effettivamente capaci di eseguire e visualizzare la build: esportare un file non equivale a collaudarlo.
+Eseguire almeno tre giri consecutivi senza crescita anomala della memoria. Verificare avvio a rete disconnessa, assenza di dipendenze di sviluppo sul PC destinatario, input, audio, cambio risoluzione e salvataggio impostazioni. I test Windows devono avvenire su un sistema reale o ambiente effettivamente capace di eseguire e visualizzare la build: esportare un file non equivale a collaudarlo. Linux è escluso dalla richiesta aggiornata del 22/10/2026.
 
 ### 20.5 Verifica del piacere di gioco
 
@@ -628,7 +628,7 @@ Gli scenari fisici, i checkpoint e il reset meritano test automatici perché una
 
 ## 23. Consegna finale prevista
 
-Due build giocabili, Linux e Windows, con comandi e istruzioni di avvio; progetto Godot completo; sorgenti artistici originali; risorse e script per rigenerare strada e terreno; registro di provenienza dei dati e delle licenze; documentazione breve per modificare masse, percorso e difficoltà; rapporto dei test con prestazioni misurate e limiti residui.
+Una build giocabile Windows, con comandi e istruzioni di avvio; progetto Godot completo; sorgenti artistici originali; risorse e script per rigenerare strada e terreno; registro di provenienza dei dati e delle licenze; documentazione breve per modificare masse, percorso e difficoltà; rapporto dei test con prestazioni misurate e limiti residui. Non è richiesta una build Linux.
 
 Prima di definire una build “completa”, devono esserci almeno un giro valido dimostrato, un ribaltamento fisicamente generato, un recupero da instabilità, entrambe le piattaforme collaudate e immagini/video che documentino qualità di auto, personaggi e ambiente. Nessun segnaposto importante deve essere presentato come asset finale.
 
