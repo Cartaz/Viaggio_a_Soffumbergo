@@ -27,26 +27,9 @@ ROOT=Path(__file__).resolve().parents[1]
 UE=UE_ROOT
 ACTIVE_PAK=ROOT/"build/DrivingWindows/Windows/SoffumbergoLab/Content/Paks/SoffumbergoLab-Windows.pak"
 ORIGINAL=ROOT/"Unreal"
-SOURCE_FILES=[
-    "Source/SoffumbergoLab/LabVehicle.h",
-    "Source/SoffumbergoLab/LabVehicle.cpp",
-    "Source/SoffumbergoLab/LabVehicleOnFoot.cpp",
-    "Source/SoffumbergoLab/LabInputCheck.cpp",
-    "Source/SoffumbergoLab/LabGameMode.h",
-    "Source/SoffumbergoLab/LabGameMode.cpp",
-    "Source/SoffumbergoLab/LabMaps.h",
-    "Source/SoffumbergoLab/SoffumbergoMouseFit.h",
-    "Source/SoffumbergoLab/CircuitDrivePilot.h",
-    "Source/SoffumbergoLab/CircuitDrivePilot.cpp",
-    "Source/SoffumbergoLab/CircuitDataSignature.h",
-    "Source/SoffumbergoLab/CircuitTerrainWorld.h",
-    "Source/SoffumbergoLab/CircuitTerrainWorld.cpp",
-    "Source/SoffumbergoLab/SoffumbergoFootMouse.h",
-    "Source/SoffumbergoLab/SoffumbergoFootMouse.cpp",
-    "Source/SoffumbergoLab/SoffumbergoCompanionMouse.h",
-    "Source/SoffumbergoLab/SoffumbergoCompanionMouse.cpp",
-    "Config/DefaultInput.ini"
-]
+# Every compiled source file plus the input map: a hand-kept list missed files split out later.
+SOURCE_FILES=sorted(p.relative_to(ORIGINAL).as_posix()
+                    for p in (ORIGINAL/"Source").rglob("*") if p.is_file())+["Config/DefaultInput.ini"]
 
 
 def sha(path:Path)->str:

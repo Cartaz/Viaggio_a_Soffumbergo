@@ -202,7 +202,7 @@ void ALabVehicle::BeginPlay() {
    } else {
     // Never simulate a vehicle whose configured mass data could not be applied.
     UE_LOG(LogTemp,Error,TEXT("LAB_MASS invalid mass_properties.json entry '%s' (need mass_kg, com_m[3], inertia_kg_m2[3][3]); vehicle not simulated"),*LoadName);
-    return;
+    FPlatformMisc::RequestExitWithStatus(false,3); return;
    }
   }
  }
@@ -295,14 +295,14 @@ void ALabVehicle::BeginPlay() {
   auto Test = Object->GetObjectField(RunId);
   const TArray<TSharedPtr<FJsonValue>>* Keys=nullptr;
   if (!Test->HasTypedField<EJson::Number>(TEXT("duration_s"))||!Test->TryGetArrayField(TEXT("keys"),Keys)||Keys->Num()==0) {
-   UE_LOG(LogTemp,Error,TEXT("LAB_PROFILE invalid profiles.json entry '%s' (need duration_s and keys)"),*RunId); bReadyForSimulation=false; return;
+   UE_LOG(LogTemp,Error,TEXT("LAB_PROFILE invalid profiles.json entry '%s' (need duration_s and keys)"),*RunId); bReadyForSimulation=false; FPlatformMisc::RequestExitWithStatus(false,3); return;
   }
   Duration = Test->GetNumberField(TEXT("duration_s"));
   for (const auto& Row : *Keys) {
    TArray<double> Key;
    if (Row->Type==EJson::Array) for (const auto& Value : Row->AsArray()) Key.Add(Value->AsNumber());
    if (Key.Num()<4) { // Tick reads time, throttle, brake and steering from every key.
-    UE_LOG(LogTemp,Error,TEXT("LAB_PROFILE invalid key in '%s' (need [t,throttle,brake,steer])"),*RunId); InputKeys.Reset(); bReadyForSimulation=false; return;
+    UE_LOG(LogTemp,Error,TEXT("LAB_PROFILE invalid key in '%s' (need [t,throttle,brake,steer])"),*RunId); InputKeys.Reset(); bReadyForSimulation=false; FPlatformMisc::RequestExitWithStatus(false,3); return;
    }
    InputKeys.Add(Key);
   }

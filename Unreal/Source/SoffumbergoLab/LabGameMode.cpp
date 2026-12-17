@@ -51,11 +51,11 @@ void ALidarDrivingHUD::DrawHUD() {
 }
 ALabGameMode::ALabGameMode() { DefaultPawnClass=(FParse::Param(FCommandLine::Get(),TEXT("CircuitTerrainSurvey"))||FParse::Param(FCommandLine::Get(),TEXT("CircuitRoadSurvey")))?nullptr:ALabVehicle::StaticClass();HUDClass=ALidarDrivingHUD::StaticClass(); }
 AActor* ALabGameMode::ChoosePlayerStart_Implementation(AController* Player) {
- // A native stop test with bad itinerary data must end visibly, not start from the default PlayerStart.
- auto FailTestStart=[this,Player](const TCHAR* Reason)->AActor* {
+ // A native stop test with bad itinerary data must end visibly: no spawn, no telemetry from a wrong start.
+ auto FailTestStart=[](const TCHAR* Reason)->AActor* {
   UE_LOG(LogTemp,Error,TEXT("CIRCUIT_TEST_START failed: %s"),Reason);
   FPlatformMisc::RequestExitWithStatus(false,3);
-  return this->Super::ChoosePlayerStart_Implementation(Player);
+  return nullptr;
  };
  int32 TestStop=-1;
  if(SoffumbergoIsDrivingMap(GetWorld())&&FParse::Value(FCommandLine::Get(),TEXT("CircuitTestStop="),TestStop)&&TestStop>=0) {
